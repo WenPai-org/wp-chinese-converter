@@ -363,35 +363,13 @@ function add_suffix_to_links( $html ) {
 }
 
 /**
- * 自定义区块渲染
+ * 自定义区块渲染（导航区块追加语言变体后缀）
  */
-function custom_render_block( $block_content, $block ) {
-	if ( $block['blockName'] === 'core/navigation' ) {
+function wpcc_render_navigation_block( $block_content, $block ) {
+	if ( isset( $block['blockName'] ) && $block['blockName'] === 'core/navigation' ) {
 		return add_suffix_to_links( $block_content );
 	}
 	return $block_content;
-}
-
-/**
- * AJAX处理函数 - 清除缓存
- */
-function my_ajax_clear_cache_handler() {
-	// 验证nonce
-	if ( ! check_ajax_referer( 'wpcc_clear_cache_nonce', 'nonce', false ) ) {
-		wp_die( '安全验证失败' );
-	}
-
-	// 验证权限
-	if ( ! current_user_can( 'manage_options' ) ) {
-		wp_die( '权限不足' );
-	}
-
-	// 清除缓存逻辑
-	if ( function_exists( 'wp_cache_clean_cache' ) ) {
-		wp_cache_clean_cache( '' );
-	}
-
-	wp_die( '缓存已清除' );
 }
 
 
@@ -436,14 +414,14 @@ add_filter( 'mce_buttons', 'wpcc_add_tinymce_button' );
 add_action( 'template_redirect', 'prevent_home_redirect', 0 );
 
 // 注册区块渲染钩子
-add_filter( 'render_block', 'custom_render_block', 10, 2 );
+add_filter( 'render_block', 'wpcc_render_navigation_block', 10, 2 );
 
-// 注册AJAX钩子
-add_action( 'wp_ajax_my_action', 'my_ajax_clear_cache_handler' );
-
-// 调试函数
+// 调试函数（仅向具备 manage_options 权限的管理员输出，杜绝前台信息泄露）
 if ( defined( 'WP_DEBUG' ) && WP_DEBUG || defined( 'wpcc_DEBUG' ) && wpcc_DEBUG ) {
 	function wpcc_debug() {
+		if ( ! function_exists( 'current_user_can' ) || ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
 		global $wpcc_noconversion_url, $wpcc_target_lang, $wpcc_langs_urls, $wpcc_debug_data, $wpcc_langs, $wpcc_options, $wp_rewrite;
 		echo '<!--';
 		echo '<p style="font-size:20px;color:red;">';
