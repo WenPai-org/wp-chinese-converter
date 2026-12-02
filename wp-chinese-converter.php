@@ -3,11 +3,12 @@
  * Plugin Name: WP Chinese Converter
  * Description: Adds the language conversion function between Chinese Simplified and Chinese Traditional to your WP Website.
  * Author: WPCC.NET
- * Author URI: https://wpcc.net
+ * Author URI: https://wpcy.com/wp-chinese-converter
  * Text Domain: wp-chinese-converter
  * Domain Path: /languages
  * Version: 1.5.1
  * Requires at least: 6.3
+ * Tested up to: 7.2
  * Requires PHP: 8.1
  * License: GPLv3 or later
  * License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -71,6 +72,25 @@ require_once dirname(__FILE__) . "/includes/core/class-wpcc-config.php";
 require_once dirname(__FILE__) . "/includes/core/class-wpcc-presets.php";
 require_once dirname(__FILE__) . "/includes/core/class-wpcc-main.php";
 require_once dirname(__FILE__) . "/includes/blocks/blocks-init.php";
+require_once dirname(__FILE__) . "/includes/class-wpcc-updater.php";
+
+if ( ! function_exists( 'wpcc_is_available' ) ) {
+    /**
+     * 公共只读互操作探针：判断译词（WP Chinese Converter）是否已加载并可用。
+     */
+    function wpcc_is_available(): bool {
+        return defined( 'wpcc_VERSION' ) && class_exists( 'WPCC_Main' );
+    }
+}
+
+add_action(
+    'plugins_loaded',
+    static function (): void {
+        if ( function_exists( 'plugin_basename' ) ) {
+            new WPCC_Updater( plugin_basename( __FILE__ ), wpcc_VERSION );
+        }
+    }
+);
 
 // 加载JS和CSS资源
 function wpcc_add_global_js()
