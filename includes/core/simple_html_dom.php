@@ -880,51 +880,13 @@ class simple_html_dom_node {
      * @return boolean
      */
     static function is_utf8($str) {
-        $c    = 0;
-        $b    = 0;
-        $bits = 0;
-        $len  = strlen($str);
-        for ($i = 0; $i < $len; $i ++) {
-            $c = ord($str[$i]);
-            if ($c > 128) {
-                if (($c >= 254)) {
-                    return false;
-                } elseif ($c >= 252) {
-                    $bits = 6;
-                } elseif ($c >= 248) {
-                    $bits = 5;
-                } elseif ($c >= 240) {
-                    $bits = 4;
-                } elseif ($c >= 224) {
-                    $bits = 3;
-                } elseif ($c >= 192) {
-                    $bits = 2;
-                } else {
-                    return false;
-                }
-                if (($i + $bits) > $len) {
-                    return false;
-                }
-                while ($bits > 1) {
-                    $i ++;
-                    $b = ord($str[$i]);
-                    if ($b < 128 || $b > 191) {
-                        return false;
-                    }
-                    $bits --;
-                }
-            }
+        if (!is_string($str)) {
+            $str = (string) $str;
         }
-
-        return true;
+        return function_exists('mb_check_encoding')
+            ? mb_check_encoding($str, 'UTF-8')
+            : (bool) preg_match('//u', $str);
     }
-    /*
-    function is_utf8($string)
-    {
-        //this is buggy
-        return (utf8_encode(utf8_decode($string)) == $string);
-    }
-    */
 
     /**
      * Function to try a few tricks to determine the displayed size of an img on the page.

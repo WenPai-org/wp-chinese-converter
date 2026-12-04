@@ -55,8 +55,39 @@ $wpcc_direct_conversion_flag = false;
 $wpcc_langs_urls = [];
 $wpcc_target_lang = false;
 
+if ( ! function_exists( 'wpcc_is_available' ) ) {
+    /**
+     * 公共只读互操作探针：判断译词（WP Chinese Converter）是否已加载并可用。
+     */
+    function wpcc_is_available(): bool {
+        return defined( 'wpcc_VERSION' ) && class_exists( 'WPCC_Main' );
+    }
+}
+
 // The release dependency set and plugin metadata require PHP 8.1 or later.
-require __DIR__ . "/vendor/autoload.php";
+$wpcc_autoload = __DIR__ . '/vendor/autoload.php';
+if ( ! is_readable( $wpcc_autoload ) ) {
+    $wpcc_missing_vendor_notice = static function (): void {
+        if ( function_exists( 'current_user_can' ) && ! current_user_can( 'activate_plugins' ) ) {
+            return;
+        }
+        $message = 'WP Chinese Converter（中文繁简转换）缺少 Composer 依赖文件（vendor/autoload.php），插件已暂停加载。请重新安装完整发行包，或在插件目录执行 composer install。';
+        $escaped = function_exists( 'esc_html' )
+            ? esc_html( $message )
+            : htmlspecialchars( $message, ENT_QUOTES, 'UTF-8' );
+        echo '<div class="notice notice-error"><p>' . $escaped . '</p></div>';
+    };
+
+    if ( function_exists( 'add_action' ) ) {
+        add_action( 'admin_notices', $wpcc_missing_vendor_notice );
+        if ( function_exists( 'is_multisite' ) && is_multisite() ) {
+            add_action( 'network_admin_notices', $wpcc_missing_vendor_notice );
+        }
+    }
+
+    return;
+}
+require_once $wpcc_autoload;
 
 // 载入核心依赖
 require_once dirname(__FILE__) .
@@ -73,15 +104,6 @@ require_once dirname(__FILE__) . "/includes/core/class-wpcc-presets.php";
 require_once dirname(__FILE__) . "/includes/core/class-wpcc-main.php";
 require_once dirname(__FILE__) . "/includes/blocks/blocks-init.php";
 require_once dirname(__FILE__) . "/includes/class-wpcc-updater.php";
-
-if ( ! function_exists( 'wpcc_is_available' ) ) {
-    /**
-     * 公共只读互操作探针：判断译词（WP Chinese Converter）是否已加载并可用。
-     */
-    function wpcc_is_available(): bool {
-        return defined( 'wpcc_VERSION' ) && class_exists( 'WPCC_Main' );
-    }
-}
 
 add_action(
     'plugins_loaded',
