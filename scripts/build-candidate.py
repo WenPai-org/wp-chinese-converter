@@ -12,9 +12,10 @@ from pathlib import Path
 
 PLUGIN_SLUG = "wp-chinese-converter"
 MAIN_FILE = "wp-chinese-converter.php"
-RUNTIME_ROOTS = ('assets/', 'includes/', 'languages/')
-RUNTIME_FILES = {'wp-chinese-converter.php', 'readme.txt'}
+RUNTIME_ROOTS = ('assets/', 'includes/', 'languages/', 'lib/wenpai-admin-ui/')
+RUNTIME_FILES = {'wp-chinese-converter.php', 'uninstall.php', 'readme.txt', 'license.txt'}
 FORBIDDEN_PREFIXES = (
+    "lib/wenpai-admin-ui/scripts/",
     "lib/plugin-update-checker/",
     "lib/updatepulse-updater/",
     "tests/",

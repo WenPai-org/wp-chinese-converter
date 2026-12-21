@@ -135,6 +135,31 @@ function wpcc_uninstall_network_data() {
 		'wpcc_default_enable_schema_conversion',
 		'wpcc_default_enable_meta_conversion',
 		'wpcc_default_first_visit_default',
+		'wpcc_default_auto_language_recong',
+		'wpcc_default_browser_redirect',
+		'wpcc_default_cntip',
+		'wpcc_default_enable_cache_addon',
+		'wpcc_default_enable_network_module',
+		'wpcc_default_enable_post_conversion',
+		'wpcc_default_enable_quicktags',
+		'wpcc_default_flag_option',
+		'wpcc_default_hanstip',
+		'wpcc_default_hanttip',
+		'wpcc_default_hktip',
+		'wpcc_default_hreflang_x_default',
+		'wpcc_default_jptip',
+		'wpcc_default_nctip',
+		'wpcc_default_no_conversion_ja',
+		'wpcc_default_no_conversion_qtag',
+		'wpcc_default_no_conversion_tag',
+		'wpcc_default_post_conversion_target',
+		'wpcc_default_sgtip',
+		'wpcc_default_sitemap_post_type',
+		'wpcc_default_twtip',
+		'wpcc_default_use_cookie_variant',
+		'wpcc_default_use_permalink',
+		'wpcc_default_use_sitemap',
+		'wpcc_default_variant_zh',
 	);
 
 	if ( function_exists( 'delete_site_option' ) ) {
@@ -208,4 +233,10 @@ if ( function_exists( 'is_multisite' ) && is_multisite() ) {
 	wpcc_uninstall_network_data();
 } else {
 	wpcc_uninstall_site_data();
+}
+
+if ( function_exists( 'delete_site_transient' ) ) {
+	$wpcc_plugin_hash = md5( 'wp-chinese-converter/wp-chinese-converter.php' );
+	delete_site_transient( 'wenpai_upd_neg_' . $wpcc_plugin_hash );
+	delete_site_transient( 'wenpai_upd_inf_' . $wpcc_plugin_hash );
 }

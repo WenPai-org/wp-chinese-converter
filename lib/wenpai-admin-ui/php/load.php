@@ -105,6 +105,94 @@ if ( ! function_exists( 'wenpai_admin_ui_register' ) ) {
 	}
 }
 
+if ( ! function_exists( 'wenpai_admin_ui_should_boot' ) ) {
+	/**
+	 * Lazy-load guard: skip requiring admin UI classes on normal frontend requests.
+	 *
+	 * Preserves offline CLI unit tests (where is_admin() is not defined) and supports
+	 * explicit frontend opt-in via the `wenpai_admin_ui_boot_on_frontend` filter.
+	 *
+	 * @since 0.16.0
+	 *
+	 * @return bool
+	 */
+	function wenpai_admin_ui_should_boot() {
+		if ( ! function_exists( 'is_admin' ) ) {
+			return true;
+		}
+		if ( is_admin() ) {
+			return true;
+		}
+		if ( function_exists( 'wp_doing_ajax' ) && wp_doing_ajax() ) {
+			return true;
+		}
+		if ( defined( 'REST_REQUEST' ) && REST_REQUEST ) {
+			return true;
+		}
+		if ( defined( 'WP_CLI' ) && WP_CLI ) {
+			return true;
+		}
+		return function_exists( 'apply_filters' )
+			&& (bool) apply_filters( 'wenpai_admin_ui_boot_on_frontend', false );
+	}
+}
+
+if ( ! function_exists( 'wenpai_admin_ui_class_map' ) ) {
+	/**
+	 * Map of kit top-level class names to relative php/ filenames.
+	 *
+	 * @return array<string, string>
+	 */
+	function wenpai_admin_ui_class_map() {
+		return array(
+			'Wenpai_Admin_Loader'     => 'class-wenpai-admin-loader.php',
+			'Wenpai_Admin_Shell'      => 'class-wenpai-admin-shell.php',
+			'Wenpai_Admin_Icons'      => 'class-wenpai-admin-icons.php',
+			'Wenpai_Admin_Menu'       => 'class-wenpai-admin-menu.php',
+			'Wenpai_Admin_UI'         => 'class-wenpai-admin-ui.php',
+			'Wenpai_Admin_Settings'   => 'class-wenpai-admin-settings.php',
+			'Wenpai_Admin_Action'     => 'class-wenpai-admin-action.php',
+			'Wenpai_Admin_Capability' => 'class-wenpai-admin-capability.php',
+			'Wenpai_Admin_Tools'      => 'class-wenpai-admin-tools.php',
+			'Wenpai_Admin_Collection' => 'class-wenpai-admin-collection.php',
+		);
+	}
+}
+
+if ( ! function_exists( 'wenpai_admin_ui_register_autoloader' ) ) {
+	/**
+	 * Register an on-demand SPL autoloader for Wenpai_Admin_* classes on frontend requests.
+	 *
+	 * Keeps zero eager file parsing on normal frontend loads while preventing fatal errors
+	 * when legacy plugins call Wenpai_Admin_Settings::register() without an is_admin() guard.
+	 *
+	 * @param string $php_dir Winning kit copy's php/ directory (with trailing slash).
+	 */
+	function wenpai_admin_ui_register_autoloader( $php_dir ) {
+		if ( ! empty( $GLOBALS['wenpai_admin_ui_autoloader_registered'] ) ) {
+			return;
+		}
+		$GLOBALS['wenpai_admin_ui_autoloader_registered'] = true;
+		$GLOBALS['wenpai_admin_ui_autoload_dir']          = $php_dir;
+		spl_autoload_register(
+			static function ( $class_name ) {
+				$map = wenpai_admin_ui_class_map();
+				if ( ! isset( $map[ $class_name ] ) ) {
+					return;
+				}
+				$base = isset( $GLOBALS['wenpai_admin_ui_autoload_dir'] ) ? (string) $GLOBALS['wenpai_admin_ui_autoload_dir'] : '';
+				if ( '' === $base ) {
+					return;
+				}
+				$path = $base . $map[ $class_name ];
+				if ( is_readable( $path ) ) {
+					require_once $path;
+				}
+			}
+		);
+	}
+}
+
 if ( ! function_exists( 'wenpai_admin_ui_boot' ) ) {
 	/**
 	 * Order kit copies: highest VERSION first. Two copies with the same
@@ -138,25 +226,25 @@ if ( ! function_exists( 'wenpai_admin_ui_boot' ) ) {
 		}
 
 		usort( $candidates, 'wenpai_admin_ui_compare' );
+		$winner = $candidates[0];
 
-		$winner                            = $candidates[0];
-		$GLOBALS['wenpai_admin_ui_winner'] = $winner;
-		$GLOBALS['wenpai_admin_ui_booted'] = true;
+		if ( function_exists( 'wenpai_plugin_core_boot' ) ) {
+			wenpai_plugin_core_boot();
+		}
 
-		$dir   = $winner['dir'] . '/php/';
-		$files = array(
-			'class-wenpai-admin-loader.php',
-			'class-wenpai-admin-shell.php',
-			'class-wenpai-admin-icons.php',
-			'class-wenpai-admin-menu.php',
-			'class-wenpai-admin-ui.php',
-			'class-wenpai-admin-settings.php',
-			'class-wenpai-admin-action.php',
-			'class-wenpai-admin-capability.php',
-			'class-wenpai-admin-tools.php',
-			'class-wenpai-admin-collection.php',
-		);
-		foreach ( $files as $file ) {
+		if ( function_exists( 'wenpai_admin_ui_should_boot' ) && ! wenpai_admin_ui_should_boot() ) {
+			$GLOBALS['wenpai_admin_ui_winner']   = $winner;
+			$GLOBALS['wenpai_admin_ui_deferred'] = true;
+			wenpai_admin_ui_register_autoloader( $winner['dir'] . '/php/' );
+			return;
+		}
+
+		$GLOBALS['wenpai_admin_ui_deferred'] = false;
+		$GLOBALS['wenpai_admin_ui_winner']   = $winner;
+		$GLOBALS['wenpai_admin_ui_booted']   = true;
+
+		$dir = $winner['dir'] . '/php/';
+		foreach ( wenpai_admin_ui_class_map() as $file ) {
 			$path = $dir . $file;
 			if ( is_readable( $path ) ) {
 				require_once $path;
@@ -205,6 +293,12 @@ wenpai_admin_ui_register(
 	dirname( __DIR__ )
 );
 
+$wenpai_admin_ui_bundled_core = dirname( __DIR__ ) . '/core/load.php';
+if ( is_readable( $wenpai_admin_ui_bundled_core ) ) {
+	require_once $wenpai_admin_ui_bundled_core;
+}
+unset( $wenpai_admin_ui_bundled_core );
+
 if ( ! function_exists( 'wenpai_admin_ui_complete' ) ) {
 	/**
 	 * Load class files a pre-0.2.5 boot() leaves out (0.3.0+).
@@ -216,7 +310,7 @@ if ( ! function_exists( 'wenpai_admin_ui_complete' ) ) {
 	 * Settings, Menu, UI, Action, Capability, Tools and Collection.
 	 */
 	function wenpai_admin_ui_complete() {
-		if ( empty( $GLOBALS['wenpai_admin_ui_winner']['dir'] ) ) {
+		if ( ! empty( $GLOBALS['wenpai_admin_ui_deferred'] ) || empty( $GLOBALS['wenpai_admin_ui_winner']['dir'] ) ) {
 			return;
 		}
 		$dir = $GLOBALS['wenpai_admin_ui_winner']['dir'] . '/php/';

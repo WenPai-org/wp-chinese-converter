@@ -49,10 +49,12 @@ $GLOBALS['wpcc_u_site_options']    = array(
 	'wpcc_network_controlled_options' => array( 'wpcc_engine' ),
 	'wpcc_network_settings'           => array( 'mode' => 'strict' ),
 	'wpcc_default_engine'             => 'opencc',
+	'wpcc_default_browser_redirect'   => 1,
 	'wpccother_network_keep'          => 'keep',
 );
 $GLOBALS['wpcc_u_site_transients'] = array(
 	'wpcc_net_cache'      => 'val',
+	'wenpai_upd_neg_' . md5( 'wp-chinese-converter/wp-chinese-converter.php' ) => 1,
 	'wpccother_net_cache' => 'keep',
 );
 $GLOBALS['wpcc_u_cleared_hooks']   = array();
@@ -183,4 +185,42 @@ $assert( ! isset( $GLOBALS['wpcc_u_transients'][2]['wpcc_conv_b2'], $GLOBALS['wp
 $assert( ! isset( $GLOBALS['wpcc_u_site_options']['wpcc_network_enabled'], $GLOBALS['wpcc_u_site_options']['wpcc_network_settings'], $GLOBALS['wpcc_u_site_options']['wpcc_default_engine'] ) && 'keep' === ( $GLOBALS['wpcc_u_site_options']['wpccother_network_keep'] ?? '' ), 'multisite cleans network wpcc_* site options while preserving adjacent keys' );
 $assert( ! isset( $GLOBALS['wpcc_u_site_transients']['wpcc_net_cache'] ) && 'keep' === ( $GLOBALS['wpcc_u_site_transients']['wpccother_net_cache'] ?? '' ), 'multisite cleans network wpcc_* site transients while preserving adjacent keys' );
 
-echo "PASS: {$assertions} uninstall assertions\n";
+// 3. Extended multisite default options & updater site transients cleanup.
+$assert( ! isset( $GLOBALS['wpcc_u_site_options']['wpcc_default_browser_redirect'] ), 'multisite cleans extended wpcc_default_* site options' );
+$assert( ! isset( $GLOBALS['wpcc_u_site_transients']['wenpai_upd_neg_' . md5( 'wp-chinese-converter/wp-chinese-converter.php' )] ), 'uninstall cleans WenPai updater site transients' );
+
+// 4. Dual-kernel vendoring integrity (wenpai-admin-ui v0.16.0 + wenpai-plugin-core v0.1.0).
+$kit_dir      = $root . '/lib/wenpai-admin-ui';
+$kit_version  = is_file( $kit_dir . '/VERSION' ) ? trim( (string) file_get_contents( $kit_dir . '/VERSION' ) ) : '';
+$core_version = is_file( $kit_dir . '/core/VERSION' ) ? trim( (string) file_get_contents( $kit_dir . '/core/VERSION' ) ) : '';
+$assert( '0.16.0' === $kit_version, 'vendored lib/wenpai-admin-ui/VERSION === 0.16.0' );
+$assert( '0.1.0' === $core_version, 'vendored lib/wenpai-admin-ui/core/VERSION === 0.1.0' );
+$assert( is_file( $kit_dir . '/php/load.php' ) && is_file( $kit_dir . '/core/load.php' ), 'dual-kernel loaders php/load.php and core/load.php present' );
+
+$manifest_path = $kit_dir . '/VENDOR_MANIFEST.sha256';
+$manifest_ok   = is_file( $manifest_path );
+$manifest_cnt  = 0;
+if ( $manifest_ok ) {
+	foreach ( file( $manifest_path, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES ) as $line ) {
+		$line = trim( $line );
+		if ( '' === $line || '#' === $line[0] ) {
+			continue;
+		}
+		$parts = preg_split( '/\s+/', $line, 2 );
+		if ( ! is_array( $parts ) || 2 !== count( $parts ) ) {
+			$manifest_ok = false;
+			break;
+		}
+		$rel    = ltrim( $parts[1], '*' );
+		$target = $kit_dir . '/' . $rel;
+		if ( ! is_file( $target ) || hash_file( 'sha256', $target ) !== $parts[0] ) {
+			$manifest_ok = false;
+			break;
+		}
+		++$manifest_cnt;
+	}
+}
+$assert( $manifest_ok && $manifest_cnt >= 40, 'VENDOR_MANIFEST.sha256 verifies all vendored dual-kernel files' );
+
+echo "PASS: {$assertions} uninstall & dual-kernel assertions\n";
+
