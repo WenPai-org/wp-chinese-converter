@@ -1,7 +1,7 @@
 <?php
 /*
- * Plugin Name: WP Chinese Converter
- * Description: Adds the language conversion function between Chinese Simplified and Chinese Traditional to your WP Website.
+ * Plugin Name: 文派译词
+ * Description: 文派译词（WPCC）：为 WordPress 提供简体中文与港澳台、新马等地区繁体中文词汇双向转换与多地区 SEO 路由。
  * Author: 文派开源
  * Author URI: https://wpcy.com
  * Text Domain: wp-chinese-converter

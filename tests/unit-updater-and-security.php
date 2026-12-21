@@ -342,7 +342,7 @@ $assert( strpos( $main_src, 'Author: 文派开源' ) !== false, 'wp-chinese-conv
 $assert( strpos( $main_src, 'Author URI: https://wpcy.com' ) !== false, 'wp-chinese-converter.php updates Author URI to wpcy.com' );
 $assert( strpos( $main_src, 'Plugin URI: https://wpcy.com/chinese-converter' ) !== false, 'wp-chinese-converter.php updates Plugin URI to wpcy.com/chinese-converter' );
 $assert( strpos( $main_src, 'Update URI: https://updates.wenpai.net' ) !== false, 'wp-chinese-converter.php keeps Update URI' );
-$assert( strpos( $main_src, 'Plugin Name: WP Chinese Converter' ) !== false, 'wp-chinese-converter.php keeps Plugin Name' );
+$assert( strpos( $main_src, 'Plugin Name: 文派译词' ) !== false, 'wp-chinese-converter.php aligns Plugin Name to 文派译词' );
 $assert( strpos( $admin_src, 'wp_ajax_my_action' ) === false, 'wp_ajax_my_action removed' );
 $assert( strpos( $admin_src, 'function custom_render_block' ) === false, 'unprefixed custom_render_block removed' );
 $assert( function_exists( 'wpcc_render_navigation_block' ), 'wpcc_render_navigation_block exists' );

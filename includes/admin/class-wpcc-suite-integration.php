@@ -11,9 +11,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class WPCC_Suite_Integration {
 
-	const SLUG        = 'wp-chinese-converter';
-	const SERVICE_KEY = 'wpcc';
-	const DOCS_URL    = 'https://wpcy.com/chinese-converter';
+	const SLUG         = 'wp-chinese-converter';
+	const SERVICE_KEY  = 'wpcc';
+	const HOMEPAGE_URL = 'https://wpcy.com/chinese-converter';
+	const DOCS_URL     = 'https://wpcy.com/document';
 
 	private static bool $initialized = false;
 	private static string $plugin_file = '';
@@ -83,7 +84,7 @@ class WPCC_Suite_Integration {
 			array(
 				'slug'         => self::SLUG,
 				'menu_slug'    => self::SLUG,
-				'homepage_url' => self::DOCS_URL,
+				'homepage_url' => self::HOMEPAGE_URL,
 				'docs_url'     => self::DOCS_URL,
 				'support_url'  => self::default_feedback_url(),
 			)
@@ -112,7 +113,7 @@ class WPCC_Suite_Integration {
 			'brand'        => __( '文派译词', 'wp-chinese-converter' ),
 			'plugin_name'  => 'WPCC',
 			'subtitle'     => __( '中文简繁与地区习惯词转换', 'wp-chinese-converter' ),
-			'homepage_url' => self::DOCS_URL,
+			'homepage_url' => self::HOMEPAGE_URL,
 			'docs_url'     => self::DOCS_URL,
 			'feedback_url' => $default_feedback,
 			'whitelabel'   => false,

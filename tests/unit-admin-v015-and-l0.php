@@ -474,7 +474,8 @@ remove_all_filters( 'wenpai_admin_ui_suite_parent_slug' );
 // 1b. wenpai_plugin_display white-label contract.
 $disp_default = WPCC_Suite_Integration::display();
 $assert( '文派译词' === $disp_default['brand'], 'L0 display: default brand is 文派译词' );
-$assert( 'https://wpcy.com/chinese-converter' === $disp_default['docs_url'], 'L0 display: default docs_url uses wpcy.com/chinese-converter' );
+$assert( 'https://wpcy.com/chinese-converter' === $disp_default['homepage_url'], 'L0 display: default homepage_url uses wpcy.com/chinese-converter' );
+$assert( 'https://wpcy.com/document' === $disp_default['docs_url'], 'L0 display: default docs_url uses distinct wpcy.com/document' );
 $assert( false === $disp_default['whitelabel'], 'L0 display: default whitelabel is false' );
 
 add_filter(
@@ -793,7 +794,7 @@ foreach ( $views_to_render as $route ) {
 	$assert( strpos( $html, '—' ) === false, "Render {$tag}: ZERO em-dashes in rendered UI" );
 
 	if ( 'help' === $route['tab'] ) {
-		$assert( strpos( $html, 'https://wpcy.com/chinese-converter' ) !== false, 'Help tab links to official wpcy.com/chinese-converter' );
+		$assert( strpos( $html, 'https://wpcy.com/document' ) !== false, 'Help tab links to official wpcy.com/document' );
 		$assert( strpos( $html, 'WP China Yes' ) !== false || strpos( $html, '文派叶子' ) !== false, 'Help tab renders affiliated_plugins with wp-china-yes' );
 		$assert( strpos( $html, 'wenpai-aff-drawer' ) === false, 'Help tab disables show_all_drawer' );
 	}
@@ -826,7 +827,7 @@ WPCC_Admin_Renderer::render(
 $wl_help_html = (string) ob_get_clean();
 remove_all_filters( 'wenpai_plugin_display' );
 $assert( strpos( $wl_help_html, '企业自建译词' ) !== false, 'White-label Help tab uses custom brand name' );
-$assert( strpos( $wl_help_html, 'wpcy.com/chinese-converter' ) === false, 'White-label Help tab hides official wpcy.com link' );
+$assert( strpos( $wl_help_html, 'wpcy.com/document' ) === false && strpos( $wl_help_html, 'wpcy.com/chinese-converter' ) === false, 'White-label Help tab hides official wpcy.com link' );
 $assert( strpos( $wl_help_html, 'meta.cyberforums.com' ) === false, 'White-label Help tab hides official CyberForums feedback link' );
 
 // Verify zero PHP warnings / notices / deprecations occurred throughout the entire suite.
