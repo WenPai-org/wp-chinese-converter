@@ -1,0 +1,505 @@
+/**
+ * 文派译词（WP Chinese Converter）后台局部样式（基于 wenpai-admin-ui v0.15.0）。
+ * 全部限定在 .wenpai-app 作用域内，100% 使用 --wenpai-* 令牌，400 字重，零状态圆点。
+ */
+
+/* 1. 地区词与保护片段实时试译台 */
+.wenpai-app .wpcc-bench {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wenpai-space-4);
+}
+
+.wenpai-app .wpcc-bench__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--wenpai-space-3);
+}
+
+.wenpai-app .wpcc-bench__legend {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--wenpai-space-3);
+  font-size: var(--wenpai-text-caption);
+  line-height: var(--wenpai-leading-caption);
+  color: var(--wenpai-ink-3);
+}
+
+.wenpai-app .wpcc-bench__legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--wenpai-space-1-5);
+}
+
+.wenpai-app .wpcc-bench__swatch {
+  display: inline-block;
+  width: var(--wenpai-space-2-5);
+  height: var(--wenpai-space-2-5);
+  border-radius: var(--wenpai-space-0-5);
+}
+
+.wenpai-app .wpcc-bench__swatch--phrase {
+  background: var(--wenpai-accent-soft);
+  border: 1px solid var(--wenpai-accent-line);
+}
+
+.wenpai-app .wpcc-bench__swatch--nc {
+  background: var(--wenpai-mute-soft);
+  border: 1px solid var(--wenpai-line-strong);
+}
+
+.wenpai-app textarea.wpcc-bench__input {
+  width: 100%;
+  max-width: none;
+  min-height: calc(var(--wenpai-space-12) * 1.5);
+  padding: var(--wenpai-space-3) var(--wenpai-space-3-5);
+  border: 1px solid var(--wenpai-control-line);
+  border-radius: var(--wenpai-radius-md);
+  background: var(--wenpai-card);
+  color: var(--wenpai-ink);
+  font-family: var(--wenpai-font);
+  font-size: var(--wenpai-text-body);
+  line-height: var(--wenpai-leading-body);
+  font-weight: var(--wenpai-weight-regular);
+  resize: vertical;
+  box-sizing: border-box;
+}
+
+.wenpai-app .wpcc-bench__input:hover {
+  border-color: var(--wenpai-control-line-hover);
+}
+
+.wenpai-app .wpcc-bench__input:focus {
+  outline: var(--wenpai-focus-width) solid var(--wenpai-focus-color);
+  outline-offset: var(--wenpai-focus-offset);
+  border-color: var(--wenpai-accent);
+}
+
+.wenpai-app .wpcc-bench__status {
+  margin: 0;
+  font-size: var(--wenpai-text-caption);
+  line-height: var(--wenpai-leading-caption);
+  color: var(--wenpai-ink-3);
+}
+
+.wenpai-app .wpcc-bench__status.is-warn {
+  color: var(--wenpai-warn-ink);
+}
+
+.wenpai-app .wpcc-bench__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--wenpai-space-3-5);
+}
+
+.wenpai-app .wpcc-bench__pane {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wenpai-space-2-5);
+  padding: var(--wenpai-space-4);
+  background: var(--wenpai-surface-soft);
+  border: 1px solid var(--wenpai-line-card);
+  border-radius: var(--wenpai-radius-md);
+  min-width: 0;
+}
+
+.wenpai-app .wpcc-bench__pane-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--wenpai-space-2);
+  padding-bottom: var(--wenpai-space-2);
+  border-bottom: 1px solid var(--wenpai-line);
+}
+
+.wenpai-app .wpcc-bench__pane-title {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--wenpai-space-1-5);
+  font-size: var(--wenpai-text-meta);
+  line-height: var(--wenpai-leading-meta);
+  font-weight: var(--wenpai-weight-regular);
+  color: var(--wenpai-ink);
+}
+
+.wenpai-app .wpcc-bench__pane-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 var(--wenpai-space-1-5);
+  border-radius: var(--wenpai-space-1);
+  background: var(--wenpai-card);
+  border: 1px solid var(--wenpai-line);
+  font-size: var(--wenpai-text-caption);
+  line-height: var(--wenpai-leading-caption);
+  color: var(--wenpai-ink-2);
+}
+
+.wenpai-app .wpcc-bench__pane-code {
+  font-family: var(--wenpai-font-mono);
+  font-size: var(--wenpai-text-caption);
+  line-height: var(--wenpai-leading-caption);
+  color: var(--wenpai-ink-3);
+}
+
+.wenpai-app .wpcc-bench__output {
+  margin: 0;
+  font-size: var(--wenpai-text-body);
+  line-height: var(--wenpai-leading-body);
+  color: var(--wenpai-ink);
+  overflow-wrap: anywhere;
+}
+
+.wenpai-app .wpcc-bench__phrase {
+  display: inline-block;
+  padding: 0 var(--wenpai-space-1);
+  border-radius: var(--wenpai-space-0-5);
+  background: var(--wenpai-accent-soft);
+  color: var(--wenpai-accent);
+}
+
+.wenpai-app .wpcc-bench__nc {
+  display: inline;
+  padding: 0 var(--wenpai-space-1);
+  border-radius: var(--wenpai-space-0-5);
+  background: var(--wenpai-mute-soft);
+  border: 1px solid var(--wenpai-line-strong);
+  color: var(--wenpai-ink-2);
+  font-family: var(--wenpai-font-mono);
+  font-size: var(--wenpai-text-caption);
+}
+
+/* 2. 快捷词片与标签点选条 */
+.wenpai-app .wpcc-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--wenpai-space-2);
+}
+
+.wenpai-app .wpcc-chips--below {
+  margin-top: var(--wenpai-space-2-5);
+}
+
+.wenpai-app .wpcc-chips__label {
+  font-size: var(--wenpai-text-caption);
+  line-height: var(--wenpai-leading-caption);
+  color: var(--wenpai-ink-3);
+}
+
+.wenpai-app .wpcc-chips__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--wenpai-space-1);
+  height: var(--wenpai-size-control-sm);
+  padding: 0 var(--wenpai-space-2-5);
+  border: 1px solid var(--wenpai-control-line);
+  border-radius: var(--wenpai-radius-sm);
+  background: var(--wenpai-card);
+  color: var(--wenpai-ink-2);
+  font: inherit;
+  font-size: var(--wenpai-text-caption);
+  line-height: 1;
+  font-weight: var(--wenpai-weight-regular);
+  cursor: pointer;
+}
+
+.wenpai-app .wpcc-chips__btn:hover {
+  border-color: var(--wenpai-accent);
+  color: var(--wenpai-accent);
+}
+
+.wenpai-app .wpcc-chips__btn:focus-visible {
+  outline: var(--wenpai-focus-width) solid var(--wenpai-focus-color);
+  outline-offset: var(--wenpai-focus-offset);
+}
+
+.wenpai-app .wpcc-chips__btn.is-active {
+  border-color: var(--wenpai-accent-line);
+  background: var(--wenpai-accent-soft);
+  color: var(--wenpai-accent);
+}
+
+/* 3. 启用语种矩阵（嵌在标准右控件栏内，左缘严格对齐） */
+.wenpai-app .wpcc-lang-box {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--wenpai-line-card);
+  border-radius: var(--wenpai-radius-md);
+  background: var(--wenpai-card);
+  padding: 0 var(--wenpai-space-3-5);
+}
+
+.wenpai-app .wpcc-lang-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--wenpai-space-3);
+  padding: var(--wenpai-space-3) 0;
+  border-bottom: 1px solid var(--wenpai-line-soft);
+}
+
+.wenpai-app .wpcc-lang-row:last-child {
+  border-bottom: 0;
+}
+
+.wenpai-app .wpcc-lang-row.is-disabled {
+  opacity: 0.62;
+}
+
+.wenpai-app .wpcc-lang-row__lead {
+  display: flex;
+  align-items: center;
+  gap: var(--wenpai-space-3);
+  min-width: 0;
+}
+
+.wenpai-app .wpcc-lang-row__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--wenpai-space-2);
+  min-width: 0;
+}
+
+.wenpai-app .wpcc-lang-row__name {
+  font-size: var(--wenpai-text-body);
+  line-height: var(--wenpai-leading-body);
+  font-weight: var(--wenpai-weight-regular);
+  color: var(--wenpai-ink);
+  cursor: pointer;
+}
+
+.wenpai-app .wpcc-lang-row__code {
+  font-family: var(--wenpai-font-mono);
+  font-size: var(--wenpai-text-caption);
+  line-height: var(--wenpai-leading-caption);
+  color: var(--wenpai-ink-3);
+}
+
+.wenpai-app .wpcc-lang-row__note {
+  font-size: var(--wenpai-text-caption);
+  line-height: var(--wenpai-leading-caption);
+  color: var(--wenpai-ink-3);
+}
+
+.wenpai-app .wpcc-lang-row__label {
+  display: flex;
+  align-items: center;
+  gap: var(--wenpai-space-2);
+  flex: none;
+}
+
+.wenpai-app .wpcc-lang-row__label-hint {
+  font-size: var(--wenpai-text-caption);
+  line-height: var(--wenpai-leading-caption);
+  color: var(--wenpai-ink-3);
+  white-space: nowrap;
+}
+
+.wenpai-app .wpcc-app-short-input {
+  width: calc(var(--wenpai-space-12) * 2.25);
+  height: var(--wenpai-size-control-sm);
+  padding: 0 var(--wenpai-space-2-5);
+  border: 1px solid var(--wenpai-control-line);
+  border-radius: var(--wenpai-radius-sm);
+  background: var(--wenpai-card);
+  color: var(--wenpai-ink);
+  font-size: var(--wenpai-text-meta);
+  line-height: var(--wenpai-leading-meta);
+  font-weight: var(--wenpai-weight-regular);
+  box-sizing: border-box;
+}
+
+/* 4. 前台切换器预览条与站点地图地址栈 */
+.wenpai-app .wpcc-switcher-stage {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--wenpai-space-3);
+  padding: var(--wenpai-space-3) var(--wenpai-space-3-5);
+  border: 1px solid var(--wenpai-line-card);
+  border-radius: var(--wenpai-radius-md);
+  background: var(--wenpai-surface-soft);
+}
+
+.wenpai-app .wpcc-switcher-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--wenpai-space-1-5);
+}
+
+.wenpai-app .wpcc-switcher-link {
+  display: inline-flex;
+  align-items: center;
+  height: var(--wenpai-space-7);
+  padding: 0 var(--wenpai-space-2-5);
+  border: 1px solid var(--wenpai-control-line);
+  border-radius: var(--wenpai-radius-sm);
+  background: var(--wenpai-card);
+  color: var(--wenpai-ink);
+  font-size: var(--wenpai-text-caption);
+  line-height: 1;
+}
+
+.wenpai-app .wpcc-switcher-link.is-current {
+  border-color: var(--wenpai-accent-line);
+  background: var(--wenpai-accent-soft);
+  color: var(--wenpai-accent);
+}
+
+.wenpai-app .wpcc-url-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wenpai-space-2);
+}
+
+.wenpai-app .wpcc-url-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--wenpai-space-2);
+  padding: var(--wenpai-space-2) var(--wenpai-space-3);
+  border: 1px solid var(--wenpai-line-card);
+  border-radius: var(--wenpai-radius-sm);
+  background: var(--wenpai-surface-soft);
+}
+
+.wenpai-app .wpcc-url-item__name {
+  font-size: var(--wenpai-text-caption);
+  line-height: var(--wenpai-leading-caption);
+  color: var(--wenpai-ink-2);
+}
+
+/* 5. 2x2 场景预设网格与行内确认条（零弹窗） */
+.wenpai-app .wpcc-preset-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--wenpai-space-3);
+}
+
+.wenpai-app .wpcc-preset-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--wenpai-space-2-5);
+  padding: var(--wenpai-space-3-5) var(--wenpai-space-4);
+  border: 1px solid var(--wenpai-line-card);
+  border-radius: var(--wenpai-radius-md);
+  background: var(--wenpai-surface-soft);
+}
+
+.wenpai-app .wpcc-preset-card__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--wenpai-space-3);
+}
+
+.wenpai-app .wpcc-preset-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wenpai-space-1);
+  min-width: 0;
+}
+
+.wenpai-app .wpcc-preset-card__title {
+  font-size: var(--wenpai-text-body);
+  line-height: var(--wenpai-leading-body);
+  font-weight: var(--wenpai-weight-regular);
+  color: var(--wenpai-ink);
+}
+
+.wenpai-app .wpcc-preset-card__desc {
+  font-size: var(--wenpai-text-caption);
+  line-height: var(--wenpai-leading-caption);
+  color: var(--wenpai-ink-3);
+}
+
+.wenpai-app .wpcc-preset-card__confirm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--wenpai-space-2);
+  padding: var(--wenpai-space-2) var(--wenpai-space-3);
+  border: 1px solid var(--wenpai-warn-line);
+  border-radius: var(--wenpai-radius-sm);
+  background: var(--wenpai-warn-tint);
+  color: var(--wenpai-warn-ink);
+  font-size: var(--wenpai-text-caption);
+  line-height: var(--wenpai-leading-caption);
+}
+
+.wenpai-app .wpcc-preset-card__actions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--wenpai-space-1-5);
+}
+
+.wenpai-app .wpcc-inline-receipt {
+  margin: var(--wenpai-space-3) 0 0;
+  padding: var(--wenpai-space-2-5) var(--wenpai-space-3-5);
+  border-radius: var(--wenpai-radius-sm);
+  background: var(--wenpai-ok-soft);
+  color: var(--wenpai-ok-ink);
+  font-size: var(--wenpai-text-meta);
+  line-height: var(--wenpai-leading-meta);
+}
+
+.wenpai-app .wpcc-inline-receipt.is-error {
+  background: var(--wenpai-bad-soft);
+  color: var(--wenpai-bad-ink);
+}
+
+.wenpai-app .wpcc-danger-submit {
+  margin-top: var(--wenpai-space-3);
+}
+
+.wenpai-app .wpcc-code-preview {
+  margin-top: var(--wenpai-space-3);
+}
+
+.wenpai-app #wpcc-url-preview-wrap .wenpai-preview__v,
+.wenpai-app #wpcc-url-preview-wrap code {
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-all;
+}
+
+.wenpai-app .wpcc-pre-wrap pre,
+.wenpai-app .wpcc-pre-wrap code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.wenpai-app .wpcc-nowrap-table th:last-child {
+  white-space: nowrap;
+}
+
+/* 6. 标准断点适配 */
+@media (max-width: 960px) {
+  .wenpai-app .wpcc-bench__grid,
+  .wenpai-app .wpcc-preset-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .wenpai-app .wpcc-lang-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .wenpai-app .wpcc-lang-row__label {
+    width: 100%;
+    justify-content: space-between;
+  }
+}

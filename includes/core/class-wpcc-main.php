@@ -1062,6 +1062,23 @@ class WPCC_Main {
      * 添加内容转换过滤器
      */
     private function add_content_conversion_filters(): void {
+        $has_no_conv_ja  = ! empty( $this->config->get_option( 'wpcc_no_conversion_ja', 0 ) );
+        $has_no_conv_tag = ! empty( $this->config->get_option( 'wpcc_no_conversion_tag', '' ) );
+
+        if ( ( $has_no_conv_ja || $has_no_conv_tag ) && function_exists( 'wpcc_no_conversion_filter' ) ) {
+            if ( ! function_exists( 'str_get_html' ) ) {
+                require_once __DIR__ . '/simple_html_dom.php';
+            }
+            add_filter( 'the_content', 'wpcc_no_conversion_filter', 15 );
+            add_filter( 'the_content_rss', 'wpcc_no_conversion_filter', 15 );
+            add_filter( 'the_excerpt', 'wpcc_no_conversion_filter', 15 );
+        }
+
+        if ( function_exists( 'wpcc_wrap_nc_markers' ) ) {
+            add_filter( 'the_content', 'wpcc_wrap_nc_markers', 1 );
+            add_filter( 'the_excerpt', 'wpcc_wrap_nc_markers', 1 );
+        }
+
         add_filter( 'the_content', 'zhconversion2', 20 );
         add_filter( 'the_content_rss', 'zhconversion2', 20 );
         add_filter( 'the_excerpt', 'zhconversion2', 20 );
@@ -1152,6 +1169,11 @@ class WPCC_Main {
             $home_url = $this->convert_link( home_url( '/' ), $target_lang );
             $home_pattern = preg_quote( esc_url( home_url( '' ) ), '|' );
             $buffer = preg_replace( '|(<a\s(?!class=\"wpcc_link\")[^<>]*?href=([\'\"]))' . $home_pattern . '/?(\2[^<>]*?>)|', '${1}' . esc_url( $home_url ) . '${3}', $buffer );
+        }
+        $has_no_conv_ja  = ! empty( $this->config->get_option( 'wpcc_no_conversion_ja', 0 ) );
+        $has_no_conv_tag = ! empty( $this->config->get_option( 'wpcc_no_conversion_tag', '' ) );
+        if ( ( $has_no_conv_ja || $has_no_conv_tag ) && function_exists( 'wpcc_no_conversion_filter' ) ) {
+            $buffer = wpcc_no_conversion_filter( $buffer );
         }
         return zhconversion2( $buffer ) . "\n" . '<!-- WP Chinese Converter Full Page Converted. Target Lang: ' . $target_lang . ' -->';
     }

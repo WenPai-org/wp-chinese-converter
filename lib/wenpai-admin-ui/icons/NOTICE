@@ -1,0 +1,10 @@
+RemixIcon line paths.
+
+These path `d` values come from a historical MIT-licensed RemixIcon release,
+inlined (not the icon font, not a CDN, not RemixIcon 4.9.x).
+
+The icon table is maintained directly in `icons/map.json` and `icons/paths.php`.
+
+Brand marks are NOT in this directory. Vendor logos are NOT in this directory.
+
+Lucide feather (ISC) is inlined in class-wenpai-admin-icons.php for brand marks; stroke, not Remix fill.

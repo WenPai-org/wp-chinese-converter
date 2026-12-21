@@ -338,7 +338,9 @@ $assert( strpos( $admin_out, 'WP Chinese Converter Plugin Debug Output' ) !== fa
 $main_src  = (string) file_get_contents( dirname( __DIR__ ) . '/wp-chinese-converter.php' );
 $admin_src = (string) file_get_contents( dirname( __DIR__ ) . '/includes/wpcc-admin.php' );
 $assert( strpos( $main_src, 'Tested up to: 7.2' ) !== false, 'wp-chinese-converter.php declares Tested up to: 7.2' );
-$assert( strpos( $main_src, 'Author URI: https://wpcy.com/wp-chinese-converter' ) !== false, 'wp-chinese-converter.php updates Author URI to wpcy.com' );
+$assert( strpos( $main_src, 'Author: 文派开源' ) !== false, 'wp-chinese-converter.php updates Author to 文派开源' );
+$assert( strpos( $main_src, 'Author URI: https://wpcy.com' ) !== false, 'wp-chinese-converter.php updates Author URI to wpcy.com' );
+$assert( strpos( $main_src, 'Plugin URI: https://wpcy.com/chinese-converter' ) !== false, 'wp-chinese-converter.php updates Plugin URI to wpcy.com/chinese-converter' );
 $assert( strpos( $main_src, 'Update URI: https://updates.wenpai.net' ) !== false, 'wp-chinese-converter.php keeps Update URI' );
 $assert( strpos( $main_src, 'Plugin Name: WP Chinese Converter' ) !== false, 'wp-chinese-converter.php keeps Plugin Name' );
 $assert( strpos( $admin_src, 'wp_ajax_my_action' ) === false, 'wp_ajax_my_action removed' );

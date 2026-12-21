@@ -17,7 +17,7 @@ class WPCC_Blocks {
         // 在 init 阶段注册样式句柄，供 block.json 中的 editorStyle 和 style 字段使用
         wp_register_style(
             'wpcc-blocks-editor',
-            plugins_url( 'assets/css/blocks-editor.css', dirname( dirname( __FILE__ ) ) ),
+            plugins_url( 'assets/css/block-editor.css', dirname( dirname( __FILE__ ) ) ),
             array(),
             wpcc_VERSION
         );
@@ -102,8 +102,10 @@ wpcc_VERSION,
             wp_register_script( 'wpcc-variant', plugins_url( 'assets/dist/wpcc-variant.umd.js', dirname( dirname( __FILE__ ) ) ), array(), wpcc_VERSION, false );
         }
 
-        // 为前端状态指示器的 dashicons 图标提供样式支持
-        wp_enqueue_style( 'dashicons' );
+        // 仅在页面包含转换状态区块时按需加载 dashicons
+        if ( function_exists( 'has_block' ) && has_block( 'wpcc/conversion-status' ) ) {
+            wp_enqueue_style( 'dashicons' );
+        }
 
         // 样式已在 init 阶段注册，这里只需要加载即可
         wp_enqueue_style( 'wpcc-blocks-frontend' );

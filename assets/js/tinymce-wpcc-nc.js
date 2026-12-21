@@ -36,7 +36,7 @@
       getMetadata: function () {
         return {
           name: 'WPCC No-Conversion Shortcode Helper',
-          url: 'https://wpcc.net'
+          url: 'https://wpcy.com/chinese-converter'
         };
       }
     };

@@ -106,7 +106,7 @@ $this->version = '1.5';
 			}
 
 			$remaining_keys = array_slice( $cache_keys, -$this->settings['max_cache_size'] );
-			update_option( 'wpcc_cache_keys', $remaining_keys );
+			update_option( 'wpcc_cache_keys', $remaining_keys, false );
 		}
 	}
 	
@@ -121,7 +121,7 @@ $this->version = '1.5';
 		
 		if ( ! in_array( $key, $keys, true ) ) {
 			$keys[] = $key;
-			update_option( $keys_option, $keys );
+			update_option( $keys_option, $keys, false );
 		}
 	}
 	

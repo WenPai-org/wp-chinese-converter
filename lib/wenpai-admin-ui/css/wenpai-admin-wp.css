@@ -1,0 +1,567 @@
+/* wenpai-admin-ui wp-admin collisions.
+ * Extracted from WPSSS 0.9.2 assets/css/admin.css (product selectors dropped).
+ * Loader adds body.wenpai-ui-page. Product still adds body.{slug}-admin.
+ * No raw colors: tokens come from css/wenpai-tokens.css (lint enforces).
+ */
+
+/* WP 后台里套 4.0 壳。token 在 css/wenpai-tokens.css（#wpcontent 在 .wenpai-app 外，--wenpai-bg 另挂在 body.wenpai-ui-page）。 */
+body.wenpai-ui-page {
+  margin: 0;
+  background: var(--wenpai-bg);
+}
+
+body.wenpai-ui-page #wpcontent,
+body.wenpai-ui-page #wpbody,
+body.wenpai-ui-page #wpbody-content {
+  background: var(--wenpai-bg);
+}
+
+body.wenpai-ui-page #wpcontent {
+  padding: 0;
+}
+
+body.wenpai-ui-page #wpbody-content {
+  padding-bottom: 0;
+  float: none;
+  overflow-x: clip;
+  min-width: 0;
+}
+
+body.wenpai-ui-page #wpfooter {
+  display: none;
+}
+
+/* Core WP version nag is site chrome, not product UI — hide on 4.0 shell pages. */
+body.wenpai-ui-page #wpbody-content > .update-nag,
+body.wenpai-ui-page .wenpai-app .wenpai-main > .update-nag {
+  display: none !important;
+}
+
+/* WP / third-party top bars: wrap + no float (pre-relocate). JS moves them into .wenpai-main. */
+body.wenpai-ui-page #wpbody-content > .notice,
+body.wenpai-ui-page #wpbody-content > .updated,
+body.wenpai-ui-page #wpbody-content > .error,
+body.wenpai-ui-page #wpbody-content > .fade,
+body.wenpai-ui-page .wenpai-app .wenpai-main > .notice:not(.info):not(.ok):not(.warn):not(.bad),
+body.wenpai-ui-page .wenpai-app .wenpai-main > .updated,
+body.wenpai-ui-page .wenpai-app .wenpai-main > .error,
+body.wenpai-ui-page .wenpai-app .wenpai-main > .fade {
+  display: block;
+  float: none;
+  clear: both;
+  width: auto;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  white-space: normal;
+}
+
+body.wenpai-ui-page #wpbody-content > .notice,
+body.wenpai-ui-page #wpbody-content > .updated,
+body.wenpai-ui-page #wpbody-content > .error,
+body.wenpai-ui-page #wpbody-content > .fade {
+  margin: var(--wenpai-space-4) var(--wenpai-space-8) var(--wenpai-space-4);
+}
+
+body.wenpai-ui-page .wenpai-app .wenpai-main > .notice:not(.info):not(.ok):not(.warn):not(.bad),
+body.wenpai-ui-page .wenpai-app .wenpai-main > .updated,
+body.wenpai-ui-page .wenpai-app .wenpai-main > .error,
+body.wenpai-ui-page .wenpai-app .wenpai-main > .fade {
+  margin: 0 0 var(--wenpai-space-3);
+}
+
+body.wenpai-ui-page #wpbody-content > .notice p,
+body.wenpai-ui-page #wpbody-content > .updated p,
+body.wenpai-ui-page #wpbody-content > .error p,
+body.wenpai-ui-page #wpbody-content > .fade p,
+body.wenpai-ui-page .wenpai-app .wenpai-main > .notice:not(.info):not(.ok):not(.warn):not(.bad) p,
+body.wenpai-ui-page .wenpai-app .wenpai-main > .updated p,
+body.wenpai-ui-page .wenpai-app .wenpai-main > .error p,
+body.wenpai-ui-page .wenpai-app .wenpai-main > .fade p {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  white-space: normal;
+  max-width: 100%;
+}
+
+body.wenpai-ui-page .wenpai-app,
+body.wenpai-ui-page .wenpai-app *,
+body.wenpai-ui-page .wenpai-app *::before,
+body.wenpai-ui-page .wenpai-app *::after {
+  box-sizing: border-box;
+}
+
+body.wenpai-ui-page .wenpai-app a,
+body.wenpai-ui-page .wenpai-app a:hover,
+body.wenpai-ui-page .wenpai-app a:focus,
+body.wenpai-ui-page .wenpai-app a:active {
+  text-decoration: none;
+}
+
+body.wenpai-ui-page .wenpai-app .card {
+  max-width: none;
+  margin-top: 0;
+  min-width: 0;
+}
+
+body.wenpai-ui-page .wenpai-app .wenpai-stack,
+body.wenpai-ui-page .wenpai-app .wenpai-stack > form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wenpai-space-5);
+}
+
+/* 卡内竖排的紧凑档。上面那条把 gap 定在 20，同级优先级才放得开。 */
+body.wenpai-ui-page .wenpai-app .wenpai-stack--sm { gap: var(--wenpai-space-3); }
+body.wenpai-ui-page .wenpai-app .wenpai-stack--xs { gap: var(--wenpai-space-2); }
+
+body.wenpai-ui-page .wenpai-app h1,
+body.wenpai-ui-page .wenpai-app h2,
+body.wenpai-ui-page .wenpai-app h3 {
+  color: var(--wenpai-ink);
+}
+
+body.wenpai-ui-page .wenpai-app .notice {
+  margin: 0;
+  border: 0;
+  box-shadow: none;
+}
+
+/* 压掉 WP 左边条之后，必须自己把条距写回来，否则多条会粘在一起。 */
+body.wenpai-ui-page .wenpai-app .notice + .notice {
+  margin-top: var(--wenpai-space-3);
+}
+body.wenpai-ui-page .wenpai-app .wenpai-stack > .notice {
+  margin: 0;
+}
+body.wenpai-ui-page .wenpai-app .wenpai-main > .wenpai-notice-wrap {
+  margin: 0 0 var(--wenpai-space-4);
+}
+body.wenpai-ui-page .wenpai-app .card > .notice {
+  margin-top: var(--wenpai-space-4);
+}
+body.wenpai-ui-page .wenpai-app .card > .notice + .notice {
+  margin-top: var(--wenpai-space-3);
+}
+body.wenpai-ui-page .wenpai-app .card > .notice:first-child {
+  margin-top: 0;
+}
+
+/* Keep specificity at (0,1,1): beats WP core forms.css (loaded earlier) while yielding to (0,2,x) component rules in wenpai-admin.css. */
+:where(body.wenpai-ui-page) .wenpai-app input:where([type="text"], [type="password"], [type="number"], [type="url"], [type="search"], [type="email"]),
+:where(body.wenpai-ui-page) .wenpai-app select {
+  width: 100%;
+  max-width: var(--wenpai-size-control-max);
+  height: var(--wenpai-size-control);
+  min-height: var(--wenpai-size-control);
+  max-height: var(--wenpai-size-control);
+  padding: 0 var(--wenpai-space-2-5);
+  line-height: var(--wenpai-leading-meta);
+  border: 1px solid var(--wenpai-control-line);
+  border-radius: var(--wenpai-radius-sm);
+  font: inherit;
+  font-size: var(--wenpai-text-body);
+  color: var(--wenpai-ink);
+  background-color: var(--wenpai-card);
+  box-shadow: none;
+}
+
+:where(body.wenpai-ui-page) .wenpai-app select {
+  appearance: none;
+  -webkit-appearance: none;
+  line-height: normal;
+  padding-inline-end: var(--wenpai-space-8);
+  cursor: pointer;
+  background: var(--wenpai-card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%237c818a'%3E%3Cpath d='M12 13.172l4.95-4.95 1.414 1.414L12 16 5.636 9.636 7.05 8.222z'/%3E%3C/svg%3E") no-repeat right 10px center / 16px 16px;
+}
+:where(body.wenpai-ui-page) .wenpai-app select::picker-icon {
+  display: none;
+  content: none;
+}
+
+/* 跟 WPCY 4.0 E：系统原生圆点 + accent，统一 16px 尺寸。 */
+body.wenpai-ui-page .wenpai-app .choice input[type="radio"] {
+  appearance: auto;
+  -webkit-appearance: radio;
+  width: 16px;
+  height: 16px;
+  min-width: 16px;
+  min-height: 16px;
+  margin: 3px 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  background-image: none;
+  box-shadow: none;
+  accent-color: var(--wenpai-accent);
+  flex: none;
+  cursor: pointer;
+}
+
+body.wenpai-ui-page .wenpai-app .choice input[type="radio"]:checked,
+body.wenpai-ui-page .wenpai-app .choice.is-on input[type="radio"] {
+  border: 0 !important;
+  background: none !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  accent-color: var(--wenpai-accent);
+}
+
+body.wenpai-ui-page .wenpai-app .choice input[type="radio"]::before {
+  display: none !important;
+  content: none !important;
+}
+
+body.wenpai-ui-page .wenpai-app input[type="number"] {
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+body.wenpai-ui-page .wenpai-app input::placeholder {
+  color: var(--wenpai-ink-3);
+}
+
+body.wenpai-ui-page .wenpai-app button.btn-primary:hover,
+body.wenpai-ui-page .wenpai-app button.btn-primary:focus {
+  background: var(--wenpai-accent-hover);
+  color: var(--wenpai-on-accent);
+  border-color: transparent;
+}
+
+body.wenpai-ui-page .wenpai-app button.btn-secondary,
+body.wenpai-ui-page .wenpai-app button.btn-secondary:focus {
+  background: var(--wenpai-card);
+  color: var(--wenpai-ink);
+  border: 1px solid var(--wenpai-line-strong);
+}
+
+body.wenpai-ui-page .wenpai-app button.btn-secondary:hover {
+  background: var(--wenpai-surface-soft);
+  color: var(--wenpai-ink);
+  border-color: var(--wenpai-line-hover);
+}
+
+body.wenpai-ui-page .wenpai-app .field[hidden] {
+  display: none;
+}
+
+body.wenpai-ui-page .wenpai-app input[type="number"]::-webkit-outer-spin-button,
+body.wenpai-ui-page .wenpai-app input[type="number"]::-webkit-inner-spin-button {
+  appearance: none;
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+body.wenpai-ui-page .wenpai-app .wenpai-page-head {
+  align-items: center;
+}
+
+body.wenpai-ui-page .wenpai-main > .wenpai-stack {
+  gap: var(--wenpai-space-5);
+}
+
+body.wenpai-ui-page .wenpai-app .mode .btn {
+  height: var(--wenpai-size-control-sm);
+  min-height: var(--wenpai-size-control-sm);
+  padding: 0 var(--wenpai-space-3);
+  font-size: var(--wenpai-text-meta);
+}
+
+body.wenpai-ui-page .wenpai-app .section-desc {
+  margin-bottom: var(--wenpai-space-2-5);
+}
+
+body.wenpai-ui-page .wenpai-app .card.wenpai-module-card {
+  padding: var(--wenpai-space-5) var(--wenpai-space-6);
+}
+
+body.wenpai-ui-page .wenpai-app .card.wenpai-help-hub-card {
+  padding: var(--wenpai-space-2) var(--wenpai-space-7);
+}
+
+body.wenpai-ui-page .wenpai-app .card.wenpai-help-hub-card > .simple-row {
+  padding-block: var(--wenpai-space-3-5);
+  min-height: 0;
+}
+
+body.wenpai-ui-page .wenpai-app .card.wenpai-card--equal,
+body.wenpai-ui-page .wenpai-app .card.wenpai-stat-hub.has-drawer-visible {
+  padding-block-end: 0;
+}
+
+@media (max-width: 960px) {
+  body.wenpai-ui-page .wenpai-app .wenpai-wrap {
+    padding-left: var(--wenpai-space-5);
+    padding-right: var(--wenpai-space-5);
+  }
+
+}
+
+@media (max-width: 782px) {
+  /* 顶栏折行规则只在 wenpai-admin.css 的 782 断点（账本：品牌+帮助/反馈一行，页签第二行）。 */
+  body.wenpai-ui-page .wenpai-app .choice-cards,
+  body.wenpai-ui-page .wenpai-app .choice-cards.is-vendors,
+  body.wenpai-ui-page .wenpai-app .choice-cards.is-vendors.is-compact {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+/* 控件反馈：点进去能看见，锁住的和能改的一眼分开。 */
+body.wenpai-ui-page .wenpai-app :is(input[type="text"], input[type="password"], input[type="number"], input[type="url"], input[type="search"], input[type="email"], input[type="date"], input[type="time"], input[type="datetime-local"], input[type="week"], select) {
+  transition: border-color var(--wenpai-motion-fast) var(--wenpai-motion-ease), box-shadow var(--wenpai-motion-fast) var(--wenpai-motion-ease), background-color var(--wenpai-motion-fast) var(--wenpai-motion-ease);
+}
+
+body.wenpai-ui-page .wenpai-app :is(input[type="text"], input[type="password"], input[type="number"], input[type="url"], input[type="search"], input[type="email"], input[type="date"], input[type="time"], input[type="datetime-local"], input[type="week"], select):hover {
+  border-color: var(--wenpai-control-line-hover);
+}
+
+body.wenpai-ui-page .wenpai-app :is(input[type="text"], input[type="password"], input[type="number"], input[type="url"], input[type="search"], input[type="email"], input[type="date"], input[type="time"], input[type="datetime-local"], input[type="week"], select, textarea):focus,
+body.wenpai-ui-page .wenpai-app :is(input[type="text"], input[type="password"], input[type="number"], input[type="url"], input[type="search"], input[type="email"], input[type="date"], input[type="time"], input[type="datetime-local"], input[type="week"], select, textarea).is-focused {
+  border-color: var(--wenpai-focus-color) !important;
+  box-shadow: 0 0 0 1px var(--wenpai-focus-color), 0 0 0 3px var(--wenpai-focus-halo) !important;
+  /* transparent outline keeps a visible ring in forced-colors mode */
+  outline: var(--wenpai-focus-width) solid transparent;
+  background-color: var(--wenpai-card);
+}
+
+body.wenpai-ui-page .wenpai-app .wenpai-fold__body :is(input[type="text"], input[type="password"], input[type="url"], input[type="search"], input[type="email"], input[type="number"], input[type="date"], input[type="time"], input[type="datetime-local"], input[type="week"], select) {
+  height: 32px;
+  min-height: 32px;
+  max-height: 32px;
+  font-size: var(--wenpai-text-meta);
+}
+
+/* Composite single-border inputs own their focus ring on the wrapper (never double-ring inner input). */
+body.wenpai-ui-page .wenpai-app .wenpai-color-capsule input[type="text"],
+body.wenpai-ui-page .wenpai-app .wenpai-color-capsule input[type="text"]:hover,
+body.wenpai-ui-page .wenpai-app .wenpai-color-capsule input[type="text"]:focus,
+body.wenpai-ui-page .wenpai-app .wenpai-tags input.wenpai-tags__input,
+body.wenpai-ui-page .wenpai-app .wenpai-tags input.wenpai-tags__input:hover,
+body.wenpai-ui-page .wenpai-app .wenpai-tags input.wenpai-tags__input:focus {
+  border: 0 !important;
+  box-shadow: none !important;
+  outline: none !important;
+  background-color: transparent !important;
+}
+
+body.wenpai-ui-page .wenpai-app .wenpai-color-capsule input[type="text"],
+body.wenpai-ui-page .wenpai-app .wenpai-fold__body .wenpai-color-capsule input[type="text"] {
+  height: 28px;
+  min-height: 28px;
+  max-height: 28px;
+}
+
+body.wenpai-ui-page .wenpai-app .wenpai-fold__body .wenpai-tags input.wenpai-tags__input {
+  height: auto;
+  min-height: 0;
+  max-height: none;
+}
+
+body.wenpai-ui-page .wenpai-app button.btn:hover,
+body.wenpai-ui-page .wenpai-app a.btn:hover {
+  box-shadow: none;
+}
+
+body.wenpai-ui-page .wenpai-app button.btn:focus-visible,
+body.wenpai-ui-page .wenpai-app a.btn:focus-visible {
+  outline: var(--wenpai-focus-width) solid var(--wenpai-focus-color);
+  outline-offset: var(--wenpai-focus-offset);
+  box-shadow: none;
+}
+
+body.wenpai-ui-page .wenpai-app button.btn[disabled],
+body.wenpai-ui-page .wenpai-app button.btn[disabled]:hover,
+body.wenpai-ui-page .wenpai-app a.btn[aria-disabled="true"],
+body.wenpai-ui-page .wenpai-app a.btn[aria-disabled="true"]:hover {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* Only interactive action rows bleed hover highlight; static/control rows keep flush dividers. */
+body.wenpai-ui-page .wenpai-app .simple-row.is-action {
+  margin: 0 calc(var(--wenpai-space-2) * -1);
+  padding-left: var(--wenpai-space-2);
+  padding-right: var(--wenpai-space-2);
+  border-radius: 0 0 var(--wenpai-radius-md) var(--wenpai-radius-md);
+}
+
+body.wenpai-ui-page .wenpai-app .simple-row.is-static {
+  cursor: default;
+}
+
+/* A whole-row link keeps the row's ink, and core's a:focus ring gives way to the kit ring. */
+body.wenpai-ui-page .wenpai-app a.simple-row,
+body.wenpai-ui-page .wenpai-app a.simple-row:hover,
+body.wenpai-ui-page .wenpai-app a.simple-row:focus {
+  color: inherit;
+  box-shadow: none;
+}
+
+body.wenpai-ui-page .wenpai-app a.simple-row:focus-visible {
+  outline: var(--wenpai-focus-width) solid var(--wenpai-focus-color);
+  outline-offset: calc(-1 * var(--wenpai-focus-width));
+}
+
+body.wenpai-ui-page .wenpai-app .simple-row.is-action:hover {
+  background: var(--wenpai-line-soft);
+}
+
+body.wenpai-ui-page .wenpai-app .simple-row .d.is-url {
+  max-width: none;
+  overflow-wrap: anywhere;
+  word-break: break-all;
+}
+
+body.wenpai-ui-page .wenpai-app .wenpai-tab:hover {
+  background: transparent;
+}
+
+/* 焦点不能和「选中」的 2px 底线长得一样。 */
+body.wenpai-ui-page .wenpai-app .wenpai-tab:focus-visible {
+  outline: var(--wenpai-focus-width) solid var(--wenpai-focus-color);
+  outline-offset: calc(-1 * var(--wenpai-focus-width));
+  box-shadow: none;
+}
+
+.simple-row.is-static .tile { transition: background var(--wenpai-motion-slow) var(--wenpai-motion-ease), color var(--wenpai-motion-slow) var(--wenpai-motion-ease); }
+
+body.wenpai-ui-page .wenpai-app .tbl,
+body.wenpai-ui-page .wenpai-app .tbl th,
+body.wenpai-ui-page .wenpai-app .tbl td {
+  border-spacing: 0;
+  box-shadow: none;
+  background: transparent;
+}
+
+body.wenpai-ui-page .wenpai-app pre.wenpai-code {
+  background: var(--wenpai-surface-soft);
+  border: 1px solid var(--wenpai-line-card);
+  box-shadow: none;
+}
+
+body.wenpai-ui-page .wenpai-app pre.wenpai-code code,
+body.wenpai-ui-page .wenpai-app div.wenpai-code pre code {
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+/* WP core pads <code>/<kbd> (padding/margin/13px); inline code.wenpai-code
+ * chips render flat like the prototype, so clear the admin chrome. */
+body.wenpai-ui-page .wenpai-app code.wenpai-code {
+  padding: 0;
+  margin: 0;
+  background: var(--wenpai-line-soft);
+  border: 0;
+  box-shadow: none;
+  font-family: var(--wenpai-font-mono);
+  font-size: inherit;
+  line-height: inherit;
+}
+
+body.wenpai-ui-page .wenpai-app .wenpai-code-row > code.wenpai-code {
+  padding: 0 var(--wenpai-space-2-5);
+  border: 1px solid var(--wenpai-line-card);
+  background: var(--wenpai-surface-soft);
+  font-size: var(--wenpai-text-caption);
+  line-height: var(--wenpai-leading-caption);
+  box-shadow: none;
+}
+
+@media (max-width: 600px) {
+  /* narrow: wp-admin layer. 600px matches the admin-bar switch. */
+  body.wenpai-ui-page #wpcontent,
+  body.wenpai-ui-page #wpbody,
+  body.wenpai-ui-page #wpbody-content,
+  body.wenpai-ui-page .wenpai-app,
+  body.wenpai-ui-page .wenpai-app .wenpai-wrap,
+  body.wenpai-ui-page .wenpai-app .wenpai-main,
+  body.wenpai-ui-page .wenpai-app .wenpai-head,
+  body.wenpai-ui-page .wenpai-app .card,
+  body.wenpai-ui-page .wenpai-app .field,
+  body.wenpai-ui-page .wenpai-app .field-ctl,
+  body.wenpai-ui-page .wenpai-app .wenpai-stack {
+    min-width: 0;
+    max-width: 100%;
+  }
+  :where(body.wenpai-ui-page) .wenpai-app input:where([type="text"], [type="password"], [type="number"], [type="url"], [type="search"], [type="email"]),
+  :where(body.wenpai-ui-page) .wenpai-app select,
+  :where(body.wenpai-ui-page) .wenpai-app textarea {
+    max-width: 100%;
+    min-width: 0;
+  }
+  body.wenpai-ui-page .wenpai-app .wenpai-page-head {
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+  body.wenpai-ui-page .wenpai-app .wenpai-page-head > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+  body.wenpai-ui-page .wenpai-app .mode {
+    flex: 1 1 100%;
+    margin-left: 0;
+  }
+  body.wenpai-ui-page .wenpai-app .simple-row {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    row-gap: var(--wenpai-space-2);
+  }
+  body.wenpai-ui-page .wenpai-app .simple-row .d {
+    max-width: none;
+  }
+  body.wenpai-ui-page .wenpai-app .simple-row .r {
+    margin-inline-start: var(--wenpai-row-indent, 52px);
+    flex: 1 1 calc(100% - var(--wenpai-row-indent, 52px));
+    min-width: 0;
+    justify-content: flex-start;
+  }
+  body.wenpai-ui-page .wenpai-app .simple-row .scope,
+  body.wenpai-ui-page .wenpai-app .simple-row .pill {
+    white-space: normal;
+    height: auto;
+    min-height: 24px;
+    max-width: 100%;
+  }
+  body.wenpai-ui-page .wenpai-app .wenpai-gate label {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--wenpai-space-2);
+    min-width: 0;
+  }
+  body.wenpai-ui-page .wenpai-app .wenpai-gate label > span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  body.wenpai-ui-page .wenpai-app .hint,
+  body.wenpai-ui-page .wenpai-app .wenpai-lede,
+  body.wenpai-ui-page .wenpai-app .section-desc {
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Narrow / touch: overflow-x:hidden on #wpbody-content shifts native <select> popovers. */
+@media (max-width: 782px) {
+  body.wenpai-ui-page #wpbody-content {
+    overflow-x: visible;
+  }
+}
+
+/* 字段出错（aria-invalid）：红边框；聚焦时仍是焦点环。 */
+body.wenpai-ui-page .wenpai-app .wenpai-field [aria-invalid="true"]:is(input, select, textarea),
+body.wenpai-ui-page .wenpai-app .wenpai-field [aria-invalid="true"]:is(input, select, textarea):hover {
+  border-color: var(--wenpai-bad);
+}
+body.wenpai-ui-page .wenpai-app .wenpai-field.is-invalid input[type="checkbox"],
+body.wenpai-ui-page .wenpai-app .wenpai-field.is-invalid input[type="radio"] {
+  outline: 1px solid var(--wenpai-bad);
+  outline-offset: 1px;
+}
+
+/* 0.6.0: media/date controls keep intrinsic width; wp-scoped 100% rules above would stretch them. */
+body.wenpai-ui-page .wenpai-app .wenpai-media-row input[type="text"] { width: 16em; }

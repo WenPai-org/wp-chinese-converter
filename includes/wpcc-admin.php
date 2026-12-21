@@ -12,88 +12,20 @@
 // 添加管理员功能：手动刷新重写规则
 add_action( 'wp_ajax_wpcc_flush_rewrite_rules', 'wpcc_ajax_flush_rewrite_rules' );
 function wpcc_ajax_flush_rewrite_rules() {
-    // 权限检查
     if ( ! current_user_can( 'manage_options' ) ) {
-        wp_die( '无权限操作' );
+        wp_send_json_error( __( '无权限操作。', 'wp-chinese-converter' ), 403 );
+        return;
     }
-    
-    // 验证nonce
+
     if ( empty( $_POST['nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['nonce'] ) ), 'wpcc_admin_nonce' ) ) {
-        wp_die( '安全验证失败' );
+        wp_send_json_error( __( '安全验证失败。', 'wp-chinese-converter' ), 403 );
+        return;
     }
-    
-    // 刷新重写规则
+
     flush_rewrite_rules( false );
     update_option( 'wpcc_rewrite_autoflush_ts', time() );
-    
-    wp_send_json_success( '重写规则已刷新' );
-}
 
-// 添加管理面板提示
-add_action( 'admin_notices', 'wpcc_rewrite_rules_notice' );
-function wpcc_rewrite_rules_notice() {
-    // 仅在WPCC设置页面显示
-    $screen = get_current_screen();
-    if ( ! $screen || strpos( $screen->id, 'wpcc' ) === false ) {
-        return;
-    }
-    
-    global $wpcc_options;
-    if ( empty( $wpcc_options['wpcc_use_permalink'] ) ) {
-        return;
-    }
-    
-    // 检查是否存在语言规则
-    $rules = get_option( 'rewrite_rules', [] );
-    $enabled_langs = $wpcc_options['wpcc_used_langs'] ?? [];
-    if ( empty( $enabled_langs ) ) {
-        return;
-    }
-    
-    $reg = implode( '|', $enabled_langs );
-    $expected = '^(' . $reg . '|zh|zh-reset)/?$';
-    $has_rule = false;
-    
-    foreach ( $rules as $regex => $query ) {
-        if ( $regex === $expected && strpos( $query, 'variant=' ) !== false ) {
-            $has_rule = true;
-            break;
-        }
-    }
-    
-    if ( ! $has_rule ) {
-        echo '<div class="notice notice-warning is-dismissible">';
-        echo '<p><strong>WP Chinese Converter:</strong> 检测到语言重写规则可能未正确配置，这可能导致语言主页404错误。 ';
-        echo '<a href="#" id="wpcc-flush-rules" class="button button-secondary">刷新重写规则</a></p>';
-        echo '</div>';
-        
-        // 添加JavaScript
-        echo '<script type="text/javascript">
-jQuery(document).ready(function($) {
-    $("#wpcc-flush-rules").on("click", function(e) {
-        e.preventDefault();
-        var button = $(this);
-        button.prop("disabled", true).text("刷新中...");
-        
-        $.post(ajaxurl, {
-            action: "wpcc_flush_rewrite_rules",
-            nonce: "' . esc_js( wp_create_nonce( 'wpcc_admin_nonce' ) ) . '"
-        }, function(response) {
-            if (response.success) {
-                button.closest(".notice").fadeOut();
-                $(".wrap h1").after("<div class=\"notice notice-success is-dismissible\"><p>重写规则已成功刷新！请测试语言主页是否能正常访问。</p></div>");
-            } else {
-                alert("刷新失败：" + response.data);
-                button.prop("disabled", false).text("刷新重写规则");
-            }
-        }).fail(function() {
-            alert("请求失败，请稍后再试");
-            button.prop("disabled", false).text("刷新重写规则");
-        });
-    });
-});
-</script>';
-    }
+    wp_send_json_success( array( 'message' => __( '已重新生成多语言重写规则。', 'wp-chinese-converter' ) ) );
 }
 
 // 防止直接访问
@@ -102,13 +34,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * 初始化管理员界面
+ * 初始化管理员控制器（同时供 admin_menu、admin_enqueue_scripts、wp_ajax_* 与 admin_post_* 使用）
  */
 function wpcc_admin_init() {
 	global $wpcc_admin;
-	require_once __DIR__ . '/admin/class-wpcc-admin.php';
-	$wpcc_admin = new wpcc_Admin();
-	add_filter( 'plugin_action_links', array( $wpcc_admin, 'action_links' ), 10, 2 );
+	if ( ! $wpcc_admin instanceof wpcc_Admin ) {
+		require_once __DIR__ . '/admin/class-wpcc-admin.php';
+		$wpcc_admin = new wpcc_Admin();
+	}
+	return $wpcc_admin;
 }
 
 /**
@@ -203,8 +137,11 @@ function wpcc_conversion_meta_box_callback( $post ) {
 
 	$history = WPCC_Post_Conversion_Backup::get_history( $post->ID );
 	if ( is_wp_error( $history ) || empty( $history ) ) {
+		$settings_url = class_exists( 'WPCC_Suite_Integration', false )
+			? WPCC_Suite_Integration::settings_url()
+			: admin_url( 'options-general.php?page=wp-chinese-converter' );
 		echo '<p id="wpcc-conversion-history-empty">' . esc_html__( 'No saved conversion history is available for this post.', 'wp-chinese-converter' ) . '</p>';
-		echo '<p><a href="' . esc_url( admin_url( 'admin.php?page=wp-chinese-converter' ) ) . '">' . esc_html__( 'Conversion settings', 'wp-chinese-converter' ) . '</a></p>';
+		echo '<p><a href="' . esc_url( $settings_url ) . '">' . esc_html__( 'Conversion settings', 'wp-chinese-converter' ) . '</a></p>';
 		return;
 	}
 
@@ -218,7 +155,7 @@ function wpcc_conversion_meta_box_callback( $post ) {
 				$created = ! empty( $entry['created_at'] ) ? date_i18n( 'Y-m-d H:i:s', (int) $entry['created_at'] ) : __( 'Unknown time', 'wp-chinese-converter' );
 				$label   = sprintf(
 					/* translators: 1: conversion time, 2: target language, 3: conversion engine. */
-					__( '%1$s — %2$s / %3$s', 'wp-chinese-converter' ),
+					__( '%1$s · %2$s / %3$s', 'wp-chinese-converter' ),
 					$created,
 					(string) ( $entry['target'] ?? '' ),
 					(string) ( $entry['engine'] ?? '' )
@@ -373,14 +310,9 @@ function wpcc_render_navigation_block( $block_content, $block ) {
 }
 
 
-// 注册管理钩子
-// 注意：网络管理菜单现在由 wpcc-network-settings.php 处理
-if ( is_multisite() && wpcc_mobile_exist( 'network' ) ) {
-	// add_action( 'network_admin_menu', 'wpcc_admin_init' ); // 已被新的网络设置模块替代
-	add_action( 'admin_menu', 'wpcc_admin_init' );
-} else {
-	add_action( 'admin_menu', 'wpcc_admin_init' );
-}
+// 注册管理控制器：在 init 阶段实例化以保证 admin_menu、admin_enqueue_scripts、wp_ajax_* 与 admin_post_* 全部挂载
+add_action( 'init', 'wpcc_admin_init', 5 );
+add_action( 'admin_menu', 'wpcc_admin_init', 5 );
 
 // 注册编辑器增强钩子
 add_action( 'admin_print_footer_scripts', 'wpcc_appthemes_add_quicktags' );

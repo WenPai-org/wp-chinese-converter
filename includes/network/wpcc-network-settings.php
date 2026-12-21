@@ -202,11 +202,15 @@ class WPCC_Network_Settings
             ? sanitize_key(wp_unslash($_GET["tab"]))
             : "network";
 
+        if (class_exists("Wenpai_Admin_Loader", false)) {
+            Wenpai_Admin_Loader::enqueue(["full" => true, "body" => "wpcc-admin"]);
+        }
+
         wp_enqueue_style(
             "wpcc-admin",
             plugin_dir_url(
                 dirname(dirname(__DIR__)) . "/wp-chinese-converter.php",
-            ) . "assets/admin/admin.css",
+            ) . "assets/admin/wpcc-admin.css",
             [],
             wpcc_VERSION,
         );
@@ -215,8 +219,8 @@ class WPCC_Network_Settings
             "wpcc-admin",
             plugin_dir_url(
                 dirname(dirname(__DIR__)) . "/wp-chinese-converter.php",
-            ) . "assets/admin/admin.js",
-            ["jquery"],
+            ) . "assets/admin/wpcc-admin.js",
+            [],
             wpcc_VERSION,
             true,
         );

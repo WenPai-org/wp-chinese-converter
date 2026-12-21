@@ -2,8 +2,8 @@
 /*
  * Plugin Name: WP Chinese Converter
  * Description: Adds the language conversion function between Chinese Simplified and Chinese Traditional to your WP Website.
- * Author: WPCC.NET
- * Author URI: https://wpcy.com/wp-chinese-converter
+ * Author: 文派开源
+ * Author URI: https://wpcy.com
  * Text Domain: wp-chinese-converter
  * Domain Path: /languages
  * Version: 1.5.1
@@ -12,7 +12,7 @@
  * Requires PHP: 8.1
  * License: GPLv3 or later
  * License URI: http://www.gnu.org/licenses/gpl-3.0.html
- * Plugin URI: https://wpcy.com/wp-chinese-converter
+ * Plugin URI: https://wpcy.com/chinese-converter
  * Update URI: https://updates.wenpai.net
  */
 
@@ -89,6 +89,12 @@ if ( ! is_readable( $wpcc_autoload ) ) {
 }
 require_once $wpcc_autoload;
 
+// 载入文派后台界面套件（顶级文件注册候选，由 plugins_loaded 选出全站最高版本）
+$wpcc_admin_ui_loader = __DIR__ . '/lib/wenpai-admin-ui/php/load.php';
+if ( is_readable( $wpcc_admin_ui_loader ) ) {
+	require_once $wpcc_admin_ui_loader;
+}
+
 // 载入核心依赖
 require_once dirname(__FILE__) .
     "/includes/core/class-wpcc-exception-handler.php";
@@ -104,6 +110,9 @@ require_once dirname(__FILE__) . "/includes/core/class-wpcc-presets.php";
 require_once dirname(__FILE__) . "/includes/core/class-wpcc-main.php";
 require_once dirname(__FILE__) . "/includes/blocks/blocks-init.php";
 require_once dirname(__FILE__) . "/includes/class-wpcc-updater.php";
+require_once dirname(__FILE__) . "/includes/admin/class-wpcc-suite-integration.php";
+
+WPCC_Suite_Integration::init( __FILE__ );
 
 add_action(
     'plugins_loaded',

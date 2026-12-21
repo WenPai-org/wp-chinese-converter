@@ -1184,35 +1184,68 @@ function wpcc_wrap_nc_markers( $content ) {
  * 过滤器 - 不转换指定标签内容
  */
 function wpcc_no_conversion_filter( $str ) {
-	global $wpcc_options;
-
-	$html = str_get_html( $str );
-	if ( $html == false ) {
+	if ( ! is_string( $str ) || '' === $str ) {
 		return $str;
 	}
+
+	global $wpcc_options;
+	$opts = is_array( $wpcc_options ) ? $wpcc_options : array();
+	if ( empty( $opts ) && class_exists( 'WPCC_Config', false ) ) {
+		$opts = WPCC_Config::get_instance()->get_all_options();
+	}
+
 	$query = '';
 
-	if ( ! empty( $wpcc_options['wpcc_no_conversion_ja'] ) ) {
+	if ( ! empty( $opts['wpcc_no_conversion_ja'] ) ) {
 		$query .= '*[lang="ja"]';
 	}
 
-	if ( ! empty( $wpcc_options['wpcc_no_conversion_tag'] ) ) {
-		if ( $query != '' ) {
+	if ( ! empty( $opts['wpcc_no_conversion_tag'] ) ) {
+		if ( '' !== $query ) {
 			$query .= ',';
 		}
-		if ( preg_match( '/^[a-z1-9|]+$/', $wpcc_options['wpcc_no_conversion_tag'] ) ) {
-			$query .= str_replace( '|', ',', $wpcc_options['wpcc_no_conversion_tag'] );
+		$tag_rule = trim( (string) $opts['wpcc_no_conversion_tag'] );
+		if ( preg_match( '/^[a-z1-9|]+$/', $tag_rule ) ) {
+			$query .= str_replace( '|', ',', $tag_rule );
 		} else {
-			$query .= $wpcc_options['wpcc_no_conversion_tag'];
+			$query .= $tag_rule;
 		}
 	}
 
-	$elements = $html->find( $query );
-	if ( count( $elements ) == 0 ) {
+	if ( '' === $query ) {
 		return $str;
 	}
+
+	if ( ! function_exists( 'str_get_html' ) ) {
+		require_once __DIR__ . '/core/simple_html_dom.php';
+	}
+
+	$html = str_get_html( $str, true, true, DEFAULT_TARGET_CHARSET, false );
+	if ( false === $html ) {
+		return $str;
+	}
+
+	$elements = $html->find( $query );
+	if ( ! is_array( $elements ) || count( $elements ) === 0 ) {
+		return $str;
+	}
+
+	$wrapped = array();
 	foreach ( $elements as $element ) {
-		$id = wpcc_id();
+		$ancestor = $element->parent();
+		$nested   = false;
+		while ( $ancestor ) {
+			if ( in_array( $ancestor, $wrapped, true ) ) {
+				$nested = true;
+				break;
+			}
+			$ancestor = $ancestor->parent();
+		}
+		if ( $nested ) {
+			continue;
+		}
+		$wrapped[]          = $element;
+		$id                 = wpcc_id();
 		$element->innertext = '<!--wpcc_NC' . $id . '_START-->' . $element->innertext . '<!--wpcc_NC' . $id . '_END-->';
 	}
 
@@ -1224,7 +1257,10 @@ function wpcc_no_conversion_filter( $str ) {
  */
 function wpcc_id() {
 	global $_wpcc_id;
-	return $_wpcc_id ++;
+	if ( ! is_int( $_wpcc_id ) ) {
+		$_wpcc_id = 0;
+	}
+	return $_wpcc_id++;
 }
 
 
