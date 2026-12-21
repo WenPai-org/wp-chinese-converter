@@ -110,7 +110,7 @@ class WPCC_Suite_Integration {
 		$defaults         = array(
 			'name'         => __( '文派译词', 'wp-chinese-converter' ),
 			'brand'        => __( '文派译词', 'wp-chinese-converter' ),
-			'plugin_name'  => 'WP Chinese Converter',
+			'plugin_name'  => 'WPCC',
 			'subtitle'     => __( '中文简繁与地区习惯词转换', 'wp-chinese-converter' ),
 			'homepage_url' => self::DOCS_URL,
 			'docs_url'     => self::DOCS_URL,
