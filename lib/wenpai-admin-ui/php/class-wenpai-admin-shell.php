@@ -108,7 +108,18 @@ if ( ! class_exists( 'Wenpai_Admin_Shell', false ) ) {
 			}
 			self::$row_icon_style = $icon_style;
 			$app_cls              = 'wenpai-app' . ( 'bare' === $icon_style ? ' wenpai-app--bare-icons' : '' );
-			echo '<div class="' . esc_attr( $app_cls ) . '"' . ( '' !== $slug ? ' data-wenpai-product="' . esc_attr( $slug ) . '"' : '' ) . self::dev_audit_attrs( 'shell_open' ) . '>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- dev_audit_attrs() escapes attribute values.
+			$ctrl_state           = self::resolve_shell_control_state( $args, $slug );
+			$ctrl_attrs           = '';
+			if ( ! empty( $ctrl_state['active'] ) && 'hybrid' !== $ctrl_state['mode'] ) {
+				$ctrl_attrs .= ' data-control-mode="' . esc_attr( $ctrl_state['mode'] ) . '"';
+				if ( 'agent_only' === $ctrl_state['mode'] && ! empty( $ctrl_state['break_glass_active'] ) ) {
+					$ctrl_attrs .= ' data-break-glass="active"';
+					if ( null !== $ctrl_state['break_glass_until'] ) {
+						$ctrl_attrs .= ' data-break-glass-until="' . esc_attr( (string) $ctrl_state['break_glass_until'] ) . '"';
+					}
+				}
+			}
+			echo '<div class="' . esc_attr( $app_cls ) . '"' . ( '' !== $slug ? ' data-wenpai-product="' . esc_attr( $slug ) . '"' : '' ) . $ctrl_attrs . self::dev_audit_attrs( 'shell_open' ) . '>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $ctrl_attrs and dev_audit_attrs() escape attribute values.
 			echo '<div class="wenpai-top"><div class="wenpai-wrap">';
 			echo '<div class="wenpai-head">';
 			echo '<a class="wenpai-brand" href="' . esc_url( $home ) . '">';
@@ -174,6 +185,12 @@ if ( ! class_exists( 'Wenpai_Admin_Shell', false ) ) {
 			}
 			echo '</div>';
 			echo '</div></div></div>';
+			if ( ! empty( $ctrl_state['active'] ) && 'hybrid' !== $ctrl_state['mode'] && class_exists( 'Wenpai_Admin_UI', false ) ) {
+				$bar_cfg                = isset( $args['control_bar'] ) && is_array( $args['control_bar'] ) ? $args['control_bar'] : array();
+				$bar_cfg['plugin_slug'] = $slug;
+				$bar_cfg['state']       = $ctrl_state;
+				echo Wenpai_Admin_UI::agent_control_mode_bar_html( $bar_cfg ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside agent_control_mode_bar_html().
+			}
 			$mc = isset( $args['main_class'] ) ? ' ' . $args['main_class'] : '';
 			echo '<main class="' . esc_attr( 'wenpai-main wenpai-wrap' . $mc ) . '">';
 		}
@@ -295,7 +312,7 @@ if ( ! class_exists( 'Wenpai_Admin_Shell', false ) ) {
 		 * Register standardized WordPress Plugins list (`plugins.php`) action links and row meta links.
 		 *
 		 * Action links prepend 「设置」 (plus optional extra actions such as 「模板库」).
-		 * Row meta appends 「插件主页」 / 「使用文档」 / 「问题反馈」 while respecting white-label `hide_links`.
+		 * Row meta appends 「插件主页」 / 「文档」 (D-56: drops 「问题反馈」 from plugins.php) while respecting white-label `hide_links`.
 		 *
 		 * @since 0.15.0
 		 *
@@ -393,6 +410,10 @@ if ( ! class_exists( 'Wenpai_Admin_Shell', false ) ) {
 						}
 					}
 
+					$docs_label = isset( $args['docs_label'] ) && is_scalar( $args['docs_label'] ) && '' !== trim( (string) $args['docs_label'] )
+						? trim( (string) $args['docs_label'] )
+						: '文档';
+
 					$meta_map = array(
 						array(
 							'url'   => $hide_links ? '' : ( ! empty( $display['homepage_url'] ) ? (string) $display['homepage_url'] : $defaults['homepage_url'] ),
@@ -400,11 +421,7 @@ if ( ! class_exists( 'Wenpai_Admin_Shell', false ) ) {
 						),
 						array(
 							'url'   => ! empty( $display['docs_url'] ) ? (string) $display['docs_url'] : ( $hide_links ? '' : $defaults['docs_url'] ),
-							'label' => '使用文档',
-						),
-						array(
-							'url'   => ! empty( $display['feedback_url'] ) ? (string) $display['feedback_url'] : ( $hide_links ? '' : $defaults['feedback_url'] ),
-							'label' => '问题反馈',
+							'label' => $docs_label,
 						),
 					);
 
