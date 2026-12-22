@@ -111,8 +111,10 @@ require_once dirname(__FILE__) . "/includes/core/class-wpcc-main.php";
 require_once dirname(__FILE__) . "/includes/blocks/blocks-init.php";
 require_once dirname(__FILE__) . "/includes/class-wpcc-updater.php";
 require_once dirname(__FILE__) . "/includes/admin/class-wpcc-suite-integration.php";
+require_once dirname(__FILE__) . "/includes/class-wpcc-abilities.php";
 
 WPCC_Suite_Integration::init( __FILE__ );
+WPCC_Abilities::register_hooks();
 
 add_action(
     'plugins_loaded',

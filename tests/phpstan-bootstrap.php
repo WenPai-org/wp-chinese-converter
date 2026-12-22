@@ -27,3 +27,28 @@ if ( ! function_exists( 'str_get_html' ) ) {
 }
 
 if ( ! defined( 'DEFAULT_TARGET_CHARSET' ) ) { define( 'DEFAULT_TARGET_CHARSET', 'UTF-8' ); }
+
+if ( ! function_exists( 'wp_register_ability_category' ) ) {
+	function wp_register_ability_category( string $slug, array $args = array() ) {
+		unset( $slug, $args );
+		return true;
+	}
+}
+if ( ! function_exists( 'wp_has_ability_category' ) ) {
+	function wp_has_ability_category( string $slug ): bool {
+		unset( $slug );
+		return false;
+	}
+}
+if ( ! function_exists( 'wp_register_ability' ) ) {
+	function wp_register_ability( string $name, array $args = array() ) {
+		unset( $name, $args );
+		return true;
+	}
+}
+if ( ! function_exists( 'wp_has_ability' ) ) {
+	function wp_has_ability( string $name ): bool {
+		unset( $name );
+		return false;
+	}
+}
