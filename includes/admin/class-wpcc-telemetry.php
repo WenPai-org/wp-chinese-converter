@@ -102,7 +102,7 @@ final class WPCC_Telemetry {
 			if ( is_readable( $loader ) ) {
 				require_once $loader;
 			}
-			if ( ! class_exists( '\WenPai\PluginCore\Ecosystem\SuiteRegistrar' ) && function_exists( 'wenpai_plugin_core_boot' ) ) {
+			if ( ! class_exists( '\WenPai\PluginCore\Ecosystem\SuiteRegistrar' ) && ! ( defined( 'WPINC' ) && function_exists( 'did_action' ) && ! did_action( 'plugins_loaded' ) ) && function_exists( 'wenpai_plugin_core_boot' ) ) {
 				wenpai_plugin_core_boot();
 			}
 		}

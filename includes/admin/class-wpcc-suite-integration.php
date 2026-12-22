@@ -36,11 +36,18 @@ class WPCC_Suite_Integration {
 		if ( ! class_exists( 'WPCC_Telemetry', false ) && is_readable( $tel_file ) ) {
 			require_once $tel_file;
 		}
-		if ( class_exists( 'WPCC_Multisite_Store', false ) ) {
-			WPCC_Multisite_Store::register_hooks();
-		}
-		if ( class_exists( 'WPCC_Telemetry', false ) ) {
-			WPCC_Telemetry::init();
+		$boot_golden = static function () {
+			if ( class_exists( 'WPCC_Multisite_Store', false ) ) {
+				WPCC_Multisite_Store::register_hooks();
+			}
+			if ( class_exists( 'WPCC_Telemetry', false ) ) {
+				WPCC_Telemetry::init();
+			}
+		};
+		if ( function_exists( 'add_action' ) && function_exists( 'did_action' ) && ! did_action( 'plugins_loaded' ) ) {
+			add_action( 'plugins_loaded', $boot_golden, 12 );
+		} else {
+			$boot_golden();
 		}
 		if ( self::$initialized || ! function_exists( 'add_filter' ) ) {
 			return;
