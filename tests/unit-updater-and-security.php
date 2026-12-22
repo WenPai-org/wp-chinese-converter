@@ -199,7 +199,7 @@ $updater_new  = new WPCC_Updater(
 							'id'           => 'updates.wenpai.net/wp-chinese-converter',
 							'slug'         => 'wp-chinese-converter',
 							'version'      => '1.5.2',
-							'url'          => 'https://wpcy.com/wp-chinese-converter',
+							'url'          => 'https://wpcy.com/chinese-converter',
 							'package'      => 'https://updates.wenpai.net/download/wp-chinese-converter-1.5.2.zip',
 							'icons'        => array(
 								'svg' => 'https://updates.wenpai.net/assets/icon.svg',
@@ -300,7 +300,7 @@ $updater_info = new WPCC_Updater(
 					'name'     => 'WP Chinese Converter',
 					'slug'     => 'wp-chinese-converter',
 					'version'  => '1.5.2',
-					'homepage' => 'https://wpcy.com/wp-chinese-converter',
+					'homepage' => 'https://wpcy.com/chinese-converter',
 					'tested'   => '7.2',
 				)
 			),
