@@ -24,13 +24,31 @@ class WPCC_Suite_Integration {
 		if ( '' !== $plugin_file ) {
 			self::$plugin_file = $plugin_file;
 		}
+		$ms_file  = dirname( __DIR__ ) . '/class-wpcc-multisite-store.php';
+		$ui_file  = __DIR__ . '/class-wpcc-multisite-ui.php';
+		$tel_file = __DIR__ . '/class-wpcc-telemetry.php';
+		if ( ! class_exists( 'WPCC_Multisite_Store', false ) && is_readable( $ms_file ) ) {
+			require_once $ms_file;
+		}
+		if ( ! class_exists( 'WPCC_Multisite_UI', false ) && is_readable( $ui_file ) ) {
+			require_once $ui_file;
+		}
+		if ( ! class_exists( 'WPCC_Telemetry', false ) && is_readable( $tel_file ) ) {
+			require_once $tel_file;
+		}
+		if ( class_exists( 'WPCC_Multisite_Store', false ) ) {
+			WPCC_Multisite_Store::register_hooks();
+		}
+		if ( class_exists( 'WPCC_Telemetry', false ) ) {
+			WPCC_Telemetry::init();
+		}
 		if ( self::$initialized || ! function_exists( 'add_filter' ) ) {
 			return;
 		}
 
-		add_filter( 'wenpai_site_diagnostics', array( __CLASS__, 'filter_site_diagnostics' ) );
-		add_filter( 'wenpai_admin_ui_site_diagnostics', array( __CLASS__, 'filter_site_diagnostics' ) );
-		add_filter( 'wpcy_service_status', array( __CLASS__, 'filter_service_status' ), 10, 2 );
+		add_filter( 'wenpai_site_diagnostics', array( __CLASS__, 'filter_site_diagnostics' ), 20 );
+		add_filter( 'wenpai_admin_ui_site_diagnostics', array( __CLASS__, 'filter_site_diagnostics' ), 20 );
+		add_filter( 'wpcy_service_status', array( __CLASS__, 'filter_service_status' ), 20, 2 );
 
 		if ( function_exists( 'add_action' ) ) {
 			add_action( 'plugins_loaded', array( __CLASS__, 'register_plugin_links' ), 10 );
@@ -251,7 +269,9 @@ class WPCC_Suite_Integration {
 	}
 
 	public static function collect_diagnostics_snapshot(): array {
-		$options = function_exists( 'get_option' ) ? get_option( 'wpcc_options', array() ) : array();
+		$options = ( class_exists( 'WPCC_Multisite_Store', false ) && function_exists( 'is_multisite' ) && is_multisite() )
+			? WPCC_Multisite_Store::effective_options()
+			: ( function_exists( 'get_option' ) ? get_option( 'wpcc_options', array() ) : array() );
 		if ( ! is_array( $options ) ) {
 			$options = array();
 		}
@@ -318,7 +338,10 @@ class WPCC_Suite_Integration {
 		$display = self::display();
 		$snap    = self::collect_diagnostics_snapshot();
 
-		$entries[ self::SLUG ] = array(
+		$prev                  = isset( $entries[ self::SLUG ] ) && is_array( $entries[ self::SLUG ] ) ? $entries[ self::SLUG ] : array();
+		$entries[ self::SLUG ] = array_merge(
+			$prev,
+			array(
 			'slug'                   => self::SLUG,
 			'label'                  => $display['brand'],
 			'plugin_name'            => $display['plugin_name'],
@@ -333,6 +356,7 @@ class WPCC_Suite_Integration {
 			'object_cache'           => $snap['object_cache'],
 			'wp_version'             => $snap['wp_version'],
 			'php_version'            => $snap['php_version'],
+			)
 		);
 		return $entries;
 	}

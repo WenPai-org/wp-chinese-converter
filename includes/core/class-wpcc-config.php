@@ -59,9 +59,13 @@ class WPCC_Config
         // 获取本地选项
         $local_options = get_option('wpcc_options', []);
 
+        if ( class_exists( 'WPCC_Multisite_Store', false ) && is_multisite() && ! is_network_admin() ) {
+            return WPCC_Multisite_Store::effective_options( is_array( $local_options ) ? $local_options : [] );
+        }
+
         // 如果不是多站点环境，直接返回本地选项
         if (! is_multisite() || is_network_admin()) {
-            return $local_options;
+            return is_array( $local_options ) ? $local_options : [];
         }
 
 		// 获取网络控制的选项列表

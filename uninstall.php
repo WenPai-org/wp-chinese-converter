@@ -30,6 +30,11 @@ function wpcc_uninstall_site_data() {
 
 	$options = array(
 		'wpcc_options',
+		'wpcc_ms_store',
+		'wpcc_telemetry_opt_in',
+		'_wpcc_demo_backup',
+		'_wpcc_demo_state',
+		'_wpcc_demo_stats',
 		'wpcc_cache_keys',
 		'wpcc_rewrite_autoflush_ts',
 		'wpcc_sitemap_rewrite_rules_flushed',
@@ -105,6 +110,7 @@ function wpcc_uninstall_site_data() {
 		foreach ( array_keys( $hooks ) as $hook_name ) {
 			wp_clear_scheduled_hook( $hook_name );
 		}
+		wp_clear_scheduled_hook( 'wenpai_core_usage_beacon_wp_chinese_converter' );
 	}
 }
 
@@ -115,6 +121,8 @@ function wpcc_uninstall_site_data() {
  */
 function wpcc_uninstall_network_data() {
 	$site_options = array(
+		'wpcc_ms_store',
+		'wenpai_core_hide_subsite_menu_wp-chinese-converter',
 		'wpcc_network_enabled',
 		'wpcc_network_enforce',
 		'wpcc_network_controlled_options',

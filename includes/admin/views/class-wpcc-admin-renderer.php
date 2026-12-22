@@ -181,6 +181,15 @@ class WPCC_Admin_Renderer {
 	 * @return void
 	 */
 	public static function render_notice( array $ctx ): void {
+		if ( class_exists( 'WPCC_Multisite_UI', false ) ) {
+			WPCC_Multisite_UI::render_scope_banner( false );
+		}
+		if ( class_exists( '\WPCC\Demo\DemoFixtures', false ) && class_exists( 'Wenpai_Admin_UI', false ) ) {
+			$demo_notice = \WPCC\Demo\DemoFixtures::active_notice();
+			if ( is_array( $demo_notice ) ) {
+				Wenpai_Admin_UI::notice( $demo_notice );
+			}
+		}
 		if ( empty( $ctx['message'] ) ) {
 			return;
 		}
@@ -214,7 +223,9 @@ class WPCC_Admin_Renderer {
 		string $desc = '',
 		string $row_id = '',
 		bool $hidden = false,
-		string $for_id = ''
+		string $for_id = '',
+		string $field_key = '',
+		bool $is_network = false
 	): string {
 		$tip_markup = '' !== $tip && class_exists( 'Wenpai_Admin_UI', false )
 			? Wenpai_Admin_UI::tip_html(
@@ -236,10 +247,17 @@ class WPCC_Admin_Renderer {
 			: esc_html( $label );
 		$desc_el  = '' !== $desc ? '<p class="wenpai-field__desc">' . esc_html( $desc ) . '</p>' : '';
 
-		return '<div class="wenpai-field field wenpai-field--row"' . $id_attr . $hid_attr . '>'
+		$row = '<div class="wenpai-field field wenpai-field--row"' . $id_attr . $hid_attr . '>'
 			. '<div class="field-label">' . $label_el . $tip_markup . '</div>'
 			. '<div class="field-ctl">' . $ctl_html . $desc_el . '</div>'
 			. '</div>';
+		if ( '' === $field_key && 1 === preg_match( '/name="wpcc_options\[([a-z0-9_]+)\]/i', $ctl_html, $m ) ) {
+			$field_key = $m[1];
+		}
+		if ( '' !== $field_key && class_exists( 'WPCC_Multisite_UI', false ) ) {
+			$row = WPCC_Multisite_UI::enrich_field_row( $row, $field_key, $is_network );
+		}
+		return $row;
 	}
 
 	/**

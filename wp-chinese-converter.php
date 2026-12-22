@@ -97,6 +97,10 @@ $wpcc_admin_ui_loader = __DIR__ . '/lib/wenpai-admin-ui/php/load.php';
 if ( is_readable( $wpcc_admin_ui_loader ) ) {
 	require_once $wpcc_admin_ui_loader;
 }
+$wpcc_core_loader = __DIR__ . '/lib/wenpai-admin-ui/core/load.php';
+if ( is_readable( $wpcc_core_loader ) ) {
+	require_once $wpcc_core_loader;
+}
 
 // 载入核心依赖
 require_once dirname(__FILE__) .
@@ -113,8 +117,14 @@ require_once dirname(__FILE__) . "/includes/core/class-wpcc-presets.php";
 require_once dirname(__FILE__) . "/includes/core/class-wpcc-main.php";
 require_once dirname(__FILE__) . "/includes/blocks/blocks-init.php";
 require_once dirname(__FILE__) . "/includes/class-wpcc-updater.php";
+require_once dirname(__FILE__) . "/includes/class-wpcc-multisite-store.php";
+require_once dirname(__FILE__) . "/includes/admin/class-wpcc-multisite-ui.php";
+require_once dirname(__FILE__) . "/includes/admin/class-wpcc-telemetry.php";
 require_once dirname(__FILE__) . "/includes/admin/class-wpcc-suite-integration.php";
 require_once dirname(__FILE__) . "/includes/class-wpcc-abilities.php";
+require_once dirname(__FILE__) . "/includes/Demo/DemoCatalog.php";
+require_once dirname(__FILE__) . "/includes/Demo/DemoFixtures.php";
+require_once dirname(__FILE__) . "/includes/Demo/DemoCliCommand.php";
 
 WPCC_Suite_Integration::init( __FILE__ );
 WPCC_Abilities::register_hooks();
@@ -174,6 +184,20 @@ function wpcc_activate() {
     update_option( 'wpcc_options', $activation_config->get_all_options() );
 }
 register_activation_hook( __FILE__, 'wpcc_activate' );
+
+function wpcc_deactivate(): void {
+    if ( function_exists( 'wp_clear_scheduled_hook' ) ) {
+        wp_clear_scheduled_hook( 'wenpai_core_usage_beacon_wp_chinese_converter' );
+    }
+}
+if ( function_exists( 'register_deactivation_hook' ) ) {
+    register_deactivation_hook( __FILE__, 'wpcc_deactivate' );
+}
+
+if ( defined( 'WP_CLI' ) && WP_CLI && class_exists( 'WP_CLI' ) ) {
+    \WP_CLI::add_command( 'wp-chinese-converter demo', \WPCC\Demo\DemoCliCommand::class );
+    \WP_CLI::add_command( 'wpcc demo', \WPCC\Demo\DemoCliCommand::class );
+}
 
 // 加载站点地图模块
 $modules_dir = __DIR__ . "/includes/modules/";
