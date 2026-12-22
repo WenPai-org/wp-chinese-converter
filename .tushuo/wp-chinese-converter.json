@@ -53,7 +53,7 @@
       "marks": [
         {
           "n": 1,
-          "sel": "#wpcc-form-converter .wenpai-seg-radio",
+          "sel": "#wpcc-form-converter input[name=\"wpcc_options[wpcc_engine]\"]",
           "label": "切换 OpenCC 词汇级或 MediaWiki 字符级引擎"
         },
         {
@@ -74,9 +74,6 @@
       "caption": "切换至转换规则页，选用查询参数、路径后缀或路径前缀地址，并为访客开启浏览器语言适配与简繁双语搜索。",
       "do": [
         {
-          "click": "a[href*=\"tab=rules\"]"
-        },
-        {
           "waitFor": "#wpcc-form-routing",
           "timeout": 10000
         },
@@ -87,7 +84,7 @@
       "marks": [
         {
           "n": 1,
-          "sel": "#wpcc-form-routing .wenpai-seg-radio",
+          "sel": "#wpcc-form-routing input[name=\"wpcc_options[wpcc_use_permalink]\"]",
           "label": "选择查询参数、路径后缀或路径前缀多语言链接"
         },
         {
@@ -106,16 +103,14 @@
           "sel": "#wpcc-url-preview-wrap",
           "style": "blur"
         }
-      ]
+      ],
+      "wpAdminPath": "options-general.php?page=wp-chinese-converter&tab=rules&sub=routing"
     },
     {
       "name": "help-and-privacy",
       "title": "脱敏环境诊断与默认关闭的匿名使用统计",
       "caption": "帮助页汇总运行环境诊断摘要以便排障，匿名使用统计严格默认关闭，官方文档统一指向文派文档中心。",
       "do": [
-        {
-          "click": "a[href*=\"tab=help\"]"
-        },
         {
           "waitFor": "[data-wenpai-telemetry-card=\"1\"]",
           "timeout": 10000
@@ -140,7 +135,8 @@
           "sel": "a[href*=\"wpcy.com/document\"]",
           "label": "查阅文派官方文档了解重写规则与词表手册"
         }
-      ]
+      ],
+      "wpAdminPath": "options-general.php?page=wp-chinese-converter&tab=help"
     }
   ]
 }
