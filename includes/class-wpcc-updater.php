@@ -2,18 +2,16 @@
 /**
  * 译词（WP Chinese Converter）云桥插件更新器。
  *
- * 通过文派云桥（https://updates.wenpai.net/api/v1）检查插件更新并响应 WordPress
- * 的 Update URI 机制（update_plugins_updates.wenpai.net）与插件详情弹窗（plugins_api）。
- *
- * 当 wp-china-yes 激活集中更新时，可通过 wpcc_updater_override / wenpai_updater_override
- * filter 自动让位。
+ * 生产环境委托 WenPai PluginCore 的 UpdaterClient（https://updates.wenpai.net/api/v1）
+ * 响应 WordPress Update URI（update_plugins_updates.wenpai.net）与插件详情弹窗（plugins_api）。
+ * 当 wp-china-yes 激活集中更新时，通过 wpcc_updater_override / wenpai_updater_override 让位。
  *
  * @package WPChineseConverter
  * @requires WordPress 6.3+
  * @requires PHP 8.1+
  */
 
-if ( ! defined( 'ABSPATH' ) ) {
+if ( ! defined( 'ABSPATH' ) && ! defined( 'WENPAI_CORE_UNIT_TEST' ) ) {
 	exit;
 }
 
@@ -22,21 +20,24 @@ if ( class_exists( 'WPCC_Updater' ) ) {
 }
 
 final class WPCC_Updater {
-	public const VERSION         = '1.2.0';
+	public const VERSION         = '1.3.0';
 	public const API_URL         = 'https://updates.wenpai.net/api/v1';
 	public const PLUGIN_HOME_URL = 'https://wpcy.com/wp-chinese-converter';
 
 	/** @var string */
-	private $plugin_file;
+	private string $plugin_file;
 
 	/** @var string */
-	private $slug;
+	private string $slug;
 
 	/** @var string */
-	private $version;
+	private string $version;
 
 	/** @var callable|null */
 	private $http_transport;
+
+	/** @var \WenPai\PluginCore\Updater\UpdaterClient|null */
+	private ?\WenPai\PluginCore\Updater\UpdaterClient $core_client = null;
 
 	/**
 	 * @param string        $plugin_file    插件主文件 basename（如 wp-chinese-converter/wp-chinese-converter.php）。
@@ -50,17 +51,30 @@ final class WPCC_Updater {
 		$this->version        = $version;
 		$this->http_transport = $http_transport;
 
-		$is_overridden = false;
-		if ( function_exists( 'apply_filters' ) ) {
-			$is_overridden = (bool) apply_filters( 'wpcc_updater_override', false, $this->slug );
-			if ( ! $is_overridden ) {
-				$is_overridden = (bool) apply_filters( 'wenpai_updater_override', false, $this->slug );
-			}
+		if ( null === $this->http_transport ) {
+			$this->ensure_core_loaded();
+			$this->core_client = $this->build_core_client();
 		}
 
-		if ( ! $is_overridden ) {
-			$this->register_hooks();
+		if ( $this->is_overridden() ) {
+			return;
 		}
+
+		if ( null !== $this->core_client && null === $this->http_transport ) {
+			$this->core_client->register();
+			return;
+		}
+
+		$this->register_hooks();
+	}
+
+	/**
+	 * Return the underlying PluginCore UpdaterClient instance when active.
+	 *
+	 * @return \WenPai\PluginCore\Updater\UpdaterClient|null
+	 */
+	public function get_core_client(): ?\WenPai\PluginCore\Updater\UpdaterClient {
+		return $this->core_client;
 	}
 
 	private function register_hooks(): void {
@@ -81,11 +95,15 @@ final class WPCC_Updater {
 	 * @return array<string, mixed>|false|object
 	 */
 	public function check_update( $update, array $plugin_data, string $plugin_file, array $locales ) {
-		unset( $plugin_data, $locales );
-
 		if ( $plugin_file !== $this->plugin_file ) {
 			return $update;
 		}
+
+		if ( null !== $this->core_client && null === $this->http_transport ) {
+			return $this->core_client->check_update( $update, $plugin_data, $plugin_file, $locales );
+		}
+
+		unset( $plugin_data, $locales );
 
 		$response = $this->api_request(
 			'update-check',
@@ -140,6 +158,14 @@ final class WPCC_Updater {
 	 * @return array{icons: array<string, string>, url: string}
 	 */
 	public static function normalize_update_assets( array $icons, string $url = '' ): array {
+		if ( class_exists( '\WenPai\PluginCore\Updater\UpdaterClient' ) ) {
+			$normalized = \WenPai\PluginCore\Updater\UpdaterClient::normalize_update_assets( $icons, $url, self::PLUGIN_HOME_URL );
+			if ( $normalized['url'] === '' || strpos( $normalized['url'], 'wpcy.com/' ) === false ) {
+				$normalized['url'] = self::PLUGIN_HOME_URL;
+			}
+			return $normalized;
+		}
+
 		unset( $icons['svg'] );
 
 		if ( $url === '' || strpos( $url, 'wpcy.com/' ) === false ) {
@@ -167,6 +193,10 @@ final class WPCC_Updater {
 
 		if ( ! isset( $args->slug ) || (string) $args->slug !== $this->slug ) {
 			return $result;
+		}
+
+		if ( null !== $this->core_client && null === $this->http_transport ) {
+			return $this->core_client->plugin_info( $result, $action, $args );
 		}
 
 		$response = $this->api_request( "plugins/{$this->slug}/info" );
@@ -198,27 +228,72 @@ final class WPCC_Updater {
 		return $result;
 	}
 
+	private function ensure_core_loaded(): void {
+		if ( class_exists( '\WenPai\PluginCore\Updater\UpdaterClient' ) ) {
+			return;
+		}
+		$core_loader = dirname( __DIR__ ) . '/lib/wenpai-admin-ui/core/load.php';
+		if ( is_readable( $core_loader ) ) {
+			require_once $core_loader;
+		}
+		if ( ! class_exists( '\WenPai\PluginCore\Updater\UpdaterClient' ) && function_exists( 'wenpai_plugin_core_boot' ) ) {
+			wenpai_plugin_core_boot();
+		}
+	}
+
+	private function build_core_client(): ?\WenPai\PluginCore\Updater\UpdaterClient {
+		if ( ! class_exists( '\WenPai\PluginCore\Updater\UpdaterClient' ) ) {
+			return null;
+		}
+		return new \WenPai\PluginCore\Updater\UpdaterClient(
+			$this->plugin_file,
+			$this->version,
+			array(
+				'slug'            => $this->slug,
+				'home_url'        => self::PLUGIN_HOME_URL,
+				'api_url'         => self::API_URL,
+				'override_filter' => 'wpcc_updater_override',
+			)
+		);
+	}
+
+	private function is_overridden(): bool {
+		if ( ! function_exists( 'apply_filters' ) ) {
+			return false;
+		}
+		if ( (bool) apply_filters( 'wpcc_updater_override', false, $this->slug ) ) {
+			return true;
+		}
+		return (bool) apply_filters( 'wenpai_updater_override', false, $this->slug );
+	}
+
 	/**
-	 * 向云桥 API 发送请求，任何网络/状态码/JSON 异常均返回 WP_Error（离线环境安全降级）。
-	 *
 	 * @param string                    $endpoint
 	 * @param array<string, mixed>|null $body
-	 * @return array<string, mixed>|WP_Error|null
+	 * @return array<string, mixed>|null
 	 */
-	private function api_request( string $endpoint, ?array $body = null ) {
-		$url  = self::API_URL . '/' . ltrim( $endpoint, '/' );
+	private function api_request( string $endpoint, ?array $body = null ): ?array {
+		$base_url = self::API_URL;
+		if ( function_exists( 'apply_filters' ) ) {
+			$filtered = apply_filters( 'wenpai_updater_api_url', $base_url, $this->slug );
+			if ( is_string( $filtered ) && strpos( trim( $filtered ), 'https://' ) === 0 ) {
+				$base_url = rtrim( trim( $filtered ), '/' );
+			}
+		}
+
+		$url  = $base_url . '/' . ltrim( $endpoint, '/' );
 		$args = array(
 			'timeout' => 10,
 			'headers' => array(
-				'Accept' => 'application/json',
+				'Accept'     => 'application/json',
+				'User-Agent' => 'WenPai-Updater/' . self::VERSION . ' (WPCC/' . $this->version . ')',
 			),
 		);
 
 		$is_post = $body !== null;
 		if ( $is_post ) {
 			$args['headers']['Content-Type'] = 'application/json';
-			$encoded                         = function_exists( 'wp_json_encode' ) ? wp_json_encode( $body ) : json_encode( $body );
-			$args['body']                    = is_string( $encoded ) ? $encoded : '{}';
+			$args['body'] = function_exists( 'wp_json_encode' ) ? wp_json_encode( $body ) : json_encode( $body );
 		}
 
 		if ( $this->http_transport !== null ) {
@@ -232,41 +307,29 @@ final class WPCC_Updater {
 		}
 
 		if ( self::is_error( $response ) ) {
-			return $response;
+			return null;
 		}
 
-		$code = self::retrieve_code( $response );
+		$code = self::retrieve_status_code( $response );
 		if ( $code !== 200 ) {
-			return class_exists( 'WP_Error' )
-				? new WP_Error( 'wenpai_bridge_error', sprintf( 'WenPai Bridge API returned %d', $code ) )
-				: null;
+			return null;
 		}
 
-		$raw_body = self::retrieve_body( $response );
-		$data     = json_decode( $raw_body, true );
-		if ( ! is_array( $data ) ) {
-			return class_exists( 'WP_Error' )
-				? new WP_Error( 'wenpai_bridge_parse_error', 'Invalid JSON response from WenPai Bridge' )
-				: null;
-		}
-
-		return $data;
+		$decoded = json_decode( self::retrieve_body( $response ), true );
+		return is_array( $decoded ) ? $decoded : null;
 	}
 
 	/**
-	 * @param mixed $value
+	 * @param mixed $thing
 	 */
-	private static function is_error( $value ): bool {
-		if ( function_exists( 'is_wp_error' ) ) {
-			return (bool) is_wp_error( $value );
-		}
-		return class_exists( 'WP_Error' ) && $value instanceof WP_Error;
+	private static function is_error( $thing ): bool {
+		return function_exists( 'is_wp_error' ) && is_wp_error( $thing );
 	}
 
 	/**
 	 * @param mixed $response
 	 */
-	private static function retrieve_code( $response ): int {
+	private static function retrieve_status_code( $response ): int {
 		if ( function_exists( 'wp_remote_retrieve_response_code' ) ) {
 			return (int) wp_remote_retrieve_response_code( $response );
 		}

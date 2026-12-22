@@ -2,6 +2,9 @@ includes:
     - vendor/szepeviktor/phpstan-wordpress/extension.neon
 parameters:
     level: 1
+    scanDirectories:
+        - lib/wenpai-admin-ui/php
+        - lib/wenpai-admin-ui/core
     scanFiles:
         - includes/class-wpcc-updater.php
         - includes/admin/class-wpcc-suite-integration.php
@@ -13,6 +16,8 @@ parameters:
         - includes/core/class-wpcc-config.php
     paths:
         - wp-chinese-converter.php
+        - includes/class-wpcc-abilities.php
+        - includes/class-wpcc-updater.php
         - includes/wpcc-core.php
         - includes/wpcc-admin.php
         - includes/wpcc-settings-page.php
