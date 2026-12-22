@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "slug": "wp-chinese-converter",
+  "name_zh": "文派译词",
+  "name_en": "WP Chinese Converter",
+  "tagline_zh": "为 WordPress 提供简体中文与港澳台、新马等地区繁体中文词汇双向转换与多地区 SEO 路由。",
+  "tier": "A",
+  "brand_style": "wenpai",
+  "channel": "wenpai",
+  "multisite_profile": "M1",
+  "lifecycle": "active",
+  "version": "1.5.2",
+  "requires_wp": "6.3",
+  "tested_wp": "7.2",
+  "requires_php": "8.1",
+  "urls": {
+    "home": "https://wpcy.com/chinese-converter",
+    "docs": "https://wpcy.com/document",
+    "support": "https://meta.cyberforums.com/new-topic?category_id=2&tags=wp-chinese-converter"
+  },
+  "affiliated_plugins": [
+    "wp-china-yes",
+    "wpmind",
+    "wpbridge"
+  ],
+  "include_paths": [
+    "wp-chinese-converter.php",
+    "uninstall.php",
+    "readme.txt",
+    "license.txt",
+    "assets",
+    "includes",
+    "languages",
+    "lib",
+    "vendor"
+  ]
+}
