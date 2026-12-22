@@ -32,6 +32,7 @@ run_test() {
   php tests/unit-uninstall.php
   php tests/unit-updater-and-security.php
   php tests/unit-vendor-guard-and-php84.php
+  php tests/unit-golden-template-v0162.php
   if [ -x vendor/bin/phpunit ]; then
     vendor/bin/phpunit
   fi

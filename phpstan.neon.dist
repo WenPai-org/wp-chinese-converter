@@ -7,6 +7,12 @@ parameters:
         - lib/wenpai-admin-ui/core
     scanFiles:
         - includes/class-wpcc-updater.php
+        - includes/class-wpcc-multisite-store.php
+        - includes/admin/class-wpcc-multisite-ui.php
+        - includes/admin/class-wpcc-telemetry.php
+        - includes/Demo/DemoCatalog.php
+        - includes/Demo/DemoFixtures.php
+        - includes/Demo/DemoCliCommand.php
         - includes/admin/class-wpcc-suite-integration.php
         - includes/admin/views/class-wpcc-admin-renderer.php
         - includes/admin/class-wpcc-settings-io.php
@@ -19,6 +25,12 @@ parameters:
         - includes/core/class-wpcc-config.php
     paths:
         - wp-chinese-converter.php
+        - includes/class-wpcc-multisite-store.php
+        - includes/admin/class-wpcc-multisite-ui.php
+        - includes/admin/class-wpcc-telemetry.php
+        - includes/Demo/DemoCatalog.php
+        - includes/Demo/DemoFixtures.php
+        - includes/Demo/DemoCliCommand.php
         - includes/class-wpcc-abilities.php
         - includes/class-wpcc-updater.php
         - includes/wpcc-core.php

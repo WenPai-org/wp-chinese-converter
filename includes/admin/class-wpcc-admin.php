@@ -81,7 +81,7 @@ class wpcc_Admin {
 		if ( function_exists( 'is_network_admin' ) && is_network_admin() ) {
 			return false;
 		}
-		if ( function_exists( 'is_multisite' ) && is_multisite() && function_exists( 'get_site_option' ) && (int) get_site_option( 'wpcc_network_enforce', 0 ) ) {
+		if ( class_exists( 'WPCC_Multisite_Store', false ) && WPCC_Multisite_Store::should_hide_subsite_menu() ) {
 			return false;
 		}
 
@@ -162,7 +162,9 @@ class wpcc_Admin {
 		WPCC_Admin_Renderer::render(
 			array(
 				'admin'      => $this,
-				'options'    => is_array( $this->options ) ? $this->options : WPCC_Settings_IO::default_options(),
+				'options'    => ( class_exists( 'WPCC_Multisite_Store', false ) && function_exists( 'is_multisite' ) && is_multisite() )
+					? WPCC_Multisite_Store::effective_options( is_array( $this->options ) ? $this->options : null )
+					: ( is_array( $this->options ) ? $this->options : WPCC_Settings_IO::default_options() ),
 				'is_success' => $this->is_success,
 				'is_error'   => $this->is_error,
 				'message'    => $this->message,
@@ -182,6 +184,9 @@ class wpcc_Admin {
 		$prev    = is_array( $this->options ) ? $this->options : WPCC_Settings_IO::default_options();
 		$post    = wp_unslash( $_POST ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized per key inside merge_from_post().
 		$updated = WPCC_Settings_IO::merge_from_post( $prev, is_array( $post ) ? $post : array() );
+		if ( class_exists( 'WPCC_Multisite_Store', false ) ) {
+			$updated = WPCC_Multisite_Store::filter_subsite_save( $updated, $prev );
+		}
 
 		$this->options = $updated;
 		WPCC_Settings_IO::persist( $updated, $prev, $wp_rewrite );

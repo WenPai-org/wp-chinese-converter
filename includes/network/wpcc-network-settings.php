@@ -81,6 +81,12 @@ class WPCC_Network_Settings
             __CLASS__,
             "save_network_settings",
         ]);
+        if (class_exists("WPCC_Multisite_UI", false)) {
+            add_action("admin_action_" . WPCC_Multisite_UI::SAVE_ACTION, [
+                "WPCC_Multisite_UI",
+                "handle_network_save",
+            ]);
+        }
         add_action("admin_action_wpcc_export_settings", [
             __CLASS__,
             "export_settings",
@@ -103,13 +109,11 @@ class WPCC_Network_Settings
             "network_admin_notices",
         ]);
 
-        if (self::is_network_enforced()) {
-            add_action(
-                "admin_menu",
-                [__CLASS__, "maybe_remove_site_menu"],
-                999,
-            );
-        }
+        add_action(
+            "admin_menu",
+            [__CLASS__, "maybe_remove_site_menu"],
+            999,
+        );
     }
 
     public static function add_network_menu()
@@ -126,7 +130,10 @@ class WPCC_Network_Settings
 
     public static function maybe_remove_site_menu()
     {
-        if (self::is_network_enforced()) {
+        $hide = class_exists("WPCC_Multisite_Store", false)
+            ? WPCC_Multisite_Store::should_hide_subsite_menu()
+            : (bool) self::is_network_enforced();
+        if ($hide) {
             remove_submenu_page("options-general.php", "wp-chinese-converter");
         }
     }
@@ -218,6 +225,10 @@ class WPCC_Network_Settings
 
     public static function render_network_page()
     {
+        if (class_exists("WPCC_Multisite_UI", false) && class_exists("Wenpai_Admin_Shell", false)) {
+            WPCC_Multisite_UI::render_network_page();
+            return;
+        }
         $active_tab = isset($_GET["tab"])
             ? sanitize_key(wp_unslash($_GET["tab"]))
             : "network";
@@ -255,7 +266,7 @@ class WPCC_Network_Settings
                         esc_html(wpcc_VERSION),
                     ); ?>
                 </span>
-                <a href="https://wpcc.net/document/" target="_blank" class="button button-secondary" style="margin-left: 10px;">
+                <a href="https://wpcy.com/document" target="_blank" class="button button-secondary" style="margin-left: 10px;">
                     <?php esc_html_e("文档", "wp-chinese-converter"); ?>
                 </a>
                 <a href="https://wpcc.net/support/" target="_blank" class="button button-secondary">

@@ -92,9 +92,10 @@ function wpcc_render_view_help( array $ctx ): void {
 
 	Wenpai_Admin_UI::help_page(
 		array(
-			'slug'        => WPCC_Suite_Integration::SLUG,
-			'whitelabel'  => $display['whitelabel'],
-			'quick_links' => $quick_links,
+			'slug'             => WPCC_Suite_Integration::SLUG,
+			'whitelabel'       => $display['whitelabel'],
+			'quick_links'      => $quick_links,
+			'telemetry_opt_in' => class_exists( 'WPCC_Telemetry', false ) ? WPCC_Telemetry::help_page_config( $display ) : array(),
 			'groups'      => array(
 				array(
 					'title' => __( '常见问题', 'wp-chinese-converter' ),

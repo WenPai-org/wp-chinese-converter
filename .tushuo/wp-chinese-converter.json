@@ -1,0 +1,146 @@
+{
+  "name": "wp-chinese-converter",
+  "title": "文派译词（WPCC）中文简繁转换与多地区路由配置教程",
+  "plugin": "wp-chinese-converter",
+  "preset": "tutorial",
+  "wpAdminPath": "options-general.php?page=wp-chinese-converter&tab=converter",
+  "readyWait": 800,
+  "setup": [
+    {
+      "waitFor": ".wenpai-app",
+      "timeout": 10000
+    }
+  ],
+  "shots": [
+    {
+      "name": "converter-workbench",
+      "title": "在地区词实时试译台对比双引擎转换效果",
+      "caption": "进入译词与语种页，输入句子或点选预设例句即可实时对比简体中文、台湾正体与港澳繁体输出差异。",
+      "do": [
+        {
+          "waitFor": "#wpcc-workbench",
+          "timeout": 10000
+        }
+      ],
+      "marks": [
+        {
+          "n": 1,
+          "sel": "#wpcc-bench-engine-pill",
+          "label": "查看当前生效的词库引擎与运行状态"
+        },
+        {
+          "n": 2,
+          "sel": "#wpcc-bench-input",
+          "label": "输入自定义文本或切换示例句子即时试译"
+        },
+        {
+          "n": 3,
+          "sel": "#wpcc-bench-grid",
+          "label": "对比各启用中文变体的习惯用词转换结果"
+        }
+      ]
+    },
+    {
+      "name": "engine-and-variants",
+      "title": "配置词库转换引擎、目标语种与前台切换器",
+      "caption": "按站点需求选用 OpenCC 词汇级或 MediaWiki 字符级引擎，勾选开放语种并自定义前台语言切换器展示样式。",
+      "do": [
+        {
+          "waitFor": "#wpcc-form-converter",
+          "timeout": 10000
+        }
+      ],
+      "marks": [
+        {
+          "n": 1,
+          "sel": "#wpcc-form-converter .wenpai-seg-radio",
+          "label": "切换 OpenCC 词汇级或 MediaWiki 字符级引擎"
+        },
+        {
+          "n": 2,
+          "sel": ".wpcc-lang-box",
+          "label": "勾选对外开放的中文变体并设置前台显示名称"
+        },
+        {
+          "n": 3,
+          "sel": "#wpcc-switcher-preview",
+          "label": "实时预览前台切换器并一键复制嵌入短代码"
+        }
+      ]
+    },
+    {
+      "name": "routing-and-seo",
+      "title": "设置多语言链接格式、浏览器识别与站内检索互通",
+      "caption": "切换至转换规则页，选用查询参数、路径后缀或路径前缀地址，并为访客开启浏览器语言适配与简繁双语搜索。",
+      "do": [
+        {
+          "click": "a[href*=\"tab=rules\"]"
+        },
+        {
+          "waitFor": "#wpcc-form-routing",
+          "timeout": 10000
+        },
+        {
+          "wait": 300
+        }
+      ],
+      "marks": [
+        {
+          "n": 1,
+          "sel": "#wpcc-form-routing .wenpai-seg-radio",
+          "label": "选择查询参数、路径后缀或路径前缀多语言链接"
+        },
+        {
+          "n": 2,
+          "sel": "#wpcc-field-browser-redirect",
+          "label": "按访客浏览器首选语言自动呈现匹配版本"
+        },
+        {
+          "n": 3,
+          "sel": "#wpcc-field-cookie-variant",
+          "label": "记录访客主动选择的语言偏好以便回访套用"
+        }
+      ],
+      "masks": [
+        {
+          "sel": "#wpcc-url-preview-wrap",
+          "style": "blur"
+        }
+      ]
+    },
+    {
+      "name": "help-and-privacy",
+      "title": "脱敏环境诊断与默认关闭的匿名使用统计",
+      "caption": "帮助页汇总运行环境诊断摘要以便排障，匿名使用统计严格默认关闭，官方文档统一指向文派文档中心。",
+      "do": [
+        {
+          "click": "a[href*=\"tab=help\"]"
+        },
+        {
+          "waitFor": "[data-wenpai-telemetry-card=\"1\"]",
+          "timeout": 10000
+        },
+        {
+          "wait": 300
+        }
+      ],
+      "marks": [
+        {
+          "n": 1,
+          "sel": "[data-wenpai-telemetry-card=\"1\"]",
+          "label": "匿名使用情况统计默认关闭，由站长按需开启"
+        },
+        {
+          "n": 2,
+          "sel": ".wenpai-help-page",
+          "label": "一键复制零敏感信息的环境与引擎诊断摘要"
+        },
+        {
+          "n": 3,
+          "sel": "a[href*=\"wpcy.com/document\"]",
+          "label": "查阅文派官方文档了解重写规则与词表手册"
+        }
+      ]
+    }
+  ]
+}
