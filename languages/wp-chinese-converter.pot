@@ -1,456 +1,1697 @@
-#, fuzzy
+# Copyright (C) 2026 文派开源
+# This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: WP Chinese Converter\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-04-21 11:19+0000\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Project-Id-Version: 文派译词 1.5.2\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wp-chinese-converter\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: \n"
-"Language: \n"
-"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Loco https://localise.biz/\n"
-"X-Loco-Version: 2.6.7; wp-6.5.2\n"
-"X-Domain: wp-chinese-converter"
+"POT-Creation-Date: 2026-12-22T06:39:26+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: wp-chinese-converter\n"
 
-#: wp-chinese-converter-admin.php:532
-msgid "(默认关闭)"
+#. Plugin Name of the plugin
+#: wp-chinese-converter.php
+#: includes/admin/class-wpcc-suite-integration.php:49
+#: includes/admin/class-wpcc-suite-integration.php:112
+#: includes/admin/class-wpcc-suite-integration.php:113
+msgid "文派译词"
 msgstr ""
 
-#: wp-chinese-converter-admin.php:594
-msgid "(默认开启)"
-msgstr ""
-
-#: wp-chinese-converter-admin.php:620
-msgid "1、 如果您没有开启\"识别浏览器中文语言动作\"和\"Cookie识别用户语言偏好\"这两个功能(默认均为关闭)，则无需安装此兼容"
-msgstr ""
-
-#: wp-chinese-converter-admin.php:421
-msgid ""
-"1、假如您在本页设置里禁用了部分中文，如<code>zh-hk</code>， 那么浏览器里只有\"<!--wpcc_NC_START--> 港澳繁体 "
-"<!--wpcc_NC_END--> \"的用户访问网站时默认不会被识别;"
-msgstr ""
-
-#: wp-chinese-converter-admin.php:414
-msgid "1、设置为非\"关闭\"，将自动识别访客浏览器首选中文语言。"
-msgstr ""
-
-#: wp-chinese-converter-admin.php:620
-msgid ""
-"2、仅支持WP Super Cache插件的\"Legacy page caching\"模式, 不支持\"PHP "
-"Cache\"和\"mod_rewrite cache\"模式。(安装后默认为\"PHP Cache\"模式, "
-"您必须手动切换到\"Legacy\"模式。)"
-msgstr ""
-
-#: wp-chinese-converter-admin.php:422
-msgid ""
-"2、如果选中了此复选框，只要您开启了\"<!--wpcc_NC_START--> 繁体中文<!--wpcc_NC_END--> \", \"\n"
-"                        <!--wpcc_NC_START--> 台湾正体\n"
-"                        <!--wpcc_NC_END--> \"\n"
-"                  或 \"<!--wpcc_NC_START--> 港澳繁体<!--wpcc_NC_END--> \" 中任一种语言， "
-"浏览器使用这几种语言的用户都会被插件识别并根据选项做出动作。"
-msgstr ""
-
-#: wp-chinese-converter-admin.php:415
-msgid "2、设置\"跳转至…\"，将302重定向到访客浏览器首选语言版本。"
-msgstr ""
-
-#: wp-chinese-converter-admin.php:426
-msgid "3、此时页面被转换后的语言可能并不是用户浏览器设置的那种, 而是您开启的对应繁体语言。简体语系同理。"
-msgstr ""
-
-#: wp-chinese-converter-admin.php:416
-msgid "3、设置\"显示为…\"，将直接显示中文转换版本而不重定向。"
+#. Plugin URI of the plugin
+#: wp-chinese-converter.php
+msgid "https://wpcy.com/chinese-converter"
 msgstr ""
 
 #. Description of the plugin
-msgid ""
-"Adds the language conversion function between Chinese Simplified and Chinese "
-"Traditional to your WP Website."
-msgstr ""
-
-#. Name of the plugin
-msgid "WP Chinese Converter"
-msgstr ""
-
-#: wp-chinese-converter-admin.php:452
-msgid "Cookie识别用户语言偏好"
-msgstr ""
-
-#: wp-chinese-converter-admin.php:496
-msgid "CSS选择器"
-msgstr ""
-
-#. Author URI of the plugin
-msgid "https://wenpai.org"
+#: wp-chinese-converter.php
+msgid "文派译词（WPCC）：为 WordPress 提供简体中文与港澳台、新马等地区繁体中文词汇双向转换与多地区 SEO 路由。"
 msgstr ""
 
 #. Author of the plugin
-msgid "WenPai.org"
-msgstr ""
-
-#: wp-chinese-converter-admin.php:620
-msgid "WP Super Cache"
-msgstr ""
-
-#: wp-chinese-converter-admin.php:617
-msgid "WP Super Cache兼容"
-msgstr ""
-
-#: wp-chinese-converter-admin.php:640
-msgid "WP Super Cache未开启缓存"
-msgstr ""
-
-#: wp-chinese-converter-admin.php:369
-msgid "下拉列表"
-msgstr ""
-
-#: wp-chinese-converter-admin.php:377
-msgid "中文搜索关键词简繁转换"
-msgstr ""
-
-#: wp-chinese-converter-admin.php:520
-msgid "中的CJK汉字"
-msgstr ""
-
-#: wp-chinese-converter-admin.php:549
-msgid "为经典编辑器添加此\"不转换中文\"的按钮标签"
-msgstr ""
-
-#: wp-chinese-converter-admin.php:402
-msgid "仅语言非\"不转换\"时开启（默认）"
-msgstr ""
-
-#: wp-chinese-converter-admin.php:517
-msgid "例如:"
-msgstr ""
-
-#: wp-chinese-converter-admin.php:601
-msgid "保存选项"
-msgstr ""
-
-#: wp-chinese-converter-admin.php:445 wp-chinese-converter-admin.php:482
-msgid "允许不同语系内通用"
-msgstr ""
-
-#: wp-chinese-converter-admin.php:399
-msgid "关闭"
-msgstr ""
-
-#: wp-chinese-converter-admin.php:440 wp-chinese-converter-admin.php:476
-msgid "关闭（默认值）"
-msgstr ""
-
-#: wp-chinese-converter-admin.php:460
-msgid ""
-"再次访问您网站时,\n"
-"                  则会自动跳转至繁体地址。如果设置为\"显示为对应繁简内容\"，则无需跳转。\n"
-"                  (参见上一项说明)<br/><br/>如果您使用了WP Super Cache/ Hyper Cache之类缓存插件,"
-"\n"
-"                  请把这两项设置均设为\"关闭\"，否则这两功能不仅不会正常工作，还可能造成缓存异常。<b><hr>"
-"提示：本选项和上方\"识别浏览器\"选项均与缓存插件不兼容</b>。</span>\n"
-"                </span>"
-msgstr ""
-
-#: wp-chinese-converter-admin.php:495
-msgid "分割，如"
-msgstr ""
-
-#: wp-chinese-converter-admin.php:121
-msgid "卸载WP Super Cache 兼容成功"
-msgstr ""
-
-#: wp-chinese-converter-admin.php:656
-msgid "卸载兼容"
-msgstr ""
-
-#: wp-chinese-converter-admin.php:690
-msgid "卸载插件"
-msgstr ""
-
-#: wp-chinese-converter.php:86
-msgid "台灣正體"
-msgstr ""
-
-#: wp-chinese-converter-admin.php:582
-msgid "启用对页面内容的整体转换"
-msgstr ""
-
-#: wp-chinese-converter-admin.php:522
-msgid "和"
-msgstr ""
-
-#: wp-chinese-converter-admin.php:305
-msgid "基础设置"
-msgstr ""
-
-#: wp-chinese-converter-admin.php:495
-msgid "多个HTML标签之间以"
-msgstr ""
-
-#: wp-chinese-converter-admin.php:494
-msgid "如"
-msgstr ""
-
-#: wp-chinese-converter-admin.php:498 wp-chinese-converter-admin.php:525
-msgid "如遇HTML错误，请关闭此选项。"
-msgstr ""
-
-#: wp-chinese-converter-admin.php:114
-msgid "安装WP Super Cache 兼容成功."
-msgstr ""
-
-#: wp-chinese-converter-admin.php:654
-msgid "安装兼容"
-msgstr ""
-
-#: wp-chinese-converter-admin.php:620
-msgid "安装本兼容将增加WP Super Cache的缓存磁盘空间占用; "
-msgstr ""
-
-#: wp-chinese-converter-admin.php:524
-msgid "将不会进行繁简转换。"
-msgstr ""
-
-#: wp-chinese-converter-admin.php:630
-msgid "已安装"
-msgstr ""
-
-#: wp-chinese-converter-admin.php:366
-msgid "平铺"
-msgstr ""
-
-#: wp-chinese-converter-admin.php:396
-msgid "开启"
-msgstr ""
-
-#: wp-chinese-converter-admin.php:537
-msgid "排除HTML中任意内容TAG"
-msgstr ""
-
-#: wp-chinese-converter-admin.php:513
-msgid "排除日语<code>(lang=\"ja\")</code>标签"
-msgstr ""
-
-#: wp-chinese-converter-admin.php:489
-msgid "排除某些HTML标签内中文"
-msgstr ""
-
-#: wp-chinese-converter-admin.php:417
-msgid ""
-"提示：当您设置\"显示为…\"时， "
-"必须把选项\"Cookie识别用户语言偏好\"关闭，或也设置为\"显示为…\"相同选项。否则插件只会在浏览器第一次访问时直接显示，其他情况依旧跳转。"
-msgstr ""
-
-#: wp-chinese-converter-admin.php:300
-msgid "插件主页"
-msgstr ""
-
-#: wp-chinese-converter-admin.php:496
-msgid "支持部分基本的"
-msgstr ""
-
-#: wp-chinese-converter-admin.php:296 wp-chinese-converter-admin.php:297
+#: wp-chinese-converter.php
 msgid "文派开源"
 msgstr ""
 
-#: wp-chinese-converter-admin.php:434 wp-chinese-converter-admin.php:470
-msgid "显示为对应繁简版本"
+#. Author URI of the plugin
+#: wp-chinese-converter.php
+msgid "https://wpcy.com"
 msgstr ""
 
-#: wp-chinese-converter-admin.php:652
-msgid "未使用WP Super Cache插件"
+#: includes/admin/class-wpcc-admin.php:145
+msgid "您没有权限管理文派译词设置。"
 msgstr ""
 
-#: wp-chinese-converter-admin.php:634
-msgid "未安装"
+#: includes/admin/class-wpcc-admin.php:176
+msgid "权限不足，无法保存设置。"
 msgstr ""
 
-#: wp-chinese-converter-admin.php:632
-msgid "未开启\"识别浏览器中文语言动作\"和\"使用Cookie保存并识别用户语言偏好\"功能. 无需安装"
+#: includes/admin/class-wpcc-admin.php:189
+msgid "设置已保存。"
 msgstr ""
 
-#: wp-chinese-converter-admin.php:420
-msgid "此项仅在\"识别浏览器动作\"选项不为\"关闭\"时才有效。"
+#: includes/admin/class-wpcc-admin.php:213
+msgid "未找到对应的场景预设。"
 msgstr ""
 
-#: wp-chinese-converter-admin.php:454
-msgid ""
-"注意：<b>本项设置不会应用于搜索引擎。</b> 如果开启这项设置，本插件将自动保存访客的语言选择。</br><hr>举例而言,\n"
-"                  当访客通过 \""
+#: includes/admin/class-wpcc-admin.php:228
+msgid "已套用「内容资讯站」预设并保存设置。"
 msgstr ""
 
-#: wp-chinese-converter-admin.php:516
-msgid ""
-"注意：如果选中此选项, 文章内容中用 lang=\"ja\" 标记为日语的 HTML  标签将不进行繁简转换, 保持原样输出。</br><hr>"
+#: includes/admin/class-wpcc-admin.php:229
+msgid "已套用「企业官网」预设并保存设置。"
 msgstr ""
 
-#: wp-chinese-converter-admin.php:585
-msgid ""
-"注意：开启后，将极大提高页面生成速度并减少资源使用。</br><hr>\n"
-"                                        1、插件将对 WordPress 全部页面内容进行中文整体转换（使用 "
-"ob_start 和 ob_flush 函数），\n"
-"                                        </br>"
-"2、如果遇到异常（包括中文转换错误，HTML页面错误或PHP错误等），请关闭此选项。"
+#: includes/admin/class-wpcc-admin.php:230
+msgid "已套用「技术文档站」预设并保存设置。"
 msgstr ""
 
-#: wp-chinese-converter-admin.php:539
-msgid ""
-"注意：您可以在页面模板或文章内容中使用以下标签。</br><hr>\n"
-"                                    1、如需原样输出内容，可使用 HTML 标签<code>&lt;!--"
-"wpcc_NC_START--&gt;</code>和<code>&lt;!--wpcc_NC_END--&gt;</code> 插入内容。\n"
-"                                            <br/>"
-"2、您可以在经典编辑器（HTML模式）工具栏中插入一个按钮(显示为\"wpcc_NC\"), 方便快速在文章中插入此标签。"
+#: includes/admin/class-wpcc-admin.php:231
+msgid "已套用「高性能轻量」预设并保存设置。"
 msgstr ""
 
-#: wp-chinese-converter-admin.php:358
-msgid "注意：插件内置了两种模式，您可以修改语言切换按钮的展现方式来满足个性化需求，或使用底部转换 URL 链接自行调用。"
+#: includes/admin/class-wpcc-admin.php:232
+#: includes/admin/class-wpcc-admin.php:451
+msgid "已恢复为默认设置。"
 msgstr ""
 
-#: wp-chinese-converter-admin.php:322
-msgid "注意：本插件的自带小工具中将包含当前页面原始版本链接, 您可在此自定义其显示名称。留空则使用默认的\"不转换\"。"
+#: includes/admin/class-wpcc-admin.php:237
+msgid "预设已生效。"
 msgstr ""
 
-#: wp-chinese-converter-admin.php:380
-msgid ""
-"注意：此选项将增强 WordPress 对中文繁简关键词的搜索能力。</br><hr>\n"
-"                  1、例如搜索\"<!--wpcc_NC_START--><code>网络</code><!--wpcc_NC_END-"
-"->\"时, 数据库里含有\"\n"
-"                        <!--wpcc_NC_START--><code>网络</code><!--wpcc_NC_END-->"
-"\",\n"
-"                  \"<!--wpcc_NC_START--><code>网络</code><!--wpcc_NC_END-->\" "
-"和\"<!--wpcc_NC_START--><code>网络</code>\n"
-"                        <!--wpcc_NC_END-->\"的文章都会放到搜索结果里返回。</br>\n"
-"                  2、支持多个中文词语搜索, 如搜索\"<!--wpcc_NC_START--><code>简体 繁体</code><!"
-"--wpcc_NC_END-->\"时,\n"
-"                  含有\"<!--wpcc_NC_START--><code>简体</code><!--wpcc_NC_END-->"
-"\"和\"<!--wpcc_NC_START--><code>繁体</code>\n"
-"                        <!--wpcc_NC_END-->\"两个词的文章也会被返回。</br><hr>\n"
-"                 提示：此功能将增加搜索时数据库负担，低配服务器建议关闭。"
+#: includes/admin/class-wpcc-admin.php:237
+msgid "预设参数与当前配置一致。"
 msgstr ""
 
-#: wp-chinese-converter-admin.php:558
-msgid ""
-"注意：此选项影响插件生成的转换页面链接，请仔细阅读：</br><hr>\n"
-"1、默认形式：为原始固定链接后加上<code>?variant=zh-tw</code>参数，其中<code>\"zh-tw\"</code>"
-"为对应语言代码。</br>\n"
-"2、可选格式：原始固定链接后加上<code>/zh-tw</code>或<code>/zh-tw/</code>；或<code>/zh-tw</code>"
-"后加上原始固定链接。对于  SEO 很有用。</br>\n"
-"3、有无斜杠：URL末尾是否有<code>/</code>取决于您的网站固定链接末尾是否有<code>/</code>"
-"，首页的繁简转换版本URL末尾永远有<code>/</code>。</br><hr>\n"
-"提示：若未开启固定链接，则只能选第一种默认URL形式。"
+#: includes/admin/class-wpcc-admin.php:261
+msgid "已清除全部转换结果缓存。"
 msgstr ""
 
-#: wp-chinese-converter-admin.php:337
-msgid "注意：此项为全局设置，请至少勾选一种中文语言，否则插件无法正常运行。支持自定义名称，留空为默认值"
+#: includes/admin/class-wpcc-admin.php:264
+#: includes/admin/class-wpcc-admin.php:276
+msgid "缓存模块未加载。"
 msgstr ""
 
-#: wp-chinese-converter-admin.php:413
-msgid "注意：此项设置不会应用于搜索引擎。"
+#: includes/admin/class-wpcc-admin.php:273
+msgid "常用词汇转换缓存预热已完成。"
 msgstr ""
 
-#: wp-chinese-converter-admin.php:677
-msgid ""
-"注意：这将清除数据库<code>wp_options</code>表中本插件的设置项（键值为 <code>wpcc_options</code>"
-"），提交后请到插件管理中禁用本插件。"
+#: includes/admin/class-wpcc-admin.php:285
+msgid "配置表整理需要 WordPress 6.2 及以上版本。"
 msgstr ""
 
-#: wp-chinese-converter-admin.php:492
-msgid "注意：这里输入的HTML标签里内容将不进行中文繁简转换（仅适用文章内容）， 保持原样输出。请输入HTML标签名："
-msgstr ""
-
-#: wp-chinese-converter-admin.php:620
-msgid "注意：默认情况下， 本插件的\"识别浏览器中文语言动作\"和\"Cookie识别用户语言偏好\"这两个功能与缓存插件不兼容。如果您使用的是"
-msgstr ""
-
-#: wp-chinese-converter.php:87
-msgid "港澳繁體"
-msgstr ""
-
-#: wp-chinese-converter-admin.php:295
+#. translators: %d: optimized table count
+#: includes/admin/class-wpcc-admin.php:300
 #, php-format
-msgid "版本 %s"
+msgid "已完成 %d 张配置数据表整理并刷新缓存。"
 msgstr ""
 
-#: wp-chinese-converter-admin.php:620
-msgid "的\"Legacy page caching\"缓存模式, 您可以点击下面的按钮安装WP Super Cache兼容. "
+#: includes/admin/class-wpcc-admin.php:366
+msgid "安全验证失败，请刷新页面后重试。"
 msgstr ""
 
-#: wp-chinese-converter-admin.php:496
-msgid "的DOM筛选语法，如"
+#: includes/admin/class-wpcc-admin.php:370
+#: includes/admin/class-wpcc-admin.php:378
+msgid "权限不足。"
 msgstr ""
 
-#: wp-chinese-converter-admin.php:674
-msgid "确定卸载本插件?"
+#: includes/admin/class-wpcc-admin.php:412
+#: includes/admin/class-wpcc-admin.php:453
+msgid "已清空本插件配置并重置路由规则，现在可在插件列表停用本插件。"
 msgstr ""
 
-#: wp-chinese-converter-admin.php:684
-msgid "确认卸载 (此操作不可逆)"
+#: includes/admin/class-wpcc-admin.php:447
+#: includes/admin/class-wpcc-settings-io.php:378
+msgid "已导入备份设置并更新配置。"
 msgstr ""
 
-#: wp-chinese-converter.php:85
+#: includes/admin/class-wpcc-admin.php:448
+msgid "请先勾选确认框后再导入设置文件。"
+msgstr ""
+
+#: includes/admin/class-wpcc-admin.php:449
+msgid "导入文件无效或格式不正确，未修改当前设置。"
+msgstr ""
+
+#: includes/admin/class-wpcc-admin.php:450
+#: includes/admin/class-wpcc-settings-io.php:324
+msgid "导入文件超过 256 KB 上限，已取消导入。"
+msgstr ""
+
+#: includes/admin/class-wpcc-admin.php:452
+msgid "请先勾选确认框后再恢复默认设置。"
+msgstr ""
+
+#: includes/admin/class-wpcc-admin.php:454
+msgid "请先勾选确认框后再执行清空配置操作。"
+msgstr ""
+
+#: includes/admin/class-wpcc-settings-io.php:321
+msgid "导入文件为空，请选择有效的 JSON 备份文件。"
+msgstr ""
+
+#: includes/admin/class-wpcc-settings-io.php:329
+msgid "JSON 格式无效，无法解析备份文件。"
+msgstr ""
+
+#: includes/admin/class-wpcc-settings-io.php:334
+msgid "该备份文件不属于文派译词，已拒绝导入。"
+msgstr ""
+
+#: includes/admin/class-wpcc-settings-io.php:375
+msgid "备份文件中未检测到可识别的设置项。"
+msgstr ""
+
+#: includes/admin/class-wpcc-suite-integration.php:50
+msgid "译词"
+msgstr ""
+
+#: includes/admin/class-wpcc-suite-integration.php:115
+msgid "中文简繁与地区习惯词转换"
+msgstr ""
+
+#: includes/admin/class-wpcc-suite-integration.php:265
+msgid "查询参数（?variant=zh-tw）"
+msgstr ""
+
+#: includes/admin/class-wpcc-suite-integration.php:266
+msgid "路径后缀（/post/zh-tw/）"
+msgstr ""
+
+#: includes/admin/class-wpcc-suite-integration.php:267
+msgid "路径前缀（/zh-tw/post/）"
+msgstr ""
+
+#: includes/admin/class-wpcc-suite-integration.php:274
+msgid "OpenCC 词汇级（词库已就绪）"
+msgstr ""
+
+#: includes/admin/class-wpcc-suite-integration.php:274
+msgid "OpenCC 词汇级（词库未就绪，自动回退 MediaWiki）"
+msgstr ""
+
+#: includes/admin/class-wpcc-suite-integration.php:275
+#: includes/admin/class-wpcc-suite-integration.php:276
+#: includes/admin/views/view-converter.php:91
+#: includes/admin/views/view-converter.php:154
+msgid "MediaWiki 字符级"
+msgstr ""
+
+#: includes/admin/class-wpcc-suite-integration.php:276
+#: includes/admin/views/view-converter.php:91
+#: includes/admin/views/view-converter.php:153
+msgid "OpenCC 词汇级"
+msgstr ""
+
+#: includes/admin/class-wpcc-suite-integration.php:281
+msgid "待配置"
+msgstr ""
+
+#: includes/admin/class-wpcc-suite-integration.php:282
+msgid "尚未启用中文变体，请前往勾选目标语种"
+msgstr ""
+
+#: includes/admin/class-wpcc-suite-integration.php:285
+msgid "回退运行"
+msgstr ""
+
+#. translators: %d: number of enabled Chinese language variants.
+#: includes/admin/class-wpcc-suite-integration.php:287
+#, php-format
+msgid "OpenCC 词库未就绪（已回退字符级） · 已启用 %d 种语种"
+msgstr ""
+
+#: includes/admin/class-wpcc-suite-integration.php:290
+msgid "运行中"
+msgstr ""
+
+#. translators: 1: short conversion engine label, 2: number of enabled Chinese language variants.
+#: includes/admin/class-wpcc-suite-integration.php:292
+#, php-format
+msgid "%1$s · 已启用 %2$d 种语种"
+msgstr ""
+
+#: includes/admin/class-wpcc-suite-integration.php:350
+msgid "管理设置"
+msgstr ""
+
+#: includes/admin/class-wpcc-suite-integration.php:350
+msgid "前往配置"
+msgstr ""
+
+#: includes/admin/views/class-wpcc-admin-renderer.php:140
+#: includes/admin/views/view-converter.php:81
+msgid "译词与语种"
+msgstr ""
+
+#: includes/admin/views/class-wpcc-admin-renderer.php:146
+#: includes/admin/views/view-rules.php:24
+msgid "转换规则"
+msgstr ""
+
+#: includes/admin/views/class-wpcc-admin-renderer.php:152
+#: includes/admin/views/view-tools.php:21
+msgid "维护工具"
+msgstr ""
+
+#: includes/admin/views/class-wpcc-admin-renderer.php:158
+#: includes/admin/views/view-help.php:89
+msgid "帮助"
+msgstr ""
+
+#: includes/admin/views/class-wpcc-admin-renderer.php:165
+msgid "反馈"
+msgstr ""
+
+#: includes/admin/views/class-wpcc-admin-renderer.php:171
+#: includes/admin/views/view-help.php:51
+msgid "使用文档"
+msgstr ""
+
+#. translators: %s: field label
+#: includes/admin/views/class-wpcc-admin-renderer.php:225
+#, php-format
+msgid "查看「%s」说明"
+msgstr ""
+
+#: includes/admin/views/class-wpcc-admin-renderer.php:262
+msgid "已开启"
+msgstr ""
+
+#: includes/admin/views/class-wpcc-admin-renderer.php:263
+msgid "未开启"
+msgstr ""
+
+#: includes/admin/views/view-converter.php:58
+msgid "前台名称"
+msgstr ""
+
+#: includes/admin/views/view-converter.php:82
+msgid "即时试译地区习惯用词，配置转换引擎、目标语种与前台语言切换器。"
+msgstr ""
+
+#: includes/admin/views/view-converter.php:98
+msgid "地区词实时试译"
+msgstr ""
+
+#: includes/admin/views/view-converter.php:100
+msgid "输入任意中文句子或点选例句，直接调用当前站点的真实转换引擎对比各语种输出；与下方转换引擎及启用语种实时联动。"
+msgstr ""
+
+#: includes/admin/views/view-converter.php:107
+msgid "试译示例句子"
+msgstr ""
+
+#: includes/admin/views/view-converter.php:108
+msgid "示例句子"
+msgstr ""
+
+#: includes/admin/views/view-converter.php:109
+msgid "信息技术用语"
+msgstr ""
+
+#: includes/admin/views/view-converter.php:110
+msgid "硬件与网络用语"
+msgstr ""
+
+#: includes/admin/views/view-converter.php:111
+msgid "含局部保护片段"
+msgstr ""
+
+#: includes/admin/views/view-converter.php:114
+msgid "地区词替换"
+msgstr ""
+
+#: includes/admin/views/view-converter.php:115
+msgid "原样保留"
+msgstr ""
+
+#: includes/admin/views/view-converter.php:118
+msgid "试译输入文本"
+msgstr ""
+
+#: includes/admin/views/view-converter.php:136
+msgid "转换引擎与目标语种"
+msgstr ""
+
+#: includes/admin/views/view-converter.php:138
+msgid "设定前台实时转换所使用的词库引擎、对外开放的中文变体以及语言切换器的展示方式。"
+msgstr ""
+
+#: includes/admin/views/view-converter.php:143
+msgid "OpenCC 支持两岸三地习惯用词替换与日式汉字（当前主机词库已就绪）；MediaWiki 按字符映射表转换，零外部扩展依赖。"
+msgstr ""
+
+#: includes/admin/views/view-converter.php:144
+msgid "OpenCC 支持两岸三地习惯用词替换与日式汉字（当前环境未检测到 OpenCC 词库，将自动回退 MediaWiki 字符级转换）。"
+msgstr ""
+
+#: includes/admin/views/view-converter.php:148
+#: includes/admin/views/view-help.php:139
+msgid "转换引擎"
+msgstr ""
+
+#: includes/admin/views/view-converter.php:172
+msgid "常用中文变体"
+msgstr ""
+
+#: includes/admin/views/view-converter.php:174
+msgid "勾选需要在前台开放切换的语种，并可自定义每项在语言切换器中显示的名称。"
+msgstr ""
+
+#: includes/admin/views/view-converter.php:178
+msgid "启用国际与异体变体"
+msgstr ""
+
+#: includes/admin/views/view-converter.php:180
+msgid "开启后可额外启用国际简体、国际繁体、马新简体与日式汉字；关闭时仅保留常用三地变体。"
+msgstr ""
+
+#: includes/admin/views/view-converter.php:199
+msgid "已禁用：需切换为 OpenCC 词汇级引擎后启用"
+msgstr ""
+
+#: includes/admin/views/view-converter.php:199
+msgid "仅 OpenCC 引擎支持"
+msgstr ""
+
+#: includes/admin/views/view-converter.php:210
+msgid "国际与异体变体"
+msgstr ""
+
+#: includes/admin/views/view-converter.php:212
+msgid "面向跨区域华语读者或日文新字体转换需求；日式汉字依赖 OpenCC 词汇级引擎。"
+msgstr ""
+
+#: includes/admin/views/view-converter.php:219
+msgid "前台切换器样式"
+msgstr ""
+
+#: includes/admin/views/view-converter.php:224
+msgid "横排链接"
+msgstr ""
+
+#: includes/admin/views/view-converter.php:225
+msgid "下拉菜单"
+msgstr ""
+
+#: includes/admin/views/view-converter.php:228
+msgid "控制短代码、语言切换器区块与经典小工具在前台输出时的呈现形态。"
+msgstr ""
+
+#: includes/admin/views/view-converter.php:232
+msgid "恢复原文按钮名称"
+msgstr ""
+
+#: includes/admin/views/view-converter.php:233
+#: includes/blocks/blocks-init.php:91
+#: includes/blocks/blocks-init.php:143
+#: includes/blocks/src/language-switcher/index.js:188
+msgid "不转换"
+msgstr ""
+
+#: includes/admin/views/view-converter.php:234
+msgid "访客点击该项后回到站点原始语言内容；留空时默认显示「不转换」。"
+msgstr ""
+
+#: includes/admin/views/view-converter.php:247
+#: includes/admin/views/view-rules-exclusions.php:77
+msgid "复制短代码"
+msgstr ""
+
+#: includes/admin/views/view-converter.php:248
+#: includes/admin/views/view-rules-exclusions.php:78
+#: includes/admin/views/view-rules-seo.php:206
+msgid "已复制"
+msgstr ""
+
+#: includes/admin/views/view-converter.php:255
+msgid "切换器预览与嵌入"
+msgstr ""
+
+#: includes/admin/views/view-converter.php:257
+msgid "支持在区块编辑器插入「语言切换器」「转换状态」区块，在经典小工具区添加「文派译词」小工具，或在模板中粘贴右侧短代码。"
+msgstr ""
+
+#: includes/admin/views/view-converter.php:265
+#: includes/admin/views/view-converter.php:279
+#: includes/admin/views/view-rules-exclusions.php:92
+#: includes/admin/views/view-rules-exclusions.php:168
+#: includes/admin/views/view-rules-seo.php:225
+#: includes/admin/views/view-rules-seo.php:239
+#: includes/admin/views/view-rules.php:213
+#: includes/admin/views/view-rules.php:227
+msgid "保存设置"
+msgstr ""
+
+#: includes/admin/views/view-converter.php:278
+msgid "有未保存的语种与引擎更改"
+msgstr ""
+
+#: includes/admin/views/view-converter.php:287
+msgid "内容资讯站"
+msgstr ""
+
+#: includes/admin/views/view-converter.php:288
+msgid "启用 OpenCC 词汇级转换、简繁双语、全站搜索互通与多语言站点地图"
+msgstr ""
+
+#: includes/admin/views/view-converter.php:292
+msgid "企业官网"
+msgstr ""
+
+#: includes/admin/views/view-converter.php:293
+msgid "启用 MediaWiki 字符级转换、简繁双语与多语言站点地图，保持展示稳定"
+msgstr ""
+
+#: includes/admin/views/view-converter.php:297
+msgid "技术文档站"
+msgstr ""
+
+#: includes/admin/views/view-converter.php:298
+msgid "启用 OpenCC 词汇级转换，自动跳过代码块、键盘指令标签与日语段落"
+msgstr ""
+
+#: includes/admin/views/view-converter.php:302
+msgid "高性能轻量"
+msgstr ""
+
+#: includes/admin/views/view-converter.php:303
+msgid "启用 MediaWiki 字符级转换，关闭搜索扩展与整页输出缓冲，降低资源开销"
+msgstr ""
+
+#: includes/admin/views/view-converter.php:317
+msgid "套用预设"
+msgstr ""
+
+#: includes/admin/views/view-converter.php:325
+msgid "将覆盖当前转换引擎与对应规则，确定套用？"
+msgstr ""
+
+#: includes/admin/views/view-converter.php:329
+msgid "确定套用"
+msgstr ""
+
+#: includes/admin/views/view-converter.php:337
+msgid "取消"
+msgstr ""
+
+#: includes/admin/views/view-converter.php:350
+msgid "按站点场景套用预设"
+msgstr ""
+
+#: includes/admin/views/view-converter.php:351
+msgid "内容站 · 企业站 · 技术文档 · 高性能"
+msgstr ""
+
+#: includes/admin/views/view-help.php:37
+msgid "未启用"
+msgstr ""
+
+#: includes/admin/views/view-help.php:42
+msgid "实时试译台"
+msgstr ""
+
+#: includes/admin/views/view-help.php:43
+msgid "对比双引擎与地区习惯用词差异"
+msgstr ""
+
+#: includes/admin/views/view-help.php:52
+msgid "查阅配置指南、重写规则与词表手册"
+msgstr ""
+
+#: includes/admin/views/view-help.php:62
+msgid "问题反馈"
+msgstr ""
+
+#: includes/admin/views/view-help.php:63
+msgid "提交词表修订、主题兼容或功能建议"
+msgstr ""
+
+#: includes/admin/views/view-help.php:100
+msgid "常见问题"
+msgstr ""
+
+#: includes/admin/views/view-help.php:101
+msgid "多语言地址 404、双引擎选型、代码保护、缓存配合与文章原文恢复"
+msgstr ""
+
+#: includes/admin/views/view-help.php:106
+msgid "开启路径前缀或后缀后，访问繁简页面出现 404 怎么办？"
+msgstr ""
+
+#: includes/admin/views/view-help.php:107
+msgid "请确认 WordPress「设置 · 固定链接」未设为朴素模式，随后前往「维护工具 · 缓存与维护」点击「刷新多语言重写规则」即可恢复。"
+msgstr ""
+
+#: includes/admin/views/view-help.php:110
+msgid "OpenCC 词汇级引擎与 MediaWiki 字符级引擎该如何选择？"
+msgstr ""
+
+#: includes/admin/views/view-help.php:111
+msgid "面向两岸三地读者的资讯站与文档站推荐在「译词与语种」选用 OpenCC 词汇级引擎（可识别软件与軟體等地区习惯词并支持日式汉字）；需通过 wp-content/extra_zhconversion.php 挂载自定义替换表时可选 MediaWiki 字符级引擎。"
+msgstr ""
+
+#: includes/admin/views/view-help.php:114
+msgid "如何防止代码块、专有品牌词或日文段落被转换？"
+msgstr ""
+
+#: includes/admin/views/view-help.php:115
+msgid "前往「转换规则 · 排除与落库」添加需跳过的网页标签（如 pre, code）并开启「保护日语标记段落」；单篇正文局部可使用 [wpcc_nc]...[/wpcc_nc] 短代码或区块编辑器「不转换容器」区块。"
+msgstr ""
+
+#: includes/admin/views/view-help.php:118
+msgid "启用静态页面缓存插件时应如何配合？"
+msgstr ""
+
+#: includes/admin/views/view-help.php:119
+msgid "建议在「转换规则 · 链接与识别」选用路径前缀或路径后缀，使各语言版本拥有独立地址与缓存副本，并在「维护工具 · 缓存与维护」保持「页面缓存插件联动清理」开启。"
+msgstr ""
+
+#: includes/admin/views/view-help.php:122
+msgid "开启「保存文章时直接转换入库」后能否恢复原文？"
+msgstr ""
+
+#: includes/admin/views/view-help.php:123
+msgid "可以。插件在写入转换结果前会自动保存原始标题与正文备份，随时可在文章编辑页恢复转换前的原文。"
+msgstr ""
+
+#: includes/admin/views/view-help.php:129
+msgid "环境与支持信息"
+msgstr ""
+
+#: includes/admin/views/view-help.php:130
+msgid "独立运行时可复制以下脱敏环境摘要用于排障；安装文派叶子后自动由中枢统一汇总。"
+msgstr ""
+
+#: includes/admin/views/view-help.php:135
+msgid "插件版本"
+msgstr ""
+
+#: includes/admin/views/view-help.php:144
+msgid "启用语种"
+msgstr ""
+
+#: includes/admin/views/view-help.php:148
+msgid "链接格式"
+msgstr ""
+
+#: includes/admin/views/view-help.php:160
+msgid "文派生态联动插件"
+msgstr ""
+
+#: includes/admin/views/view-help.php:166
+msgid "提供官方更新加速、品牌白标与全站诊断汇总"
+msgstr ""
+
+#: includes/admin/views/view-rules-exclusions.php:37
+msgid "内容排除与保护规则"
+msgstr ""
+
+#: includes/admin/views/view-rules-exclusions.php:39
+msgid "保护代码片段、技术专有名词与外语节点免受简繁转换影响。"
+msgstr ""
+
+#: includes/admin/views/view-rules-exclusions.php:44
+msgid "常用排除标签点选"
+msgstr ""
+
+#: includes/admin/views/view-rules-exclusions.php:45
+msgid "常用标签"
+msgstr ""
+
+#: includes/admin/views/view-rules-exclusions.php:54
+msgid "跳过转换的网页标签"
+msgstr ""
+
+#: includes/admin/views/view-rules-exclusions.php:56
+msgid "填入以英文逗号分隔的 HTML 标签名或样式选择器，匹配区域内的代码与术语保持原文。"
+msgstr ""
+
+#: includes/admin/views/view-rules-exclusions.php:64
+msgid "保护日语标记段落"
+msgstr ""
+
+#: includes/admin/views/view-rules-exclusions.php:66
+msgid "自动跳过带有 lang=\"ja\" 属性的网页节点，防止日文汉字被误转为简繁体。"
+msgstr ""
+
+#: includes/admin/views/view-rules-exclusions.php:83
+msgid "正文局部保护方式"
+msgstr ""
+
+#: includes/admin/views/view-rules-exclusions.php:85
+msgid "单篇文章内需要保留原文的词句，可在区块编辑器插入「不转换容器」区块（wpcc/no-conversion），或使用右侧短代码包裹。"
+msgstr ""
+
+#: includes/admin/views/view-rules-exclusions.php:102
+msgid "整页输出缓冲转换"
+msgstr ""
+
+#: includes/admin/views/view-rules-exclusions.php:104
+msgid "开启后将转换整页输出内容（覆盖页眉、侧栏等主题模板文字），会小幅增加内存开销。"
+msgstr ""
+
+#: includes/admin/views/view-rules-exclusions.php:111
+msgid "经典编辑器快捷按钮"
+msgstr ""
+
+#: includes/admin/views/view-rules-exclusions.php:113
+msgid "在经典编辑器文本模式工具栏显示「不转换」按钮，便于快速包裹保护短代码。"
+msgstr ""
+
+#: includes/admin/views/view-rules-exclusions.php:120
+msgid "保存文章时直接转换入库"
+msgstr ""
+
+#: includes/admin/views/view-rules-exclusions.php:123
+msgid "开启后发布或更新文章会直接把标题与正文转换为目标语种写入数据库；转换前自动留存原文历史备份，可在文章编辑页侧边栏预览差异并一键恢复。"
+msgstr ""
+
+#: includes/admin/views/view-rules-exclusions.php:129
+msgid "入库目标语种"
+msgstr ""
+
+#: includes/admin/views/view-rules-exclusions.php:145
+msgid "仅在开启上方入库转换开关后生效。"
+msgstr ""
+
+#: includes/admin/views/view-rules-exclusions.php:154
+msgid "高级转换范围与入库规则"
+msgstr ""
+
+#: includes/admin/views/view-rules-exclusions.php:155
+msgid "整页缓冲 · 快捷按钮 · 保存入库"
+msgstr ""
+
+#: includes/admin/views/view-rules-exclusions.php:167
+msgid "有未保存的排除与落库规则更改"
+msgstr ""
+
+#: includes/admin/views/view-rules-seo.php:45
+msgid "已联动"
+msgstr ""
+
+#: includes/admin/views/view-rules-seo.php:51
+msgid "未检测到第三方收录插件（使用 WordPress 原生输出）"
+msgstr ""
+
+#: includes/admin/views/view-rules-seo.php:74
+msgid "已关闭多语言关联标记输出"
+msgstr ""
+
+#: includes/admin/views/view-rules-seo.php:87
+msgid "多语言收录标记与元数据"
+msgstr ""
+
+#: includes/admin/views/view-rules-seo.php:89
+msgid "向搜索引擎声明各中文变体页面的对应关系，并同步转换网页标题、社交摘要与结构化数据。"
+msgstr ""
+
+#: includes/admin/views/view-rules-seo.php:95
+msgid "输出多语言关联标记"
+msgstr ""
+
+#: includes/admin/views/view-rules-seo.php:97
+msgid "当站点启用至少 2 种中文变体时，在页面头部自动输出 hreflang 标记，帮助搜索引擎识别简繁对应关系。"
+msgstr ""
+
+#: includes/admin/views/view-rules-seo.php:105
+msgid "包含默认回退标记"
+msgstr ""
+
+#: includes/admin/views/view-rules-seo.php:107
+msgid "向未命中具体中文地区的搜索引擎与访客声明 x-default 默认语言页面。"
+msgstr ""
+
+#: includes/admin/views/view-rules-seo.php:115
+msgid "默认回退指向语种"
+msgstr ""
+
+#: includes/admin/views/view-rules-seo.php:117
+msgid "选择作为 x-default 回退地址的目标中文变体。"
+msgstr ""
+
+#: includes/admin/views/view-rules-seo.php:125
+msgid "同步转换网页标题与摘要"
+msgstr ""
+
+#: includes/admin/views/view-rules-seo.php:127
+msgid "对主流收录插件输出的页面标题、描述与社交分享卡片文字同步执行简繁转换。"
+msgstr ""
+
+#: includes/admin/views/view-rules-seo.php:135
+msgid "同步转换结构化数据"
+msgstr ""
+
+#: includes/admin/views/view-rules-seo.php:137
+msgid "递归转换页面头部 JSON-LD 结构化数据中的中文文本字段。"
+msgstr ""
+
+#: includes/admin/views/view-rules-seo.php:145
+msgid "收录插件自动协同"
+msgstr ""
+
+#: includes/admin/views/view-rules-seo.php:147
+msgid "自动识别站点已启用的 Yoast SEO、RankMath 与 All in One SEO，无需额外配置。"
+msgstr ""
+
+#: includes/admin/views/view-rules-seo.php:161
+msgid "头部标记输出预览"
+msgstr ""
+
+#: includes/admin/views/view-rules-seo.php:163
+msgid "随上方开关与默认回退语种实时更新，方便核对注入页面头部的标记内容。"
+msgstr ""
+
+#: includes/admin/views/view-rules-seo.php:169
+msgid "多语言 XML 站点地图"
+msgstr ""
+
+#: includes/admin/views/view-rules-seo.php:171
+msgid "为每个已启用中文变体生成独立的 XML 站点地图索引，可直接提交至各搜索引擎站长平台。"
+msgstr ""
+
+#: includes/admin/views/view-rules-seo.php:176
+msgid "生成多语言 XML 站点地图"
+msgstr ""
+
+#: includes/admin/views/view-rules-seo.php:178
+msgid "为每种已启用中文变体独立输出 XML 索引与分页地图，方便向各搜索引擎分语言提交。"
+msgstr ""
+
+#: includes/admin/views/view-rules-seo.php:186
+msgid "纳入地图的内容类型"
+msgstr ""
+
+#: includes/admin/views/view-rules-seo.php:188
+msgid "填入以英文逗号分隔的公开内容类型别名，例如 post,page,product。"
+msgstr ""
+
+#: includes/admin/views/view-rules-seo.php:205
+msgid "复制"
+msgstr ""
+
+#: includes/admin/views/view-rules-seo.php:215
+msgid "分语种地图地址"
+msgstr ""
+
+#: includes/admin/views/view-rules-seo.php:217
+msgid "按当前已启用语种自动生成的站点地图入口地址。"
+msgstr ""
+
+#: includes/admin/views/view-rules-seo.php:238
+msgid "有未保存的收录与站点地图更改"
+msgstr ""
+
+#: includes/admin/views/view-rules.php:31
+msgid "转换规则分区"
+msgstr ""
+
+#: includes/admin/views/view-rules.php:35
+msgid "链接与识别"
+msgstr ""
+
+#: includes/admin/views/view-rules.php:40
+msgid "排除与落库"
+msgstr ""
+
+#: includes/admin/views/view-rules.php:45
+msgid "收录与地图"
+msgstr ""
+
+#: includes/admin/views/view-rules.php:96
+msgid "多语言链接结构"
+msgstr ""
+
+#: includes/admin/views/view-rules.php:98
+msgid "设置各中文变体页面的对外访问地址形态；配合静态页面缓存时推荐使用路径前缀或路径后缀。"
+msgstr ""
+
+#: includes/admin/views/view-rules.php:104
+msgid "语言链接格式"
+msgstr ""
+
+#: includes/admin/views/view-rules.php:109
+msgid "查询参数"
+msgstr ""
+
+#: includes/admin/views/view-rules.php:110
+msgid "路径后缀"
+msgstr ""
+
+#: includes/admin/views/view-rules.php:111
+msgid "路径前缀"
+msgstr ""
+
+#: includes/admin/views/view-rules.php:114
+msgid "保存后自动更新重写规则；若站点尚未开启固定链接，系统会自动回退为查询参数格式。"
+msgstr ""
+
+#: includes/admin/views/view-rules.php:130
+msgid "链接地址示例"
+msgstr ""
+
+#: includes/admin/views/view-rules.php:132
+msgid "切换上方格式后可在此即时核对生成的文章地址样式。"
+msgstr ""
+
+#: includes/admin/views/view-rules.php:138
+msgid "访客语言识别与站内搜索"
+msgstr ""
+
+#: includes/admin/views/view-rules.php:140
+msgid "为不同中文地区的访客自动呈现匹配的语言版本，并打通简繁双语站内检索。"
+msgstr ""
+
+#: includes/admin/views/view-rules.php:145
+msgid "浏览器语言自动适配"
+msgstr ""
+
+#: includes/admin/views/view-rules.php:150
+msgid "关闭（保持站点原文）"
+msgstr ""
+
+#: includes/admin/views/view-rules.php:151
+msgid "按浏览器语言直接转换内容"
+msgstr ""
+
+#: includes/admin/views/view-rules.php:152
+msgid "跳转至对应语言变体链接"
+msgstr ""
+
+#: includes/admin/views/view-rules.php:156
+msgid "根据访客浏览器首选语言自动提供对应繁简版本，不会对搜索引擎抓取程序触发跳转。"
+msgstr ""
+
+#: includes/admin/views/view-rules.php:164
+msgid "相近地区语系自动归并"
+msgstr ""
+
+#: includes/admin/views/view-rules.php:166
+msgid "当访客浏览器为澳门等相近地区编码时，自动匹配站点已启用的繁体或简体版本。"
+msgstr ""
+
+#: includes/admin/views/view-rules.php:174
+msgid "记住访客语言选择"
+msgstr ""
+
+#: includes/admin/views/view-rules.php:179
+#: includes/admin/views/view-rules.php:198
+msgid "关闭"
+msgstr ""
+
+#: includes/admin/views/view-rules.php:180
+msgid "记住选择并直接转换当前页"
+msgstr ""
+
+#: includes/admin/views/view-rules.php:181
+msgid "记住选择并跳转至对应语言链接"
+msgstr ""
+
+#: includes/admin/views/view-rules.php:185
+msgid "记录访客在切换器中主动选择的简繁版本，下次回访时自动套用。"
+msgstr ""
+
+#: includes/admin/views/view-rules.php:193
+msgid "站内搜索繁简互通"
+msgstr ""
+
+#: includes/admin/views/view-rules.php:199
+msgid "仅转换页开启"
+msgstr ""
+
+#: includes/admin/views/view-rules.php:200
+msgid "全站开启"
+msgstr ""
+
+#: includes/admin/views/view-rules.php:203
+msgid "将访客输入的简体或繁体检索词自动扩展为双语匹配，避免因用字差异漏搜文章。"
+msgstr ""
+
+#: includes/admin/views/view-rules.php:210
+msgid "自动识别与偏好记忆仅对真实浏览器访客生效，不影响搜索引擎抓取。"
+msgstr ""
+
+#: includes/admin/views/view-rules.php:226
+msgid "有未保存的链接与识别规则更改"
+msgstr ""
+
+#: includes/admin/views/view-tools.php:28
+msgid "维护工具分区"
+msgstr ""
+
+#: includes/admin/views/view-tools.php:32
+msgid "缓存与维护"
+msgstr ""
+
+#: includes/admin/views/view-tools.php:37
+msgid "备份与重置"
+msgstr ""
+
+#: includes/admin/views/view-tools.php:76
+msgid "缓存兼容与运行环境"
+msgstr ""
+
+#: includes/admin/views/view-tools.php:78
+msgid "与页面静态缓存及对象缓存协同工作，防止简繁版本串页。"
+msgstr ""
+
+#: includes/admin/views/view-tools.php:84
+msgid "页面缓存插件联动清理"
+msgstr ""
+
+#: includes/admin/views/view-tools.php:85
+msgid "语言配置变更时自动通知 WP Super Cache、WP Rocket、LiteSpeed Cache、W3 Total Cache、WP Fastest Cache、Autoptimize 与 Jetpack Boost 清理缓存。"
+msgstr ""
+
+#: includes/admin/views/view-tools.php:92
+msgid "已识别的页面缓存插件"
+msgstr ""
+
+#: includes/admin/views/view-tools.php:93
+msgid "自动检测当前站点已启用的静态缓存插件并挂载切语清理动作。"
+msgstr ""
+
+#: includes/admin/views/view-tools.php:96
+msgid "已协同"
+msgstr ""
+
+#: includes/admin/views/view-tools.php:100
+msgid "未检测到第三方页面缓存插件"
+msgstr ""
+
+#: includes/admin/views/view-tools.php:108
+msgid "转换片段对象缓存"
+msgstr ""
+
+#: includes/admin/views/view-tools.php:109
+msgid "优先复用站点 Redis 或 Memcached 持久对象缓存保存高频转换结果，未启用外部对象缓存时自动使用临时缓存。"
+msgstr ""
+
+#: includes/admin/views/view-tools.php:112
+msgid "外部对象缓存已就绪"
+msgstr ""
+
+#: includes/admin/views/view-tools.php:116
+msgid "数据库临时缓存模式"
+msgstr ""
+
+#: includes/admin/views/view-tools.php:125
+#: includes/admin/views/view-tools.php:139
+msgid "保存缓存设置"
+msgstr ""
+
+#: includes/admin/views/view-tools.php:138
+msgid "有未保存的缓存联动更改"
+msgstr ""
+
+#: includes/admin/views/view-tools.php:146
+msgid "站点维护操作"
+msgstr ""
+
+#: includes/admin/views/view-tools.php:149
+msgid "修改站点固定链接结构、更新自定义词表或清理长期运行碎片后，可在此执行对应维护操作。"
+msgstr ""
+
+#: includes/admin/views/view-tools.php:155
+msgid "刷新多语言重写规则"
+msgstr ""
+
+#: includes/admin/views/view-tools.php:156
+msgid "当路径前缀页面或多语言站点地图出现 404 时重新生成路由规则。"
+msgstr ""
+
+#: includes/admin/views/view-tools.php:159
+msgid "立即刷新"
+msgstr ""
+
+#: includes/admin/views/view-tools.php:173
+msgid "清除转换结果缓存"
+msgstr ""
+
+#: includes/admin/views/view-tools.php:174
+msgid "清空已缓存的简繁转换文本片段，使最新词表与排除规则立即生效。"
+msgstr ""
+
+#: includes/admin/views/view-tools.php:177
+msgid "清除缓存"
+msgstr ""
+
+#: includes/admin/views/view-tools.php:191
+msgid "预热常用词转换缓存"
+msgstr ""
+
+#: includes/admin/views/view-tools.php:192
+msgid "预先生成常见界面词汇与短句的转换结果，缩短访客首次访问响应耗时。"
+msgstr ""
+
+#: includes/admin/views/view-tools.php:195
+msgid "预热缓存"
+msgstr ""
+
+#: includes/admin/views/view-tools.php:209
+msgid "整理配置表存储碎片"
+msgstr ""
+
+#: includes/admin/views/view-tools.php:210
+msgid "优化选项数据表碎片并刷新缓存（需 WordPress 6.2+，建议低峰期执行）。"
+msgstr ""
+
+#: includes/admin/views/view-tools.php:213
+msgid "执行整理"
+msgstr ""
+
+#: includes/admin/views/view-tools.php:239
+#: includes/network/wpcc-network-settings.php:1307
+msgid "导出设置"
+msgstr ""
+
+#: includes/admin/views/view-tools.php:240
+msgid "将当前全部转换规则与语种配置导出为 JSON 备份文件，便于迁移至其他站点。"
+msgstr ""
+
+#: includes/admin/views/view-tools.php:255
+msgid "导出 JSON 文件"
+msgstr ""
+
+#: includes/admin/views/view-tools.php:268
+#: includes/admin/views/view-tools.php:293
+#: includes/network/wpcc-network-settings.php:1329
+msgid "导入设置"
+msgstr ""
+
+#: includes/admin/views/view-tools.php:269
+msgid "上传从本插件导出的 JSON 备份文件并覆盖当前配置，系统会自动校验并过滤非法字段。"
+msgstr ""
+
+#: includes/admin/views/view-tools.php:280
+msgid "备份文件"
+msgstr ""
+
+#: includes/admin/views/view-tools.php:285
+msgid "我已确认使用上传的 JSON 备份覆盖当前设置"
+msgstr ""
+
+#: includes/admin/views/view-tools.php:308
+#: includes/admin/views/view-tools.php:333
+msgid "恢复默认设置"
+msgstr ""
+
+#: includes/admin/views/view-tools.php:309
+msgid "将所有语种、链接与排除选项恢复为初始默认值，文章正文与历史备份不受影响。"
+msgstr ""
+
+#: includes/admin/views/view-tools.php:324
+msgid "我已确认将全部转换选项恢复为默认值"
+msgstr ""
+
+#: includes/admin/views/view-tools.php:326
+msgid "建议先在上方导出 JSON 备份，以便随时还原。"
+msgstr ""
+
+#: includes/admin/views/view-tools.php:353
+msgid "我已确认清空本插件配置并准备停用"
+msgstr ""
+
+#: includes/admin/views/view-tools.php:355
+msgid "删除本插件保存的全部转换设置并清空多语言路由规则，文章正文与转换前历史备份不受影响。"
+msgstr ""
+
+#: includes/admin/views/view-tools.php:361
+msgid "清空配置并重置路由规则"
+msgstr ""
+
+#: includes/admin/views/view-tools.php:372
+msgid "停用前清空插件配置"
+msgstr ""
+
+#: includes/admin/views/view-tools.php:373
+msgid "高风险操作 · 行内确认"
+msgstr ""
+
+#: includes/admin/views/view-tools.php:385
+msgid "请求路径"
+msgstr ""
+
+#: includes/admin/views/view-tools.php:386
+msgid "功能说明"
+msgstr ""
+
+#: includes/admin/views/view-tools.php:387
+msgid "权限"
+msgstr ""
+
+#: includes/admin/views/view-tools.php:390
+msgid "转换单条中文文本（单次上限 100 KB）"
+msgstr ""
+
+#: includes/admin/views/view-tools.php:390
+#: includes/admin/views/view-tools.php:391
+#: includes/admin/views/view-tools.php:392
+#: includes/admin/views/view-tools.php:393
+#: includes/admin/views/view-tools.php:394
+msgid "管理员 / 应用密码"
+msgstr ""
+
+#: includes/admin/views/view-tools.php:391
+msgid "批量转换多条文本（单次最多 100 条 / 500 KB）"
+msgstr ""
+
+#: includes/admin/views/view-tools.php:392
+msgid "查询当前站点可用的转换引擎清单"
+msgstr ""
+
+#: includes/admin/views/view-tools.php:393
+msgid "查询支持的 7 种中文变体清单"
+msgstr ""
+
+#: includes/admin/views/view-tools.php:394
+msgid "获取当前生效引擎、已启用语种与版本状态"
+msgstr ""
+
+#: includes/admin/views/view-tools.php:412
+msgid "开放接口与自定义词表参考"
+msgstr ""
+
+#: includes/admin/views/view-tools.php:413
+msgid "5 个 REST 接口 · 词表扩展"
+msgstr ""
+
+#: includes/blocks/blocks-init.php:92
+#: includes/blocks/blocks-init.php:144
+msgid "当前语言："
+msgstr ""
+
+#: includes/blocks/blocks-init.php:93
+#: includes/blocks/blocks-init.php:145
+msgid "选择语言"
+msgstr ""
+
+#: includes/class-wpcc-abilities.php:117
+msgid "文派生态"
+msgstr ""
+
+#: includes/class-wpcc-abilities.php:118
+msgid "文派开源插件只读运行状态与诊断能力。"
+msgstr ""
+
+#: includes/class-wpcc-abilities.php:138
+msgid "文派译词状态诊断"
+msgstr ""
+
+#: includes/class-wpcc-abilities.php:140
+msgid "返回文派译词版本、转换模式、OpenCC 可用性、已启用中文变体与生态服务状态。只读，不返回任何密钥或用户数据。"
+msgstr ""
+
+#: includes/core/class-wpcc-language-config.php:62
 msgid "简体中文"
 msgstr ""
 
-#: wp-chinese-converter-admin.php:356
-msgid "简繁切换按钮的展示形式"
+#: includes/core/class-wpcc-language-config.php:64
+msgid "台灣正體"
 msgstr ""
 
-#: wp-chinese-converter-admin.php:555
-msgid "繁简转换页面永久链接格式"
+#: includes/core/class-wpcc-language-config.php:66
+msgid "港澳繁體"
 msgstr ""
 
-#: wp-chinese-converter-admin.php:320
-msgid "自定义<code>\"不转换\"</code>标签名称"
+#: includes/core/class-wpcc-language-config.php:68
+msgid "繁体中文"
 msgstr ""
 
-#: wp-chinese-converter-admin.php:642
-msgid "警告: WP Super Cache未设为\"legacy page caching\"模式, 本兼容模块无法正常工作."
+#: includes/core/class-wpcc-language-config.php:70
+msgid "马新简体"
 msgstr ""
 
-#: wp-chinese-converter-admin.php:410
-msgid "识别浏览器中文语言动作"
+#: includes/core/class-wpcc-language-config.php:72
+msgid "日式汉字"
 msgstr ""
 
-#: wp-chinese-converter-admin.php:419
-msgid "说明：关于\"允许不同语系内通用\"复选项"
+#: includes/core/class-wpcc-post-conversion-backup.php:139
+msgid "You are not allowed to view conversion history for this post."
 msgstr ""
 
-#: wp-chinese-converter-admin.php:347
-msgid "请输入显示名（默认值如左）"
+#: includes/core/class-wpcc-post-conversion-backup.php:175
+#: includes/wpcc-admin.php:225
+msgid "You are not allowed to restore this post."
 msgstr ""
 
-#: wp-chinese-converter-admin.php:437 wp-chinese-converter-admin.php:473
-msgid "跳转至对应繁简页面"
+#: includes/core/class-wpcc-post-conversion-backup.php:181
+msgid "No matching conversion backup is available."
 msgstr ""
 
-#: wp-chinese-converter-admin.php:335
-msgid "选择可用的中文语系模块"
+#: includes/core/class-wpcc-post-conversion-backup.php:186
+msgid "The post no longer exists."
 msgstr ""
 
-#: wp-chinese-converter-admin.php:458
-msgid "链接访问了您网站的台湾繁体版本时，进程信息将保存到Cookie中。<br/><br/> 如果该访客重启浏览器并通过"
+#: includes/core/class-wpcc-post-conversion-backup.php:211
+msgid "The post changed after the restore screen was loaded."
 msgstr ""
 
-#: wp-chinese-converter-admin.php:123
-msgid "错误: 卸载WP Super Cache 兼容失败"
+#: includes/core/class-wpcc-post-conversion-backup.php:216
+msgid "The post changed after conversion; automatic restore was stopped."
 msgstr ""
 
-#: wp-chinese-converter-admin.php:116
-msgid "错误: 安装WP Super Cache 兼容失败"
+#: includes/core/class-wpcc-post-conversion-backup.php:263
+msgid "WordPress did not persist the requested restore."
 msgstr ""
 
-#: wp-chinese-converter-admin.php:308
-msgid "高级设置"
+#: includes/core/class-wpcc-presets.php:55
+#: includes/network/wpcc-network-settings.php:532
+msgid "恢复默认"
 msgstr ""
 
-#: wp-chinese-converter-admin.php:709
-msgid "默认/ 默认"
+#: includes/core/class-wpcc-presets.php:104
+msgid "内容站"
 msgstr ""
 
-#: wp-chinese-converter-admin.php:507
-msgid "默认为空"
+#: includes/core/class-wpcc-presets.php:116
+msgid "企业站"
+msgstr ""
+
+#: includes/core/class-wpcc-presets.php:127
+msgid "技术文档"
+msgstr ""
+
+#: includes/core/class-wpcc-presets.php:140
+msgid "高性能"
+msgstr ""
+
+#: includes/modules/wpcc-network.php:45
+msgid "You are not allowed to change network settings."
+msgstr ""
+
+#: includes/network/wpcc-network-settings.php:230
+msgid "文派译词网络设置"
+msgstr ""
+
+#. translators: %s: plugin version.
+#: includes/network/wpcc-network-settings.php:234
+#, php-format
+msgid "版本: %s"
+msgstr ""
+
+#: includes/network/wpcc-network-settings.php:239
+msgid "文档"
+msgstr ""
+
+#: includes/network/wpcc-network-settings.php:242
+msgid "支持"
+msgstr ""
+
+#: includes/network/wpcc-network-settings.php:283
+msgid "网络管理设置"
+msgstr ""
+
+#: includes/network/wpcc-network-settings.php:287
+msgid "配置多站点网络的中文转换管理方式，控制子站点的设置权限。"
+msgstr ""
+
+#: includes/network/wpcc-network-settings.php:524
+msgid "全选"
+msgstr ""
+
+#: includes/network/wpcc-network-settings.php:528
+msgid "取消全选"
+msgstr ""
+
+#: includes/network/wpcc-network-settings.php:552
+#: includes/blocks/src/language-switcher/index.js:106
+msgid "基础设置"
+msgstr ""
+
+#: includes/network/wpcc-network-settings.php:553
+msgid "配置网络默认设置，新建站点将自动应用这些设置。"
+msgstr ""
+
+#: includes/network/wpcc-network-settings.php:1299
+msgid "导入导出"
+msgstr ""
+
+#: includes/network/wpcc-network-settings.php:1300
+msgid "导入或导出网络设置，便于备份和迁移配置。"
+msgstr ""
+
+#: includes/network/wpcc-network-settings.php:1311
+msgid "导出当前网络设置为JSON文件，包含所有网络级别的配置。"
+msgstr ""
+
+#: includes/network/wpcc-network-settings.php:1333
+msgid "从JSON文件导入网络设置。"
+msgstr ""
+
+#: includes/network/wpcc-network-settings.php:1336
+msgid "注意：这将覆盖当前设置。"
+msgstr ""
+
+#: includes/network/wpcc-network-settings.php:1376
+msgid "工具维护"
+msgstr ""
+
+#: includes/network/wpcc-network-settings.php:1377
+msgid "网络级别的插件管理和维护工具。"
+msgstr ""
+
+#: includes/network/wpcc-network-settings.php:1386
+msgid "网络控制选项"
+msgstr ""
+
+#: includes/network/wpcc-network-settings.php:1434
+msgid "网络统计概览"
+msgstr ""
+
+#: includes/network/wpcc-network-settings.php:1441
+msgid "站点统计"
+msgstr ""
+
+#: includes/network/wpcc-network-settings.php:1442
+#: includes/network/wpcc-network-settings.php:1581
+#: includes/network/wpcc-network-settings.php:1748
+#: includes/network/wpcc-network-settings.php:1885
+msgid "查看详细说明"
+msgstr ""
+
+#: includes/network/wpcc-network-settings.php:1576
+msgid "站点管理"
+msgstr ""
+
+#: includes/network/wpcc-network-settings.php:1580
+msgid "站点列表"
+msgstr ""
+
+#: includes/network/wpcc-network-settings.php:1730
+msgid "显示网络中所有站点的插件状态和配置信息。点击\"管理设置\"可直接访问对应站点的设置页面。"
+msgstr ""
+
+#: includes/network/wpcc-network-settings.php:1740
+msgid "缓存兼容性"
+msgstr ""
+
+#: includes/network/wpcc-network-settings.php:1744
+msgid "缓存插件状态"
+msgstr ""
+
+#: includes/network/wpcc-network-settings.php:1874
+msgid "危险操作区域"
+msgstr ""
+
+#: includes/network/wpcc-network-settings.php:1881
+msgid "批量重置站点设置"
+msgstr ""
+
+#: includes/wpcc-admin.php:16
+msgid "无权限操作。"
+msgstr ""
+
+#: includes/wpcc-admin.php:21
+msgid "安全验证失败。"
+msgstr ""
+
+#: includes/wpcc-admin.php:28
+msgid "已重新生成多语言重写规则。"
+msgstr ""
+
+#: includes/wpcc-admin.php:131
+#: includes/wpcc-admin.php:135
+msgid "Automatic conversion:"
+msgstr ""
+
+#: includes/wpcc-admin.php:131
+msgid "Enabled"
+msgstr ""
+
+#: includes/wpcc-admin.php:132
+msgid "Target:"
+msgstr ""
+
+#: includes/wpcc-admin.php:133
+msgid "Engine:"
+msgstr ""
+
+#: includes/wpcc-admin.php:135
+msgid "Disabled"
+msgstr ""
+
+#: includes/wpcc-admin.php:143
+msgid "No saved conversion history is available for this post."
+msgstr ""
+
+#: includes/wpcc-admin.php:144
+msgid "Conversion settings"
+msgstr ""
+
+#: includes/wpcc-admin.php:150
+msgid "Conversion recovery history"
+msgstr ""
+
+#: includes/wpcc-admin.php:151
+msgid "History version"
+msgstr ""
+
+#: includes/wpcc-admin.php:155
+msgid "Unknown time"
+msgstr ""
+
+#. translators: 1: conversion time, 2: target language, 3: conversion engine.
+#: includes/wpcc-admin.php:158
+#, php-format
+msgid "%1$s · %2$s / %3$s"
+msgstr ""
+
+#: includes/wpcc-admin.php:167
+msgid "Dry-run shows the title and content changes without writing. Restore is rejected if the post changed after this screen loaded."
+msgstr ""
+
+#: includes/wpcc-admin.php:169
+msgid "Preview field diff"
+msgstr ""
+
+#: includes/wpcc-admin.php:170
+msgid "Restore the selected title and content version?"
+msgstr ""
+
+#: includes/wpcc-admin.php:170
+msgid "Restore selected version"
+msgstr ""
+
+#: includes/wpcc-admin.php:173
+msgid "Version"
+msgstr ""
+
+#: includes/wpcc-admin.php:173
+msgid "Changed fields"
+msgstr ""
+
+#: includes/wpcc-admin.php:229
+msgid "Invalid recovery nonce."
+msgstr ""
+
+#: includes/wpcc-admin.php:237
+msgid "Invalid recovery action."
+msgstr ""
+
+#: includes/wpcc-admin.php:248
+#: includes/wpcc-admin.php:254
+msgid "Conversion recovery dry-run"
+msgstr ""
+
+#: includes/wpcc-admin.php:249
+msgid "Field"
+msgstr ""
+
+#: includes/wpcc-admin.php:249
+msgid "Current value"
+msgstr ""
+
+#: includes/wpcc-admin.php:249
+msgid "Restored value"
+msgstr ""
+
+#: includes/wpcc-admin.php:253
+msgid "Return to editor"
+msgstr ""
+
+#: includes/blocks/src/conversion-status/index.js:22
+msgid "状态指示器设置"
+msgstr ""
+
+#: includes/blocks/src/conversion-status/index.js:24
+msgid "显示格式"
+msgstr ""
+
+#: includes/blocks/src/conversion-status/index.js:36
+msgid "显示图标"
+msgstr ""
+
+#: includes/blocks/src/conversion-status/index.js:75
+msgid "转换状态指示器"
+msgstr ""
+
+#: includes/blocks/src/language-switcher/index.js:108
+msgid "显示样式"
+msgstr ""
+
+#: includes/blocks/src/language-switcher/index.js:119
+msgid "按钮大小"
+msgstr ""
+
+#: includes/blocks/src/language-switcher/index.js:131
+msgid "显示\"不转换\"选项"
+msgstr ""
+
+#: includes/blocks/src/language-switcher/index.js:137
+msgid "显示语言代码"
+msgstr ""
+
+#: includes/blocks/src/language-switcher/index.js:143
+msgid "语言选择"
+msgstr ""
+
+#: includes/blocks/src/language-switcher/index.js:144
+msgid "选择要显示的语言变体："
+msgstr ""
+
+#: includes/blocks/src/language-switcher/index.js:156
+msgid "请先在插件设置中启用语言模块"
+msgstr ""
+
+#: includes/blocks/src/language-switcher/index.js:158
+msgid "排序和显示"
+msgstr ""
+
+#: includes/blocks/src/language-switcher/index.js:160
+msgid "排序方式"
+msgstr ""
+
+#: includes/blocks/src/language-switcher/index.js:172
+msgid "当前语言显示在首位"
+msgstr ""
+
+#: includes/blocks/src/language-switcher/index.js:178
+msgid "在新窗口打开"
+msgstr ""
+
+#: includes/blocks/src/language-switcher/index.js:184
+msgid "自定义标签"
+msgstr ""
+
+#: includes/blocks/src/language-switcher/index.js:186
+msgid "自定义不转换标签"
+msgstr ""
+
+#: includes/blocks/src/language-switcher/index.js:193
+msgid "自定义语言标签"
+msgstr ""
+
+#: includes/blocks/src/no-conversion/index.js:18
+msgid "不转换内容区域"
+msgstr ""
+
+#: includes/blocks/src/no-conversion/index.js:25
+msgid "在此添加不需要转换的内容..."
+msgstr ""
+
+#: includes/blocks/build/conversion-status/block.json
+#: includes/blocks/src/conversion-status/block.json
+msgctxt "block title"
+msgid "转换状态指示器"
+msgstr ""
+
+#: includes/blocks/build/conversion-status/block.json
+#: includes/blocks/src/conversion-status/block.json
+msgctxt "block description"
+msgid "显示当前页面的中文转换状态和目标语言。"
+msgstr ""
+
+#: includes/blocks/build/conversion-status/block.json
+#: includes/blocks/src/conversion-status/block.json
+msgctxt "block keyword"
+msgid "状态"
+msgstr ""
+
+#: includes/blocks/build/conversion-status/block.json
+#: includes/blocks/build/language-switcher/block.json
+#: includes/blocks/src/conversion-status/block.json
+#: includes/blocks/src/language-switcher/block.json
+msgctxt "block keyword"
+msgid "转换"
+msgstr ""
+
+#: includes/blocks/build/conversion-status/block.json
+#: includes/blocks/build/language-switcher/block.json
+#: includes/blocks/src/conversion-status/block.json
+#: includes/blocks/src/language-switcher/block.json
+msgctxt "block keyword"
+msgid "语言"
+msgstr ""
+
+#: includes/blocks/build/conversion-status/block.json
+#: includes/blocks/src/conversion-status/block.json
+msgctxt "block keyword"
+msgid "指示器"
+msgstr ""
+
+#: includes/blocks/build/language-switcher/block.json
+#: includes/blocks/src/language-switcher/block.json
+msgctxt "block title"
+msgid "中文语言切换器"
+msgstr ""
+
+#: includes/blocks/build/language-switcher/block.json
+#: includes/blocks/src/language-switcher/block.json
+msgctxt "block description"
+msgid "显示中文语言变体切换器，支持简体、繁体等多种显示格式。"
+msgstr ""
+
+#: includes/blocks/build/language-switcher/block.json
+#: includes/blocks/src/language-switcher/block.json
+msgctxt "block keyword"
+msgid "中文"
+msgstr ""
+
+#: includes/blocks/build/language-switcher/block.json
+#: includes/blocks/src/language-switcher/block.json
+msgctxt "block keyword"
+msgid "切换"
+msgstr ""
+
+#: includes/blocks/build/no-conversion/block.json
+#: includes/blocks/src/no-conversion/block.json
+msgctxt "block title"
+msgid "不转换内容"
+msgstr ""
+
+#: includes/blocks/build/no-conversion/block.json
+#: includes/blocks/src/no-conversion/block.json
+msgctxt "block description"
+msgid "包装内容使其不被中文转换功能处理，保持原始文本。"
+msgstr ""
+
+#: includes/blocks/build/no-conversion/block.json
+#: includes/blocks/src/no-conversion/block.json
+msgctxt "block keyword"
+msgid "不转换"
+msgstr ""
+
+#: includes/blocks/build/no-conversion/block.json
+#: includes/blocks/src/no-conversion/block.json
+msgctxt "block keyword"
+msgid "保护"
+msgstr ""
+
+#: includes/blocks/build/no-conversion/block.json
+#: includes/blocks/src/no-conversion/block.json
+msgctxt "block keyword"
+msgid "原始"
+msgstr ""
+
+#: includes/blocks/build/no-conversion/block.json
+#: includes/blocks/src/no-conversion/block.json
+msgctxt "block keyword"
+msgid "内容"
 msgstr ""
