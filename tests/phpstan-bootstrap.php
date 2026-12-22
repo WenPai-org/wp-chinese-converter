@@ -21,7 +21,9 @@ if ( ! function_exists( 'wpcc_mobile_exist' ) ) {
 // The bundled simple_html_dom implementation is excluded from analysis because
 // it is third-party legacy code; declare the only first-party entry point used.
 if ( ! function_exists( 'str_get_html' ) ) {
-	function str_get_html( $str ) {
+	function str_get_html( $str, $lowercase = true, $forceTagsClosed = true, $target_charset = DEFAULT_TARGET_CHARSET, $stripRN = true ) {
 		return false;
 	}
 }
+
+if ( ! defined( 'DEFAULT_TARGET_CHARSET' ) ) { define( 'DEFAULT_TARGET_CHARSET', 'UTF-8' ); }

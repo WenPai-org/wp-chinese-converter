@@ -38,7 +38,7 @@ jobs:
         run: composer test
 
       - name: Run PHPStan
-        run: composer analyze
+        run: vendor/bin/phpstan analyse --configuration=phpstan.neon.dist --memory-limit=2G --no-progress
 
       - name: Verify committed Gutenberg build
         run: |

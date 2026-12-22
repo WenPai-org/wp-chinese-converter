@@ -3,6 +3,10 @@ includes:
 parameters:
     level: 1
     scanFiles:
+        - includes/class-wpcc-updater.php
+        - includes/admin/class-wpcc-suite-integration.php
+        - includes/admin/views/class-wpcc-admin-renderer.php
+        - includes/admin/class-wpcc-settings-io.php
         - includes/core/class-wpcc-exception-handler.php
         - includes/core/class-wpcc-main.php
         - includes/core/class-wpcc-module-manager.php
