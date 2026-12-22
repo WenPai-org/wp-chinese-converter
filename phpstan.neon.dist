@@ -12,6 +12,9 @@ parameters:
         - includes/admin/class-wpcc-settings-io.php
         - includes/core/class-wpcc-exception-handler.php
         - includes/core/class-wpcc-main.php
+        - includes/core/trait-wpcc-main-request.php
+        - includes/core/trait-wpcc-main-routing.php
+        - includes/core/trait-wpcc-main-rendering.php
         - includes/core/class-wpcc-module-manager.php
         - includes/core/class-wpcc-config.php
     paths:
@@ -19,6 +22,11 @@ parameters:
         - includes/class-wpcc-abilities.php
         - includes/class-wpcc-updater.php
         - includes/wpcc-core.php
+        - includes/core/wpcc-core-routing.php
+        - includes/core/wpcc-core-links.php
+        - includes/core/wpcc-core-conversion.php
+        - includes/core/wpcc-core-widgets-search.php
+        - includes/core/wpcc-core-output.php
         - includes/wpcc-admin.php
         - includes/wpcc-settings-page.php
         - includes/admin/class-wpcc-admin.php
@@ -34,6 +42,15 @@ parameters:
         - includes/modules/wpcc-seo-enhancement.php
         - includes/modules/wpcc-sitemap.php
         - includes/network/wpcc-network-settings.php
+        - includes/network/trait-wpcc-network-tab-network.php
+        - includes/network/trait-wpcc-network-tab-basic.php
+        - includes/network/trait-wpcc-network-tab-basic-advanced.php
+        - includes/network/trait-wpcc-network-tab-import-export.php
+        - includes/network/trait-wpcc-network-tab-tools.php
+        - includes/network/trait-wpcc-network-tab-tools-ops.php
+        - includes/network/trait-wpcc-network-save.php
+        - includes/network/trait-wpcc-network-io.php
+        - includes/network/trait-wpcc-network-sites.php
     bootstrapFiles:
         - vendor/autoload.php
         - tests/phpstan-bootstrap.php
