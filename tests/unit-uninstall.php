@@ -189,11 +189,11 @@ $assert( ! isset( $GLOBALS['wpcc_u_site_transients']['wpcc_net_cache'] ) && 'kee
 $assert( ! isset( $GLOBALS['wpcc_u_site_options']['wpcc_default_browser_redirect'] ), 'multisite cleans extended wpcc_default_* site options' );
 $assert( ! isset( $GLOBALS['wpcc_u_site_transients']['wenpai_upd_neg_' . md5( 'wp-chinese-converter/wp-chinese-converter.php' )] ), 'uninstall cleans WenPai updater site transients' );
 
-// 4. Dual-kernel vendoring integrity (wenpai-admin-ui v0.16.0 + wenpai-plugin-core v0.1.0).
+// 4. Dual-kernel vendoring integrity (wenpai-admin-ui v0.16.1 + wenpai-plugin-core v0.1.0).
 $kit_dir      = $root . '/lib/wenpai-admin-ui';
 $kit_version  = is_file( $kit_dir . '/VERSION' ) ? trim( (string) file_get_contents( $kit_dir . '/VERSION' ) ) : '';
 $core_version = is_file( $kit_dir . '/core/VERSION' ) ? trim( (string) file_get_contents( $kit_dir . '/core/VERSION' ) ) : '';
-$assert( '0.16.0' === $kit_version, 'vendored lib/wenpai-admin-ui/VERSION === 0.16.0' );
+$assert( '0.16.1' === $kit_version, 'vendored lib/wenpai-admin-ui/VERSION === 0.16.1' );
 $assert( '0.1.0' === $core_version, 'vendored lib/wenpai-admin-ui/core/VERSION === 0.1.0' );
 $assert( is_file( $kit_dir . '/php/load.php' ) && is_file( $kit_dir . '/core/load.php' ), 'dual-kernel loaders php/load.php and core/load.php present' );
 

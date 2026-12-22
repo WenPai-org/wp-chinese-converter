@@ -109,7 +109,7 @@ class wpcc_Admin {
 
 		$plugin_file = dirname( __DIR__, 2 ) . '/wp-chinese-converter.php';
 		$base_url    = function_exists( 'plugin_dir_url' ) ? plugin_dir_url( $plugin_file ) : '/wp-content/plugins/wp-chinese-converter/';
-		$version     = defined( 'wpcc_VERSION' ) ? (string) wpcc_VERSION : '1.5.1';
+		$version     = defined( 'wpcc_VERSION' ) ? (string) wpcc_VERSION : '1.5.2';
 		$css_path    = dirname( __DIR__, 2 ) . '/assets/admin/wpcc-admin.css';
 		$js_path     = dirname( __DIR__, 2 ) . '/assets/admin/wpcc-admin.js';
 		$css_ver     = is_readable( $css_path ) ? $version . '.' . (string) filemtime( $css_path ) : $version;

@@ -12,7 +12,7 @@ if ( ! defined( 'WP_DEBUG' ) ) {
 	define( 'WP_DEBUG', true );
 }
 if ( ! defined( 'wpcc_VERSION' ) ) {
-	define( 'wpcc_VERSION', '1.5.1' );
+	define( 'wpcc_VERSION', '1.5.2' );
 }
 if ( ! defined( 'wpcc_DIR_URL' ) ) {
 	define( 'wpcc_DIR_URL', '/wp-content/plugins/wp-chinese-converter/' );
@@ -148,7 +148,7 @@ $GLOBALS['wpcc_test_filters']  = array();
 $GLOBALS['wpcc_test_override'] = array();
 new WPCC_Updater(
 	'wp-chinese-converter/wp-chinese-converter.php',
-	'1.5.1',
+	'1.5.2',
 	static function (): array {
 		return array(
 			'response' => array( 'code' => 200 ),
@@ -167,7 +167,7 @@ $assert(
 
 $GLOBALS['wpcc_test_filters']  = array();
 $GLOBALS['wpcc_test_override'] = array( 'wpcc_updater_override' => true );
-new WPCC_Updater( 'wp-chinese-converter/wp-chinese-converter.php', '1.5.1' );
+new WPCC_Updater( 'wp-chinese-converter/wp-chinese-converter.php', '1.5.2' );
 $assert(
 	! isset( $GLOBALS['wpcc_test_filters']['update_plugins_updates.wenpai.net'] ),
 	'yields hook registration when wpcc_updater_override is true'
@@ -175,7 +175,7 @@ $assert(
 
 $GLOBALS['wpcc_test_filters']  = array();
 $GLOBALS['wpcc_test_override'] = array( 'wenpai_updater_override' => true );
-new WPCC_Updater( 'wp-chinese-converter/wp-chinese-converter.php', '1.5.1' );
+new WPCC_Updater( 'wp-chinese-converter/wp-chinese-converter.php', '1.5.2' );
 $assert(
 	! isset( $GLOBALS['wpcc_test_filters']['update_plugins_updates.wenpai.net'] ),
 	'yields hook registration when wenpai_updater_override is true'
@@ -186,7 +186,7 @@ $GLOBALS['wpcc_test_override'] = array();
 $captured_url = '';
 $updater_new  = new WPCC_Updater(
 	'wp-chinese-converter/wp-chinese-converter.php',
-	'1.5.1',
+	'1.5.2',
 	static function ( string $url, array $args, bool $is_post ) use ( &$captured_url ): array {
 		unset( $args );
 		$captured_url = ( $is_post ? 'POST ' : 'GET ' ) . $url;
@@ -198,9 +198,9 @@ $updater_new  = new WPCC_Updater(
 						'wp-chinese-converter/wp-chinese-converter.php' => array(
 							'id'           => 'updates.wenpai.net/wp-chinese-converter',
 							'slug'         => 'wp-chinese-converter',
-							'version'      => '1.5.2',
+							'version'      => '1.5.3',
 							'url'          => 'https://wpcy.com/chinese-converter',
-							'package'      => 'https://updates.wenpai.net/download/wp-chinese-converter-1.5.2.zip',
+							'package'      => 'https://updates.wenpai.net/download/wp-chinese-converter-1.5.3.zip',
 							'icons'        => array(
 								'svg' => 'https://updates.wenpai.net/assets/icon.svg',
 								'2x'  => 'https://updates.wenpai.net/assets/icon-256x256.png',
@@ -216,17 +216,17 @@ $updater_new  = new WPCC_Updater(
 );
 $res = $updater_new->check_update( false, array(), 'wp-chinese-converter/wp-chinese-converter.php', array( 'zh_CN' ) );
 $assert( $captured_url === 'POST https://updates.wenpai.net/api/v1/update-check', 'requests updates.wenpai.net update-check' );
-$assert( is_object( $res ) && $res->new_version === '1.5.2', 'newer version returns update object' );
+$assert( is_object( $res ) && $res->new_version === '1.5.3', 'newer version returns update object' );
 $assert( is_object( $res ) && ! isset( $res->icons['svg'] ) && isset( $res->icons['2x'] ), 'strips broken svg icon while preserving png' );
 
 // 3. 同版本与低版本透传
 $updater_same = new WPCC_Updater(
 	'wp-chinese-converter/wp-chinese-converter.php',
-	'1.5.1',
+	'1.5.2',
 	static function (): array {
 		return array(
 			'response' => array( 'code' => 200 ),
-			'body'     => json_encode( array( 'plugins' => array( 'wp-chinese-converter/wp-chinese-converter.php' => array( 'version' => '1.5.1' ) ) ) ),
+			'body'     => json_encode( array( 'plugins' => array( 'wp-chinese-converter/wp-chinese-converter.php' => array( 'version' => '1.5.2' ) ) ) ),
 		);
 	}
 );
@@ -234,11 +234,11 @@ $assert( $updater_same->check_update( false, array(), 'wp-chinese-converter/wp-c
 
 $updater_older = new WPCC_Updater(
 	'wp-chinese-converter/wp-chinese-converter.php',
-	'1.5.1',
+	'1.5.2',
 	static function (): array {
 		return array(
 			'response' => array( 'code' => 200 ),
-			'body'     => json_encode( array( 'plugins' => array( 'wp-chinese-converter/wp-chinese-converter.php' => array( 'version' => '1.5.0' ) ) ) ),
+			'body'     => json_encode( array( 'plugins' => array( 'wp-chinese-converter/wp-chinese-converter.php' => array( 'version' => '1.5.1' ) ) ) ),
 		);
 	}
 );
@@ -248,7 +248,7 @@ $assert( $updater_older->check_update( false, array(), 'wp-chinese-converter/wp-
 $remote_called = false;
 $updater_other = new WPCC_Updater(
 	'wp-chinese-converter/wp-chinese-converter.php',
-	'1.5.1',
+	'1.5.2',
 	static function () use ( &$remote_called ): array {
 		$remote_called = true;
 		return array( 'response' => array( 'code' => 200 ), 'body' => '{}' );
@@ -263,7 +263,7 @@ $assert(
 // 5. WP_Error / HTTP 500 / 坏 JSON 静默降级
 $updater_wperr = new WPCC_Updater(
 	'wp-chinese-converter/wp-chinese-converter.php',
-	'1.5.1',
+	'1.5.2',
 	static function (): WP_Error {
 		return new WP_Error( 'http_request_failed', 'timeout' );
 	}
@@ -272,7 +272,7 @@ $assert( $updater_wperr->check_update( false, array(), 'wp-chinese-converter/wp-
 
 $updater_500 = new WPCC_Updater(
 	'wp-chinese-converter/wp-chinese-converter.php',
-	'1.5.1',
+	'1.5.2',
 	static function (): array {
 		return array( 'response' => array( 'code' => 500 ), 'body' => 'err' );
 	}
@@ -281,7 +281,7 @@ $assert( $updater_500->check_update( false, array(), 'wp-chinese-converter/wp-ch
 
 $updater_bad_json = new WPCC_Updater(
 	'wp-chinese-converter/wp-chinese-converter.php',
-	'1.5.1',
+	'1.5.2',
 	static function (): array {
 		return array( 'response' => array( 'code' => 200 ), 'body' => '{broken' );
 	}
@@ -291,7 +291,7 @@ $assert( $updater_bad_json->check_update( false, array(), 'wp-chinese-converter/
 // 6. plugins_api
 $updater_info = new WPCC_Updater(
 	'wp-chinese-converter/wp-chinese-converter.php',
-	'1.5.1',
+	'1.5.2',
 	static function (): array {
 		return array(
 			'response' => array( 'code' => 200 ),
@@ -299,7 +299,7 @@ $updater_info = new WPCC_Updater(
 				array(
 					'name'     => 'WP Chinese Converter',
 					'slug'     => 'wp-chinese-converter',
-					'version'  => '1.5.2',
+					'version'  => '1.5.3',
 					'homepage' => 'https://wpcy.com/chinese-converter',
 					'tested'   => '7.2',
 				)
@@ -308,7 +308,7 @@ $updater_info = new WPCC_Updater(
 	}
 );
 $info = $updater_info->plugin_info( false, 'plugin_information', (object) array( 'slug' => 'wp-chinese-converter' ) );
-$assert( is_object( $info ) && $info->slug === 'wp-chinese-converter' && $info->version === '1.5.2', 'plugins_api returns info for wp-chinese-converter' );
+$assert( is_object( $info ) && $info->slug === 'wp-chinese-converter' && $info->version === '1.5.3', 'plugins_api returns info for wp-chinese-converter' );
 $assert( $updater_info->plugin_info( false, 'plugin_information', (object) array( 'slug' => 'other' ) ) === false, 'plugins_api passes through other slug' );
 
 // 7. 负向安全断言：非管理员调用 wpcc_debug() 零输出；管理员调用才输出
@@ -343,6 +343,18 @@ $assert( strpos( $main_src, 'Author URI: https://wpcy.com' ) !== false, 'wp-chin
 $assert( strpos( $main_src, 'Plugin URI: https://wpcy.com/chinese-converter' ) !== false, 'wp-chinese-converter.php updates Plugin URI to wpcy.com/chinese-converter' );
 $assert( strpos( $main_src, 'Update URI: https://updates.wenpai.net' ) !== false, 'wp-chinese-converter.php keeps Update URI' );
 $assert( strpos( $main_src, 'Plugin Name: 文派译词' ) !== false, 'wp-chinese-converter.php aligns Plugin Name to 文派译词' );
+$assert( strpos( $main_src, 'Version: 1.5.2' ) !== false, 'wp-chinese-converter.php declares Version: 1.5.2' );
+$assert( strpos( $main_src, 'define("wpcc_VERSION", "1.5.2")' ) !== false, 'wp-chinese-converter.php defines wpcc_VERSION 1.5.2' );
+$assert( strpos( $main_src, 'Requires PHP: 8.1' ) !== false && strpos( $main_src, 'Requires at least: 6.3' ) !== false, 'wp-chinese-converter.php keeps PHP 8.1 and WP 6.3 floor' );
+$assert( strpos( $main_src, 'Text Domain: wp-chinese-converter' ) !== false && strpos( $main_src, 'Domain Path: /languages' ) !== false, 'wp-chinese-converter.php keeps Text Domain and Domain Path' );
+$readme_src = (string) file_get_contents( dirname( __DIR__ ) . '/readme.txt' );
+$assert( strpos( $readme_src, 'Stable tag: 1.5.2' ) !== false && strpos( $readme_src, '= 1.5.2 =' ) !== false, 'readme.txt aligns Stable tag and changelog to 1.5.2' );
+$pot_src = (string) file_get_contents( dirname( __DIR__ ) . '/languages/wp-chinese-converter.pot' );
+$assert(
+	strpos( $pot_src, 'Project-Id-Version: 文派译词 1.5.2\n' ) !== false
+		&& preg_match_all( '/^msgid\s+"(?:[^"\n]+)"/m', $pot_src ) >= 350,
+	'languages/wp-chinese-converter.pot aligns Project-Id-Version to 1.5.2 with >=350 msgid entries'
+);
 $assert( strpos( $admin_src, 'wp_ajax_my_action' ) === false, 'wp_ajax_my_action removed' );
 $assert( strpos( $admin_src, 'function custom_render_block' ) === false, 'unprefixed custom_render_block removed' );
 $assert( function_exists( 'wpcc_render_navigation_block' ), 'wpcc_render_navigation_block exists' );

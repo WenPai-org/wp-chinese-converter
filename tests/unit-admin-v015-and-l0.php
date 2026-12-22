@@ -24,7 +24,7 @@ set_error_handler(
 define( 'ABSPATH', dirname( __DIR__ ) . '/' );
 define( 'WP_CONTENT_DIR', dirname( __DIR__ ) . '/tests/fixtures-wp-content' );
 define( 'WP_DEBUG', false );
-define( 'wpcc_VERSION', '1.5.1' );
+define( 'wpcc_VERSION', '1.5.2' );
 define( 'wpcc_DIR_URL', 'https://example.test/wp-content/plugins/wp-chinese-converter/' );
 
 $GLOBALS['wp_version']                 = '6.8';

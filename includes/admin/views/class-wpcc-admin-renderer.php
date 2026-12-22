@@ -121,7 +121,7 @@ class WPCC_Admin_Renderer {
 	 */
 	public static function shell_config( string $current ): array {
 		$display = WPCC_Suite_Integration::display();
-		$version = defined( 'wpcc_VERSION' ) ? (string) wpcc_VERSION : '1.5.1';
+		$version = defined( 'wpcc_VERSION' ) ? (string) wpcc_VERSION : '1.5.2';
 		$ico     = static function ( string $name ): string {
 			return class_exists( 'Wenpai_Admin_Icons', false ) ? Wenpai_Admin_Icons::svg( $name ) : '';
 		};

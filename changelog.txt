@@ -1,6 +1,11 @@
-WP Chinese Converter (WPCC) — 更新日志 / Changelog
+WP Chinese Converter (WPCC) - 更新日志 / Changelog
 
-Version 1.5.1 (unreleased)
+Version 1.5.2 (2026-12-22)
+- 发版：版本号单调递增至 1.5.2，与 updates.wenpai.net 原地覆盖升级规范保持一致
+- 多语言：基于全仓业务源码与区块元数据刷新完整 languages/wp-chinese-converter.pot 翻译模板
+- 工程：同步后台与设置导出版本回退默认值，补充版本元数据与 .pot 非空回归单测
+
+Version 1.5.1 (2026-12)
 - 安全：设置保存、缓存兼容和卸载操作增加能力与 nonce 校验；REST 转换默认要求 manage_options 并限制请求体积
 - 数据安全：发表时转换仅作用于显式保存的文章/页面，跳过自动保存与修订；功能仍为不可逆 opt-in
 - 正确性：修复缓存返回结构与键登记、缺少 group flush 时的致命错误、查询参数 canonical、站点地图 SQL 和 XML 转义

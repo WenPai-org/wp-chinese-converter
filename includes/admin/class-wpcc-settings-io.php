@@ -304,7 +304,7 @@ class WPCC_Settings_IO {
 			'format_version' => 1,
 			'option'         => 'wpcc_options',
 			'plugin'         => 'wp-chinese-converter',
-			'plugin_version' => defined( 'wpcc_VERSION' ) ? (string) wpcc_VERSION : '1.5.1',
+			'plugin_version' => defined( 'wpcc_VERSION' ) ? (string) wpcc_VERSION : '1.5.2',
 			'exported_at'    => gmdate( 'Y-m-d\TH:i:s\Z' ),
 			'values'         => $current,
 		);

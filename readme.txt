@@ -4,7 +4,7 @@ Tags: chinese, traditional chinese, simplified chinese, localization, converter
 Requires at least: 6.3
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.5.1
+Stable tag: 1.5.2
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -48,6 +48,12 @@ No. REST conversion requires the `manage_options` capability by default. Develop
 OpenCC provides phrase and regional vocabulary conversion. PHP 8.1 or later is required by the plugin and its locked runtime dependencies.
 
 == Changelog ==
+
+= 1.5.2 =
+
+* Bump plugin version to 1.5.2 for monotonic in-place upgrade compatibility on updates.wenpai.net.
+* Refresh complete languages/wp-chinese-converter.pot gettext catalog across admin, blocks, REST, and core modules.
+* Align fallback version metadata and add release metadata and translation catalog regression checks.
 
 = 1.5.1 =
 

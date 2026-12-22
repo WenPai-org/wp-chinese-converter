@@ -126,7 +126,7 @@ final class AbilitiesAndUpdaterTest extends TestCase {
 	}
 
 	public function testUpdaterDelegatesToPluginCoreUpdaterClient(): void {
-		$updater = new WPCC_Updater( 'wp-chinese-converter/wp-chinese-converter.php', '1.5.1' );
+		$updater = new WPCC_Updater( 'wp-chinese-converter/wp-chinese-converter.php', '1.5.2' );
 		self::assertInstanceOf( \WenPai\PluginCore\Updater\UpdaterClient::class, $updater->get_core_client() );
 		self::assertTrue( WPCC_Abilities::execute_status()['updater_via_plugincore'] );
 
@@ -149,7 +149,7 @@ final class AbilitiesAndUpdaterTest extends TestCase {
 				return true;
 			}
 		);
-		$updater = new WPCC_Updater( 'wp-chinese-converter/wp-chinese-converter.php', '1.5.1' );
+		$updater = new WPCC_Updater( 'wp-chinese-converter/wp-chinese-converter.php', '1.5.2' );
 		self::assertArrayNotHasKey( 'update_plugins_updates.wenpai.net', $GLOBALS['wpcc_test_filters'] ?? array() );
 		self::assertInstanceOf( \WenPai\PluginCore\Updater\UpdaterClient::class, $updater->get_core_client() );
 	}

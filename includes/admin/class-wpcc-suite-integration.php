@@ -92,7 +92,7 @@ class WPCC_Suite_Integration {
 	}
 
 	public static function default_feedback_url(): string {
-		$version = defined( 'wpcc_VERSION' ) ? (string) wpcc_VERSION : '1.5.1';
+		$version = defined( 'wpcc_VERSION' ) ? (string) wpcc_VERSION : '1.5.2';
 		if ( class_exists( 'Wenpai_Admin_Shell', false ) && method_exists( 'Wenpai_Admin_Shell', 'feedback_url' ) ) {
 			return (string) Wenpai_Admin_Shell::feedback_url(
 				array(
@@ -256,7 +256,7 @@ class WPCC_Suite_Integration {
 			$options = array();
 		}
 
-		$version       = defined( 'wpcc_VERSION' ) ? (string) wpcc_VERSION : '1.5.1';
+		$version       = defined( 'wpcc_VERSION' ) ? (string) wpcc_VERSION : '1.5.2';
 		$engine        = ( isset( $options['wpcc_engine'] ) && in_array( $options['wpcc_engine'], array( 'opencc', 'mediawiki' ), true ) ) ? (string) $options['wpcc_engine'] : 'mediawiki';
 		$opencc_ready  = class_exists( 'Overtrue\\PHPOpenCC\\OpenCC' );
 		$variants      = isset( $options['wpcc_used_langs'] ) && is_array( $options['wpcc_used_langs'] ) ? array_values( array_filter( array_map( 'strval', $options['wpcc_used_langs'] ) ) ) : array();
@@ -281,12 +281,14 @@ class WPCC_Suite_Integration {
 			$pill    = __( '待配置', 'wp-chinese-converter' );
 			$summary = __( '尚未启用中文变体，请前往勾选目标语种', 'wp-chinese-converter' );
 		} elseif ( 'opencc' === $engine && ! $opencc_ready ) {
-			$state   = 'warn';
-			$pill    = __( '回退运行', 'wp-chinese-converter' );
+			$state = 'warn';
+			$pill  = __( '回退运行', 'wp-chinese-converter' );
+			/* translators: %d: number of enabled Chinese language variants. */
 			$summary = sprintf( __( 'OpenCC 词库未就绪（已回退字符级） · 已启用 %d 种语种', 'wp-chinese-converter' ), $variant_cnt );
 		} else {
-			$state   = 'ok';
-			$pill    = __( '运行中', 'wp-chinese-converter' );
+			$state = 'ok';
+			$pill  = __( '运行中', 'wp-chinese-converter' );
+			/* translators: 1: short conversion engine label, 2: number of enabled Chinese language variants. */
 			$summary = sprintf( __( '%1$s · 已启用 %2$d 种语种', 'wp-chinese-converter' ), $engine_short, $variant_cnt );
 		}
 
