@@ -226,10 +226,10 @@
 .wenpai-app .wpcc-lang-box {
   display: flex;
   flex-direction: column;
-  border: 1px solid var(--wenpai-line-card);
-  border-radius: var(--wenpai-radius-md);
-  background: var(--wenpai-card);
-  padding: 0 var(--wenpai-space-3-5);
+  border-top: 1px solid var(--wenpai-line-soft);
+  border-bottom: 1px solid var(--wenpai-line-soft);
+  background: transparent;
+  padding: 0;
 }
 
 .wenpai-app .wpcc-lang-row {

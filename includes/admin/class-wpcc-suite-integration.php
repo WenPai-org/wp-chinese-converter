@@ -204,7 +204,11 @@ class WPCC_Suite_Integration {
 	public static function is_plugin_screen( string $hook_suffix = '' ): bool {
 		$suffix = trim( $hook_suffix );
 		if ( '' !== $suffix ) {
-			if ( 'settings_page_' . self::SLUG === $suffix || 'toplevel_page_' . self::SLUG === $suffix ) {
+			if (
+				'settings_page_' . self::SLUG === $suffix
+				|| 'toplevel_page_' . self::SLUG === $suffix
+				|| 'settings_page_wpcc-network' === $suffix
+			) {
 				return true;
 			}
 			if ( '' !== self::$page_hook && $suffix === self::$page_hook ) {
@@ -223,7 +227,7 @@ class WPCC_Suite_Integration {
 
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only screen routing check.
 		$page = isset( $_GET['page'] ) && is_scalar( $_GET['page'] ) ? sanitize_key( wp_unslash( (string) $_GET['page'] ) ) : '';
-		if ( self::SLUG === $page ) {
+		if ( self::SLUG === $page || 'wpcc-network' === $page ) {
 			return true;
 		}
 		if ( '' === $suffix && function_exists( 'get_current_screen' ) ) {

@@ -77,6 +77,7 @@ class WPCC_Network_Settings
         }
 
         add_action("network_admin_menu", [__CLASS__, "add_network_menu"]);
+        add_action("admin_enqueue_scripts", [__CLASS__, "enqueue_network_assets"]);
         add_action("admin_action_wpcc_network_settings", [
             __CLASS__,
             "save_network_settings",
@@ -128,6 +129,28 @@ class WPCC_Network_Settings
             "wpcc-network",
             [__CLASS__, "render_network_page"],
         );
+    }
+
+    public static function enqueue_network_assets($hook_suffix = "")
+    {
+        $page = isset($_GET["page"]) && is_scalar($_GET["page"])
+            ? sanitize_key(wp_unslash((string) $_GET["page"]))
+            : "";
+        if ("settings_page_wpcc-network" !== (string) $hook_suffix && "wpcc-network" !== $page) {
+            return;
+        }
+        if (function_exists("wenpai_admin_ui_boot")) {
+            wenpai_admin_ui_boot();
+        }
+        if (class_exists("Wenpai_Admin_Loader", false)) {
+            Wenpai_Admin_Loader::enqueue(["full" => true, "body" => "wpcc-admin"]);
+        }
+        if (function_exists("wp_enqueue_style")) {
+            $plugin_file = dirname(__DIR__, 2) . "/wp-chinese-converter.php";
+            $base_url    = function_exists("plugin_dir_url") ? plugin_dir_url($plugin_file) : "/wp-content/plugins/wp-chinese-converter/";
+            $version     = defined("wpcc_VERSION") ? (string) wpcc_VERSION : "1.5.2";
+            wp_enqueue_style("wpcc-admin", $base_url . "assets/admin/wpcc-admin.css", ["wenpai-admin-ui"], $version);
+        }
     }
 
     public static function maybe_remove_site_menu()
