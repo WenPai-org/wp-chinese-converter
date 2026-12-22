@@ -52,3 +52,26 @@ if ( ! function_exists( 'wp_has_ability' ) ) {
 		return false;
 	}
 }
+if ( ! class_exists( 'WP_CLI' ) ) {
+	class WP_CLI {
+		public static function add_command( string $name, $callable, array $args = array() ): bool {
+			unset( $name, $callable, $args );
+			return true;
+		}
+		public static function success( string $message ): void {
+			unset( $message );
+		}
+		public static function error( string $message, bool $exit = true ): void {
+			unset( $message, $exit );
+		}
+		public static function line( string $message = '' ): void {
+			unset( $message );
+		}
+		public static function warning( string $message ): void {
+			unset( $message );
+		}
+		public static function log( string $message ): void {
+			unset( $message );
+		}
+	}
+}

@@ -82,10 +82,12 @@ class WPCC_Network_Settings
             "save_network_settings",
         ]);
         if (class_exists("WPCC_Multisite_UI", false)) {
-            add_action("admin_action_" . WPCC_Multisite_UI::SAVE_ACTION, [
-                "WPCC_Multisite_UI",
-                "handle_network_save",
-            ]);
+            add_action(
+                "admin_action_" . WPCC_Multisite_UI::SAVE_ACTION,
+                static function () {
+                    WPCC_Multisite_UI::handle_network_save();
+                }
+            );
         }
         add_action("admin_action_wpcc_export_settings", [
             __CLASS__,
