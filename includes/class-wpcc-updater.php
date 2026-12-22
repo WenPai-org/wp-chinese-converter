@@ -22,7 +22,7 @@ if ( class_exists( 'WPCC_Updater' ) ) {
 final class WPCC_Updater {
 	public const VERSION         = '1.3.0';
 	public const API_URL         = 'https://updates.wenpai.net/api/v1';
-	public const PLUGIN_HOME_URL = 'https://wpcy.com/wp-chinese-converter';
+	public const PLUGIN_HOME_URL = 'https://wpcy.com/chinese-converter';
 
 	/** @var string */
 	private string $plugin_file;
