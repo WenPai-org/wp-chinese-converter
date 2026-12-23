@@ -1,0 +1,21 @@
+name: WenPai Plugin Standard CI
+
+on:
+  push:
+    branches: ['main', 'master']
+  pull_request:
+    branches: ['main', 'master']
+
+jobs:
+  standard-gate:
+    uses: WenPai-org/ci-workflows/.forgejo/workflows/plugin-standard.yml@main
+    with:
+      plugin_slug: wp-chinese-converter
+      kit_version: 'auto'
+      min_kit_version: '0.16.2'
+      strict_colors: true
+      strict_spacing: true
+      run_phpcs: false
+      run_phpstan: false
+      runs_on: linux-arm64
+      test_command: "bash scripts/gate.sh test && bash scripts/gate.sh package"
