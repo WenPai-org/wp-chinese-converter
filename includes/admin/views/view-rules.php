@@ -56,7 +56,7 @@ function wpcc_render_view_rules( array $ctx ): void {
 	} elseif ( 'seo' === $sub ) {
 		wpcc_render_rules_seo( $ctx['options'] );
 	} else {
-		wpcc_render_rules_routing( $ctx['options'] );
+		wpcc_render_rules_routing( $ctx['options'], isset( $ctx['display'] ) && is_array( $ctx['display'] ) ? $ctx['display'] : array() );
 	}
 
 	echo '</div>';
@@ -68,7 +68,7 @@ function wpcc_render_view_rules( array $ctx ): void {
  * @param array<string, mixed> $options Current wpcc_options.
  * @return void
  */
-function wpcc_render_rules_routing( array $options ): void {
+function wpcc_render_rules_routing( array $options, array $display = array() ): void {
 	$use_permalink = (string) ( (int) ( $options['wpcc_use_permalink'] ?? 0 ) );
 	$browser_redir = (string) ( (int) ( $options['wpcc_browser_redirect'] ?? 0 ) );
 	$auto_recong   = ! empty( $options['wpcc_auto_language_recong'] );
@@ -202,6 +202,54 @@ function wpcc_render_rules_routing( array $options ): void {
 		),
 		__( '将访客输入的简体或繁体检索词自动扩展为双语匹配，避免因用字差异漏搜文章。', 'wp-chinese-converter' )
 	);
+
+	$whitelabel    = ! empty( $display['whitelabel'] );
+	$wpcy_active   = WPCC_Settings_IO::is_required_plugin_active( 'wp-china-yes' );
+	$wpmind_active = WPCC_Settings_IO::is_required_plugin_active( 'wpmind' );
+	$wpcy_sync_on  = ! empty( $options['wpcc_wpcy_suite_sync'] );
+	$ai_proof_on   = ! empty( $options['wpcc_wpmind_context_proofread'] );
+
+	echo '<div class="wpcc-s2-field' . ( $wpcy_active ? '' : ' is-disabled' ) . '" data-wenpai-requires-plugin="wp-china-yes" data-wenpai-plugin-locked="' . ( $wpcy_active ? '0' : '1' ) . '">';
+	echo WPCC_Admin_Renderer::aligned_field_row(
+		__( '全套白标交付与全站多语种诊断汇总', 'wp-chinese-converter' ),
+		WPCC_Admin_Renderer::switch_control( 'wpcc_wpcy_suite_sync', $wpcy_sync_on, 'wpcc-field-wpcy-suite-sync', ! $wpcy_active ),
+		__( '启用文派叶子后继承全套白标交付策略并将多语种路由与转换健康状态汇总至全站诊断；OpenCC、MediaWiki、多语言路由与 Sitemap 完全免费。', 'wp-chinese-converter' ),
+		'',
+		'',
+		false,
+		'wpcc-field-wpcy-suite-sync'
+	);
+	Wenpai_Admin_UI::unlock_gate(
+		array(
+			'requires_plugin' => 'wp-china-yes',
+			'feature_title'   => __( '全套白标交付与全站多语种诊断汇总', 'wp-chinese-converter' ),
+			'feature_desc'    => __( '启用文派叶子后统一隐藏官方外链并汇总全站多语种路由诊断；核心转换、URL 路由与 Sitemap 完全免费。', 'wp-chinese-converter' ),
+			'inline'          => true,
+			'whitelabel'      => $whitelabel,
+		)
+	);
+	echo '</div>';
+
+	echo '<div class="wpcc-s2-field' . ( $wpmind_active ? '' : ' is-disabled' ) . '" data-wenpai-requires-plugin="wpmind" data-wenpai-plugin-locked="' . ( $wpmind_active ? '0' : '1' ) . '">';
+	echo WPCC_Admin_Renderer::aligned_field_row(
+		__( 'AI 语境地区词表校对与歧义词消歧建议', 'wp-chinese-converter' ),
+		WPCC_Admin_Renderer::switch_control( 'wpcc_wpmind_context_proofread', $ai_proof_on, 'wpcc-field-rules-wpmind-proofread', ! $wpmind_active ),
+		__( '启用文派心思（WPMind）后调用 wpmind_chat() 对地区词表与歧义词提供语境校对建议。', 'wp-chinese-converter' ),
+		'',
+		'',
+		false,
+		'wpcc-field-rules-wpmind-proofread'
+	);
+	Wenpai_Admin_UI::unlock_gate(
+		array(
+			'requires_plugin' => 'wpmind',
+			'feature_title'   => __( 'AI 语境地区词表校对与歧义词消歧建议', 'wp-chinese-converter' ),
+			'feature_desc'    => __( '启用文派心思（WPMind）后复用统一多模型路由进行地区词汇语境校对与歧义消歧。', 'wp-chinese-converter' ),
+			'inline'          => true,
+			'whitelabel'      => $whitelabel,
+		)
+	);
+	echo '</div>';
 	// phpcs:enable WordPress.Security.EscapeOutput.OutputNotEscaped
 
 	Wenpai_Admin_UI::card_foot(

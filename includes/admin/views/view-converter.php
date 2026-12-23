@@ -256,6 +256,32 @@ function wpcc_render_view_converter( array $ctx ): void {
 		$switcher_stage,
 		__( '支持在区块编辑器插入「语言切换器」「转换状态」区块，在经典小工具区添加「文派译词」小工具，或在模板中粘贴右侧短代码。', 'wp-chinese-converter' )
 	);
+
+	$display       = isset( $ctx['display'] ) && is_array( $ctx['display'] ) ? $ctx['display'] : array();
+	$whitelabel    = ! empty( $display['whitelabel'] );
+	$wpmind_active = WPCC_Settings_IO::is_required_plugin_active( 'wpmind' );
+	$ai_proof_on   = ! empty( $options['wpcc_wpmind_context_proofread'] );
+
+	echo '<div class="wpcc-s2-field' . ( $wpmind_active ? '' : ' is-disabled' ) . '" data-wenpai-requires-plugin="wpmind" data-wenpai-plugin-locked="' . ( $wpmind_active ? '0' : '1' ) . '">';
+	echo WPCC_Admin_Renderer::aligned_field_row(
+		__( 'AI 语境地区词表校对与歧义词消歧建议', 'wp-chinese-converter' ),
+		WPCC_Admin_Renderer::switch_control( 'wpcc_wpmind_context_proofread', $ai_proof_on, 'wpcc-field-wpmind-context-proofread', ! $wpmind_active ),
+		__( '启用文派心思（WPMind）后复用 wpmind_chat() 对地区词与多义词提供语境校对与消歧建议；OpenCC、MediaWiki 与自定义词表完全免费。', 'wp-chinese-converter' ),
+		'',
+		'',
+		false,
+		'wpcc-field-wpmind-context-proofread'
+	);
+	Wenpai_Admin_UI::unlock_gate(
+		array(
+			'requires_plugin' => 'wpmind',
+			'feature_title'   => __( 'AI 语境地区词表校对与歧义词消歧建议', 'wp-chinese-converter' ),
+			'feature_desc'    => __( '启用文派心思（WPMind）后调用统一多模型路由校对地区习惯词与歧义字；OpenCC、MediaWiki 与自定义词表完全免费。', 'wp-chinese-converter' ),
+			'inline'          => true,
+			'whitelabel'      => $whitelabel,
+		)
+	);
+	echo '</div>';
 	// phpcs:enable WordPress.Security.EscapeOutput.OutputNotEscaped
 
 	Wenpai_Admin_UI::card_foot(

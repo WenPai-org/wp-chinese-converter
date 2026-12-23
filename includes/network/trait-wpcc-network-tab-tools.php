@@ -131,26 +131,32 @@ trait WPCC_Network_Tab_Tools_Trait
                                 }
                                 ?>
 
-                                <div class="wpcc-stats-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; margin-bottom: 20px;">
-                                    <div class="wpcc-stat-card" style="padding: 15px; background: #f0f6fc; border-left: 4px solid #0073aa; border-radius: 4px;">
-                                        <div style="font-size: 24px; font-weight: 600; color: #0073aa;"><?php echo esc_html(
-                                            $total_sites,
-                                        ); ?></div>
-                                        <div style="color: #666; font-size: 14px;">总站点数</div>
-                                    </div>
-                                    <div class="wpcc-stat-card" style="padding: 15px; background: #f0f9f0; border-left: 4px solid #00a32a; border-radius: 4px;">
-                                        <div style="font-size: 24px; font-weight: 600; color: #00a32a;"><?php echo esc_html(
-                                            $active_sites,
-                                        ); ?></div>
-                                        <div style="color: #666; font-size: 14px;">已激活站点</div>
-                                    </div>
-                                    <div class="wpcc-stat-card" style="padding: 15px; background: #fdf2f2; border-left: 4px solid #d63638; border-radius: 4px;">
-                                        <div style="font-size: 24px; font-weight: 600; color: #d63638;"><?php echo esc_html(
-                                            $total_sites - $active_sites,
-                                        ); ?></div>
-                                        <div style="color: #666; font-size: 14px;">未激活站点</div>
-                                    </div>
-                                </div>
+                                <?php
+                                $wpcc_inactive_sites = max( 0, $total_sites - $active_sites );
+                                if ( class_exists( 'Wenpai_Admin_UI', false ) && method_exists( 'Wenpai_Admin_UI', 'statbar' ) ) {
+                                    Wenpai_Admin_UI::statbar(
+                                        array(
+                                            'items' => array(
+                                                array(
+                                                    'label' => __( '总站点数', 'wp-chinese-converter' ),
+                                                    'value' => (string) $total_sites,
+                                                    'unit'  => __( '个', 'wp-chinese-converter' ),
+                                                ),
+                                                array(
+                                                    'label' => __( '已激活站点', 'wp-chinese-converter' ),
+                                                    'value' => (string) $active_sites,
+                                                    'unit'  => __( '个', 'wp-chinese-converter' ),
+                                                ),
+                                                array(
+                                                    'label' => __( '未激活站点', 'wp-chinese-converter' ),
+                                                    'value' => (string) $wpcc_inactive_sites,
+                                                    'unit'  => __( '个', 'wp-chinese-converter' ),
+                                                ),
+                                            ),
+                                        )
+                                    );
+                                }
+                                ?>
 
                                 <?php if ($active_sites > 0): ?>
                                 <div style="margin-top: 20px;">

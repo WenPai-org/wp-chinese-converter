@@ -10,6 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 require_once __DIR__ . '/class-wpcc-settings-io.php';
+require_once __DIR__ . '/class-wpcc-wpmind.php';
 
 class wpcc_Admin {
 

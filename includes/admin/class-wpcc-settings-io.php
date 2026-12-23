@@ -53,7 +53,31 @@ class WPCC_Settings_IO {
 			'nctip'                          => '',
 			'wpcc_enable_cache_addon'        => 1,
 			'wpcc_enable_network_module'     => 0,
+			'wpcc_wpcy_suite_sync'           => 0,
+			'wpcc_wpmind_context_proofread'  => 0,
 		);
+	}
+
+	/**
+	 * Check whether a required ecosystem hub plugin is active for S2 unlock gate guards.
+	 *
+	 * @param string $slug Required plugin slug (`wp-china-yes` or `wpmind`).
+	 * @return bool
+	 */
+	public static function is_required_plugin_active( string $slug ): bool {
+		if ( class_exists( 'Wenpai_Admin_UI', false ) && method_exists( 'Wenpai_Admin_UI', 'is_required_plugin_active' ) ) {
+			return (bool) Wenpai_Admin_UI::is_required_plugin_active( $slug );
+		}
+		$clean  = sanitize_key( $slug );
+		$active = false;
+		if ( '' !== $clean && function_exists( 'apply_filters' ) ) {
+			$active = (bool) apply_filters( 'wenpai_is_' . $clean . '_active', $active, $clean, array() );
+			$alt    = str_replace( '-', '_', $clean );
+			if ( $alt !== $clean ) {
+				$active = (bool) apply_filters( 'wenpai_is_' . $alt . '_active', $active, $clean, array() );
+			}
+		}
+		return $active;
 	}
 
 	/**
@@ -119,12 +143,12 @@ class WPCC_Settings_IO {
 
 		$section_map = array(
 			'converter'  => array(
-				'checkboxes' => array( 'wpcc_show_more_langs' ),
+				'checkboxes' => array( 'wpcc_show_more_langs', 'wpcc_wpmind_context_proofread' ),
 				'fields'     => array( 'wpcc_engine', 'wpcc_translate_type', 'nctip' ),
 				'langs'      => true,
 			),
 			'routing'    => array(
-				'checkboxes' => array( 'wpcc_auto_language_recong' ),
+				'checkboxes' => array( 'wpcc_auto_language_recong', 'wpcc_wpcy_suite_sync', 'wpcc_wpmind_context_proofread' ),
 				'fields'     => array( 'wpcc_use_permalink', 'wpcc_browser_redirect', 'wpcc_use_cookie_variant', 'wpcc_search_conversion' ),
 				'langs'      => false,
 			),
@@ -159,14 +183,25 @@ class WPCC_Settings_IO {
 			'wpcc_no_conversion_qtag'        => array( 'wpcc_no_conversion_qtag' ),
 			'wpcc_no_conversion_ja'          => array( 'wpcc_no_conversion_ja' ),
 			'wpcc_enable_post_conversion'    => array( 'wpcc_enable_post_conversion' ),
+			'wpcc_wpcy_suite_sync'           => array( 'wpcc_wpcy_suite_sync' ),
+			'wpcc_wpmind_context_proofread'  => array( 'wpcc_wpmind_context_proofread' ),
 		);
 
 		$active_checkboxes = ( '' !== $section && isset( $section_map[ $section ] ) )
 			? $section_map[ $section ]['checkboxes']
 			: array_keys( $all_checkboxes );
 
+		$gated_plugins = array(
+			'wpcc_wpcy_suite_sync'          => 'wp-china-yes',
+			'wpcc_wpmind_context_proofread' => 'wpmind',
+		);
+
 		foreach ( $active_checkboxes as $opt_key ) {
 			if ( ! isset( $all_checkboxes[ $opt_key ] ) ) {
+				continue;
+			}
+			if ( isset( $gated_plugins[ $opt_key ] ) && ! self::is_required_plugin_active( $gated_plugins[ $opt_key ] ) ) {
+				$options[ $opt_key ] = ! empty( $current[ $opt_key ] ) ? 1 : 0;
 				continue;
 			}
 			$checked = false;

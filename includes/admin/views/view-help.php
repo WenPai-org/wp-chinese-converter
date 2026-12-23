@@ -159,12 +159,13 @@ function wpcc_render_view_help( array $ctx ): void {
 		array(
 			'current_slug'    => WPCC_Suite_Integration::SLUG,
 			'title'           => __( '文派生态联动插件', 'wp-chinese-converter' ),
-			'only'            => array( 'wp-china-yes' ),
+			'only'            => array( 'wp-china-yes', 'wpmind' ),
 			'show_all_drawer' => false,
 			'show_partners'   => false,
 			'whitelabel'      => $display['whitelabel'],
 			'synergies'       => array(
 				'wp-china-yes' => __( '提供官方更新加速、品牌白标与全站诊断汇总', 'wp-chinese-converter' ),
+				'wpmind'       => __( '提供 AI 语境地区词表校对与歧义词消歧建议', 'wp-chinese-converter' ),
 			),
 		)
 	);

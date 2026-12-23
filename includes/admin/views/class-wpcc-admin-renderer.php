@@ -268,21 +268,22 @@ class WPCC_Admin_Renderer {
 	 * @param string $id      Optional input ID.
 	 * @return string
 	 */
-	public static function switch_control( string $key, bool $checked, string $id = '' ): string {
+	public static function switch_control( string $key, bool $checked, string $id = '', bool $disabled = false ): string {
 		$fid = '' !== $id ? $id : 'wpcc-field-' . sanitize_key( $key );
 		if ( class_exists( 'Wenpai_Admin_Settings', false ) && method_exists( 'Wenpai_Admin_Settings', 'switch_html' ) ) {
 			return Wenpai_Admin_Settings::switch_html(
 				array(
-					'id'      => $fid,
-					'name'    => 'wpcc_options[' . $key . ']',
-					'value'   => '1',
-					'checked' => $checked,
-					'on'      => __( '已开启', 'wp-chinese-converter' ),
-					'off'     => __( '未开启', 'wp-chinese-converter' ),
+					'id'       => $fid,
+					'name'     => 'wpcc_options[' . $key . ']',
+					'value'    => '1',
+					'checked'  => $checked,
+					'disabled' => $disabled,
+					'on'       => __( '已开启', 'wp-chinese-converter' ),
+					'off'      => __( '未开启', 'wp-chinese-converter' ),
 				)
 			);
 		}
-		return '<input type="checkbox" id="' . esc_attr( $fid ) . '" name="wpcc_options[' . esc_attr( $key ) . ']" value="1"' . ( $checked ? ' checked' : '' ) . '>';
+		return '<input type="checkbox" id="' . esc_attr( $fid ) . '" name="wpcc_options[' . esc_attr( $key ) . ']" value="1"' . ( $checked ? ' checked' : '' ) . ( $disabled ? ' disabled="disabled"' : '' ) . '>';
 	}
 
 	/**

@@ -640,7 +640,9 @@ $GLOBALS['wpcc_options'] = $main_opts;
 $main_ref = new ReflectionClass( 'WPCC_Main' );
 $main_obj = $main_ref->newInstanceWithoutConstructor();
 $cfg_prop = $main_ref->getProperty( 'config' );
-$cfg_prop->setAccessible( true );
+if ( PHP_VERSION_ID < 80100 ) {
+	$cfg_prop->setAccessible( true );
+}
 $cfg_inst = WPCC_Config::get_instance();
 foreach ( $main_opts as $k => $v ) {
 	$cfg_inst->set_option( $k, $v );
@@ -650,7 +652,9 @@ $cfg_prop->setValue( $main_obj, $cfg_inst );
 
 remove_all_filters( 'the_content' );
 $do_conv_m = $main_ref->getMethod( 'do_conversion' );
-$do_conv_m->setAccessible( true );
+if ( PHP_VERSION_ID < 80100 ) {
+	$do_conv_m->setAccessible( true );
+}
 $do_conv_m->invoke( $main_obj );
 $assert( 15 === has_filter( 'the_content', 'wpcc_no_conversion_filter' ), 'Bug Fix #2: WPCC_Main::do_conversion registers wpcc_no_conversion_filter at priority 15' );
 $assert( 1 === has_filter( 'the_content', 'wpcc_wrap_nc_markers' ), 'Bug Fix #2: WPCC_Main::do_conversion registers wpcc_wrap_nc_markers at priority 1' );
@@ -829,6 +833,149 @@ remove_all_filters( 'wenpai_plugin_display' );
 $assert( strpos( $wl_help_html, '企业自建译词' ) !== false, 'White-label Help tab uses custom brand name' );
 $assert( strpos( $wl_help_html, 'wpcy.com/document' ) === false && strpos( $wl_help_html, 'wpcy.com/chinese-converter' ) === false, 'White-label Help tab hides official wpcy.com link' );
 $assert( strpos( $wl_help_html, 'meta.cyberforums.com' ) === false, 'White-label Help tab hides official CyberForums feedback link' );
+
+// Wave-7 S2 dual unlock_gate() (wp-china-yes + wpmind), server-side guards, affiliated_plugins wpmind, and KPI statbar (#19750).
+remove_all_filters( 'wenpai_is_wp-china-yes_active' );
+remove_all_filters( 'wenpai_is_wp_china_yes_active' );
+remove_all_filters( 'wenpai_is_wpmind_active' );
+remove_all_filters( 'wenpai_plugin_display' );
+
+$base_opts = WPCC_Settings_IO::default_options();
+update_option( 'wpcc_options', $base_opts );
+
+// 1. Locked state: converter & rules/routing render locked gates and disabled switches.
+add_filter( 'wenpai_is_wp_china_yes_active', static function (): bool { return false; } );
+add_filter( 'wenpai_is_wpmind_active', static function (): bool { return false; } );
+
+$_GET = array( 'page' => 'wp-chinese-converter', 'tab' => 'converter' );
+ob_start();
+WPCC_Admin_Renderer::render( array( 'admin' => $admin, 'options' => $base_opts, 'is_success' => false, 'is_error' => false, 'message' => '' ) );
+$conv_locked = (string) ob_get_clean();
+$assert( strpos( $conv_locked, 'data-wenpai-unlock-gate="wpmind"' ) !== false && strpos( $conv_locked, 'data-wenpai-unlock-state="locked"' ) !== false, 'S2 locked converter tab renders locked wpmind unlock_gate' );
+$assert( 1 === preg_match( '/id="wpcc-field-wpmind-context-proofread"[^>]*disabled/', $conv_locked ), 'S2 locked converter tab disables wpcc_wpmind_context_proofread switch' );
+
+$_GET = array( 'page' => 'wp-chinese-converter', 'tab' => 'rules', 'sub' => 'routing' );
+ob_start();
+WPCC_Admin_Renderer::render( array( 'admin' => $admin, 'options' => $base_opts, 'is_success' => false, 'is_error' => false, 'message' => '' ) );
+$rules_locked = (string) ob_get_clean();
+$assert( strpos( $rules_locked, 'data-wenpai-unlock-gate="wp-china-yes"' ) !== false && strpos( $rules_locked, 'data-wenpai-unlock-gate="wpmind"' ) !== false, 'S2 locked rules tab renders dual wp-china-yes and wpmind unlock gates' );
+$assert( 2 <= substr_count( $rules_locked, 'data-wenpai-unlock-state="locked"' ), 'S2 locked rules tab renders both gates in locked state' );
+$assert( 1 === preg_match( '/id="wpcc-field-wpcy-suite-sync"[^>]*disabled/', $rules_locked ), 'S2 locked rules tab disables wpcc_wpcy_suite_sync switch' );
+$assert( 1 === preg_match( '/id="wpcc-field-rules-wpmind-proofread"[^>]*disabled/', $rules_locked ), 'S2 locked rules tab disables wpcc_wpmind_context_proofread switch' );
+
+// 2. Server-side bypass guard: forged POST rejected and old values preserved while free options remain writable.
+$forged_conv = WPCC_Settings_IO::merge_from_post(
+	$base_opts,
+	array(
+		'wpcc_form_section' => 'converter',
+		'wpcc_options'      => array(
+			'wpcc_engine'                   => 'opencc',
+			'wpcc_wpmind_context_proofread' => '1',
+		),
+	)
+);
+$assert( 'opencc' === $forged_conv['wpcc_engine'], 'S2 locked converter: free OpenCC engine stays writable' );
+$assert( 0 === (int) $forged_conv['wpcc_wpmind_context_proofread'], 'S2 locked converter: forged wpcc_wpmind_context_proofread=1 rejected' );
+
+$forged_rules = WPCC_Settings_IO::merge_from_post(
+	$base_opts,
+	array(
+		'wpcc_form_section' => 'routing',
+		'wpcc_options'      => array(
+			'wpcc_use_permalink'            => '2',
+			'wpcc_wpcy_suite_sync'          => '1',
+			'wpcc_wpmind_context_proofread' => '1',
+		),
+	)
+);
+$assert( 2 === (int) $forged_rules['wpcc_use_permalink'], 'S2 locked rules: free permalink routing stays writable' );
+$assert( 0 === (int) $forged_rules['wpcc_wpcy_suite_sync'], 'S2 locked rules: forged wpcc_wpcy_suite_sync=1 rejected' );
+$assert( 0 === (int) $forged_rules['wpcc_wpmind_context_proofread'], 'S2 locked rules: forged wpcc_wpmind_context_proofread=1 rejected' );
+
+// Preserve pre-existing 1 values when locked.
+$preset_on = array_merge( $base_opts, array( 'wpcc_wpcy_suite_sync' => 1, 'wpcc_wpmind_context_proofread' => 1 ) );
+$preserved = WPCC_Settings_IO::merge_from_post(
+	$preset_on,
+	array(
+		'wpcc_form_section' => 'routing',
+		'wpcc_options'      => array(
+			'wpcc_wpcy_suite_sync'          => '0',
+			'wpcc_wpmind_context_proofread' => '0',
+		),
+	)
+);
+$assert( 1 === (int) $preserved['wpcc_wpcy_suite_sync'] && 1 === (int) $preserved['wpcc_wpmind_context_proofread'], 'S2 locked rules: preserves pre-existing true values against forged 0' );
+
+// 3. Unlocked state: active filters unlock gates, enable switches, and allow saving.
+remove_all_filters( 'wenpai_is_wp_china_yes_active' );
+remove_all_filters( 'wenpai_is_wpmind_active' );
+add_filter( 'wenpai_is_wp_china_yes_active', static function (): bool { return true; } );
+add_filter( 'wenpai_is_wpmind_active', static function (): bool { return true; } );
+
+$_GET = array( 'page' => 'wp-chinese-converter', 'tab' => 'rules', 'sub' => 'routing' );
+ob_start();
+WPCC_Admin_Renderer::render( array( 'admin' => $admin, 'options' => $base_opts, 'is_success' => false, 'is_error' => false, 'message' => '' ) );
+$rules_unlocked = (string) ob_get_clean();
+$assert( 2 <= substr_count( $rules_unlocked, 'data-wenpai-unlock-state="unlocked"' ) && strpos( $rules_unlocked, '已联动' ) !== false, 'S2 unlocked rules tab switches both gates to unlocked + 已联动' );
+$assert( 0 === preg_match( '/id="wpcc-field-wpcy-suite-sync"[^>]*disabled/', $rules_unlocked ) && 0 === preg_match( '/id="wpcc-field-rules-wpmind-proofread"[^>]*disabled/', $rules_unlocked ), 'S2 unlocked rules tab enables both switches' );
+
+$unlocked_save = WPCC_Settings_IO::merge_from_post(
+	$base_opts,
+	array(
+		'wpcc_form_section' => 'routing',
+		'wpcc_options'      => array(
+			'wpcc_wpcy_suite_sync'          => '1',
+			'wpcc_wpmind_context_proofread' => '1',
+		),
+	)
+);
+$assert( 1 === (int) $unlocked_save['wpcc_wpcy_suite_sync'] && 1 === (int) $unlocked_save['wpcc_wpmind_context_proofread'], 'S2 unlocked save persists both gated switches' );
+
+// 4. White-label hides wpcy.com and wenpai.org links in unlock gates + Help tab includes wpmind in affiliated_plugins.
+$_GET = array( 'page' => 'wp-chinese-converter', 'tab' => 'help' );
+ob_start();
+WPCC_Admin_Renderer::render( array( 'admin' => $admin, 'options' => $base_opts, 'is_success' => false, 'is_error' => false, 'message' => '' ) );
+$help_aff_html = (string) ob_get_clean();
+$assert( strpos( $help_aff_html, '文派心思' ) !== false, 'Help tab affiliated_plugins includes wpmind' );
+
+remove_all_filters( 'wenpai_is_wp_china_yes_active' );
+remove_all_filters( 'wenpai_is_wpmind_active' );
+add_filter( 'wenpai_is_wp_china_yes_active', static function (): bool { return false; } );
+add_filter( 'wenpai_is_wpmind_active', static function (): bool { return false; } );
+add_filter(
+	'wenpai_plugin_display',
+	static function ( array $d, string $slug ): array {
+		if ( 'wp-chinese-converter' === $slug ) {
+			$d['whitelabel'] = true;
+			$d['hide_links'] = true;
+		}
+		return $d;
+	},
+	10,
+	2
+);
+$_GET = array( 'page' => 'wp-chinese-converter', 'tab' => 'rules', 'sub' => 'routing' );
+ob_start();
+WPCC_Admin_Renderer::render( array( 'admin' => $admin, 'options' => $base_opts, 'is_success' => false, 'is_error' => false, 'message' => '' ) );
+$rules_wl = (string) ob_get_clean();
+$assert( strpos( $rules_wl, 'wpcy.com' ) === false && strpos( $rules_wl, 'wenpai.org' ) === false, 'S2 white-label rules tab hides wpcy.com and wenpai.org links' );
+remove_all_filters( 'wenpai_is_wp_china_yes_active' );
+remove_all_filters( 'wenpai_is_wpmind_active' );
+remove_all_filters( 'wenpai_plugin_display' );
+
+// 5. KPI statbar (#19750): network tools tab replaces handwritten .wpcc-stat-card with native Wenpai_Admin_UI::statbar().
+$net_tools_src = (string) file_get_contents( $root . '/includes/network/trait-wpcc-network-tab-tools.php' );
+$assert( strpos( $net_tools_src, 'Wenpai_Admin_UI::statbar(' ) !== false && strpos( $net_tools_src, 'wpcc-stat-card' ) === false, 'Network tools tab replaces inline .wpcc-stat-card with native Wenpai_Admin_UI::statbar()' );
+$statbar_sample = Wenpai_Admin_UI::statbar_html(
+	array(
+		'items' => array(
+			array( 'label' => '总站点数', 'value' => '3', 'unit' => '个' ),
+			array( 'label' => '已激活站点', 'value' => '3', 'unit' => '个' ),
+			array( 'label' => '未激活站点', 'value' => '0', 'unit' => '个' ),
+		),
+	)
+);
+$assert( strpos( $statbar_sample, 'is-zero' ) !== false, 'Native Wenpai_Admin_UI::statbar() applies .is-zero weakening to zero counts' );
 
 // Verify zero PHP warnings / notices / deprecations occurred throughout the entire suite.
 $assert( empty( $php_notices ), 'Zero PHP warnings/notices/deprecations during test execution: ' . implode( ' | ', $php_notices ) );
