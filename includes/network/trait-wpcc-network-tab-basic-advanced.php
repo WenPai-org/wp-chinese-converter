@@ -12,7 +12,7 @@ trait WPCC_Network_Tab_Basic_Advanced_Trait
                         <h3>URL 和站点地图设置</h3>
                         <table class="form-table">
                             <tr>
-                                <th>链接格式 <a href="https://wpcc.net/document/permalink-format" target="_blank" class="wpcc-doc-link" title="查看详细说明">↗</a></th>
+                                <th>链接格式 <a href="https://wpcc.net/document/permalink-format" target="_blank" rel="noopener noreferrer" class="wpcc-doc-link" title="查看详细说明">↗</a></th>
                                 <td>
                                     <?php $wpcc_network_base = esc_html( rtrim( network_home_url(), '/' ) ); ?>
                                     <label><input type="radio" name="wpcc_default_use_permalink" value="0" <?php checked(
@@ -40,7 +40,7 @@ trait WPCC_Network_Tab_Basic_Advanced_Trait
                                 </td>
                             </tr>
                             <tr>
-                                <th>地图内容类型 <a href="https://wpcc.net/document/sitemap-post-types" target="_blank" class="wpcc-doc-link" title="查看详细说明">↗</a></th>
+                                <th>地图内容类型 <a href="https://wpcc.net/document/sitemap-post-types" target="_blank" rel="noopener noreferrer" class="wpcc-doc-link" title="查看详细说明">↗</a></th>
                                 <td>
                                     <input type="text" name="wpcc_default_sitemap_post_type" value="<?php echo esc_attr(
                                         get_site_option(
@@ -52,7 +52,7 @@ trait WPCC_Network_Tab_Basic_Advanced_Trait
                                 </td>
                             </tr>
                             <tr>
-                                <th>多语言地图 <a href="https://wpcc.net/document/multilingual-sitemap" target="_blank" class="wpcc-doc-link" title="查看详细说明">↗</a></th>
+                                <th>多语言地图 <a href="https://wpcc.net/document/multilingual-sitemap" target="_blank" rel="noopener noreferrer" class="wpcc-doc-link" title="查看详细说明">↗</a></th>
                                 <td>
                                     <label class="wpcc-switch">
                                         <input type="checkbox" name="wpcc_default_use_sitemap" value="1" <?php checked(
@@ -78,7 +78,7 @@ trait WPCC_Network_Tab_Basic_Advanced_Trait
                         <h3>智能检测功能</h3>
                         <table class="form-table">
                             <tr>
-                                <th>浏览器语言 <a href="https://wpcc.net/document/browser-language" target="_blank" class="wpcc-doc-link" title="查看详细说明">↗</a></th>
+                                <th>浏览器语言 <a href="https://wpcc.net/document/browser-language" target="_blank" rel="noopener noreferrer" class="wpcc-doc-link" title="查看详细说明">↗</a></th>
                                 <td>
                                     <select name="wpcc_default_browser_redirect" class="regular-text">
                                         <option value="2" <?php selected(
@@ -121,7 +121,7 @@ trait WPCC_Network_Tab_Basic_Advanced_Trait
                                 </td>
                             </tr>
                             <tr>
-                                <th>Cookie偏好 <a href="https://wpcc.net/document/cookie-preference" target="_blank" class="wpcc-doc-link" title="查看详细说明">↗</a></th>
+                                <th>Cookie偏好 <a href="https://wpcc.net/document/cookie-preference" target="_blank" rel="noopener noreferrer" class="wpcc-doc-link" title="查看详细说明">↗</a></th>
                                 <td>
                                     <select name="wpcc_default_use_cookie_variant" class="regular-text">
                                         <option value="2" <?php selected(
@@ -169,7 +169,7 @@ trait WPCC_Network_Tab_Basic_Advanced_Trait
                         <h3>内容过滤设置</h3>
                         <table class="form-table">
                             <tr>
-                                <th>标签排除 <a href="https://wpcc.net/document/tag-exclusion" target="_blank" class="wpcc-doc-link" title="查看详细说明">↗</a></th>
+                                <th>标签排除 <a href="https://wpcc.net/document/tag-exclusion" target="_blank" rel="noopener noreferrer" class="wpcc-doc-link" title="查看详细说明">↗</a></th>
                                 <td>
                                     <textarea name="wpcc_default_no_conversion_tag" rows="3" class="large-text" placeholder="推荐默认值: pre,code,pre.wp-block-code,pre.wp-block-preformatted"><?php echo esc_textarea(
                                         get_site_option(
@@ -181,7 +181,7 @@ trait WPCC_Network_Tab_Basic_Advanced_Trait
                                 </td>
                             </tr>
                             <tr>
-                                <th>日语内容排除 <a href="https://wpcc.net/document/japanese-exclusion" target="_blank" class="wpcc-doc-link" title="查看详细说明">↗</a></th>
+                                <th>日语内容排除 <a href="https://wpcc.net/document/japanese-exclusion" target="_blank" rel="noopener noreferrer" class="wpcc-doc-link" title="查看详细说明">↗</a></th>
                                 <td>
                                     <label class="wpcc-switch">
                                         <input type="checkbox" name="wpcc_default_no_conversion_ja" value="1" <?php checked(
@@ -201,7 +201,7 @@ trait WPCC_Network_Tab_Basic_Advanced_Trait
                         <h3>SEO 优化功能</h3>
                         <table class="form-table">
                             <tr>
-                                <th>hreflang 标签 <a href="https://wpcc.net/document/hreflang-tags" target="_blank" class="wpcc-doc-link" title="查看详细说明">↗</a></th>
+                                <th>hreflang 标签 <a href="https://wpcc.net/document/hreflang-tags" target="_blank" rel="noopener noreferrer" class="wpcc-doc-link" title="查看详细说明">↗</a></th>
                                 <td>
                                     <label class="wpcc-switch">
                                         <input type="checkbox" name="wpcc_default_enable_hreflang_tags" value="1" <?php checked(
@@ -227,7 +227,7 @@ trait WPCC_Network_Tab_Basic_Advanced_Trait
                                 </td>
                             </tr>
                             <tr id="wpcc-network-x-default-options" style="<?php echo get_site_option('wpcc_default_enable_hreflang_x_default', 1) ? '' : 'display:none;'; ?>">
-                                <th>默认语言 <a href="https://wpcc.net/document/default-language" target ="_blank" class="wpcc-doc-link" title="查看详细说明">↗</a></th>
+                                <th>默认语言 <a href="https://wpcc.net/document/default-language" target="_blank" rel="noopener noreferrer" class="wpcc-doc-link" title="查看详细说明">↗</a></th>
                                 <td>
                                     <select name="wpcc_default_hreflang_x_default" class="regular-text">
                                         <option value="zh-cn" <?php selected(
@@ -284,7 +284,7 @@ trait WPCC_Network_Tab_Basic_Advanced_Trait
                                 </td>
                             </tr>
                             <tr>
-                                <th>Schema 数据 <a href="https://wpcc.net/document/schema-conversion" target="_blank" class="wpcc-doc-link" title="查看详细说明">↗</a></th>
+                                <th>Schema 数据 <a href="https://wpcc.net/document/schema-conversion" target="_blank" rel="noopener noreferrer" class="wpcc-doc-link" title="查看详细说明">↗</a></th>
                                 <td>
                                     <label class="wpcc-switch">
                                         <input type="checkbox" name="wpcc_default_enable_schema_conversion" value="1" <?php checked(
@@ -300,7 +300,7 @@ trait WPCC_Network_Tab_Basic_Advanced_Trait
                                 </td>
                             </tr>
                             <tr>
-                                <th>元数据转换 <a href="https://wpcc.net/document/meta-conversion" target="_blank" class="wpcc-doc-link" title="查看详细说明">↗</a></th>
+                                <th>元数据转换 <a href="https://wpcc.net/document/meta-conversion" target="_blank" rel="noopener noreferrer" class="wpcc-doc-link" title="查看详细说明">↗</a></th>
                                 <td>
                                     <label class="wpcc-switch">
                                         <input type="checkbox" name="wpcc_default_enable_meta_conversion" value="1" <?php checked(
@@ -320,7 +320,7 @@ trait WPCC_Network_Tab_Basic_Advanced_Trait
                         <h3>缓存和兼容性</h3>
                         <table class="form-table">
                             <tr>
-                                <th>缓存兼容 <a href="https://wpcc.net/document/cache-compatibility" target="_blank" class="wpcc-doc-link" title="查看详细说明">↗</a></th>
+                                <th>缓存兼容 <a href="https://wpcc.net/document/cache-compatibility" target="_blank" rel="noopener noreferrer" class="wpcc-doc-link" title="查看详细说明">↗</a></th>
                                 <td>
                                     <label class="wpcc-switch">
                                         <input type="checkbox" name="wpcc_default_enable_cache_addon" value="1" <?php checked(

@@ -17,7 +17,7 @@ trait WPCC_Network_Tab_Tools_Ops_Trait
                                     "缓存插件状态",
                                     "wp-chinese-converter",
                                 ); ?>
-                                <a href="https://wpcc.net/document/cache-compatibility" target="_blank" class="wpcc-doc-link" title="<?php esc_attr_e(
+                                <a href="https://wpcc.net/document/cache-compatibility" target="_blank" rel="noopener noreferrer" class="wpcc-doc-link" title="<?php esc_attr_e(
                                     "查看详细说明",
                                     "wp-chinese-converter",
                                 ); ?>">↗</a>
@@ -154,7 +154,7 @@ trait WPCC_Network_Tab_Tools_Ops_Trait
                                     "批量重置站点设置",
                                     "wp-chinese-converter",
                                 ); ?>
-                                <a href="https://wpcc.net/document/bulk-operations" target="_blank" class="wpcc-doc-link" title="<?php esc_attr_e(
+                                <a href="https://wpcc.net/document/bulk-operations" target="_blank" rel="noopener noreferrer" class="wpcc-doc-link" title="<?php esc_attr_e(
                                     "查看详细说明",
                                     "wp-chinese-converter",
                                 ); ?>">↗</a>

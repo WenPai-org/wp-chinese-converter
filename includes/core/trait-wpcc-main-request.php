@@ -348,10 +348,35 @@ trait WPCC_Main_Request_Trait {
         // 内容转换过滤器
         $this->add_content_conversion_filters();
         
-        // 全页面转换模式
-        if ( $this->config->is_feature_enabled( 'wpcc_use_fullpage_conversion' ) ) {
+        // 全页面转换模式（跳过 AJAX / Cron / REST / XML-RPC / Feed / WP-CLI 等非前台 HTML 边界）
+        if ( $this->config->is_feature_enabled( 'wpcc_use_fullpage_conversion' ) && $this->can_start_fullpage_buffer() ) {
             ob_start( [ $this, 'full_page_conversion_callback' ] );
         }
     }
-    
+
+    /**
+     * 判断当前上下文是否允许开启全页输出缓冲转换。
+     */
+    public function can_start_fullpage_buffer(): bool {
+        if ( ( function_exists( 'wp_doing_ajax' ) && wp_doing_ajax() ) || ( defined( 'DOING_AJAX' ) && DOING_AJAX ) ) {
+            return false;
+        }
+        if ( ( function_exists( 'wp_doing_cron' ) && wp_doing_cron() ) || ( defined( 'DOING_CRON' ) && DOING_CRON ) ) {
+            return false;
+        }
+        if ( defined( 'REST_REQUEST' ) && REST_REQUEST ) {
+            return false;
+        }
+        if ( defined( 'XMLRPC_REQUEST' ) && XMLRPC_REQUEST ) {
+            return false;
+        }
+        if ( function_exists( 'is_feed' ) && is_feed() ) {
+            return false;
+        }
+        if ( defined( 'WP_CLI' ) && WP_CLI ) {
+            return false;
+        }
+        return true;
+    }
+
 }

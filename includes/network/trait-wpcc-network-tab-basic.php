@@ -27,7 +27,7 @@ trait WPCC_Network_Tab_Basic_Trait
                         <h3>语言和界面设置</h3>
                         <table class="form-table">
                             <tr>
-                                <th>语言模块 <a href="https://wpcc.net/document/language-modules" target="_blank" class="wpcc-doc-link" title="查看详细说明">↗</a></th>
+                                <th>语言模块 <a href="https://wpcc.net/document/language-modules" target="_blank" rel="noopener noreferrer" class="wpcc-doc-link" title="查看详细说明">↗</a></th>
                                 <td>
                                     <div class="wpcc-language-section">
                                         <div style="margin-bottom: 10px;">
@@ -191,7 +191,7 @@ trait WPCC_Network_Tab_Basic_Trait
                                 </td>
                             </tr>
                             <tr>
-                                <th>"不转换"标签 <a href="https://wpcc.net/document/no-conversion-tag" target="_blank" class="wpcc-doc-link" title="查看详细说明">↗</a></th>
+                                <th>"不转换"标签 <a href="https://wpcc.net/document/no-conversion-tag" target="_blank" rel="noopener noreferrer" class="wpcc-doc-link" title="查看详细说明">↗</a></th>
                                 <td>
                                     <input type="text" name="wpcc_default_nctip" value="<?php echo esc_attr(
                                         get_site_option(
@@ -203,7 +203,7 @@ trait WPCC_Network_Tab_Basic_Trait
                                 </td>
                             </tr>
                             <tr>
-                                <th>展示形式 <a href="https://wpcc.net/document/display-format" target="_blank" class="wpcc-doc-link" title="查看详细说明">↗</a></th>
+                                <th>展示形式 <a href="https://wpcc.net/document/display-format" target="_blank" rel="noopener noreferrer" class="wpcc-doc-link" title="查看详细说明">↗</a></th>
                                 <td>
                                     <label><input type="radio" name="wpcc_default_flag_option" value="1" <?php checked(
                                         get_site_option(
@@ -223,7 +223,7 @@ trait WPCC_Network_Tab_Basic_Trait
                                 </td>
                             </tr>
                             <tr>
-                                <th>显示更多语言 <a href="https://wpcc.net/document/extended-languages" target="_blank" class="wpcc-doc-link" title="查看详细说明">↗</a></th>
+                                <th>显示更多语言 <a href="https://wpcc.net/document/extended-languages" target="_blank" rel="noopener noreferrer" class="wpcc-doc-link" title="查看详细说明">↗</a></th>
                                 <td>
                                     <label class="wpcc-switch">
 <input type="checkbox" id="wpcc_default_enable_extended_langs" name="wpcc_default_enable_extended_langs" value="1" <?php checked(
@@ -240,7 +240,7 @@ trait WPCC_Network_Tab_Basic_Trait
                         <h3>转换引擎和核心功能</h3>
                         <table class="form-table">
                             <tr>
-                                <th>转换引擎 <a href="https://wpcc.net/document/conversion-engine" target="_blank" class="wpcc-doc-link" title="查看详细说明">↗</a></th>
+                                <th>转换引擎 <a href="https://wpcc.net/document/conversion-engine" target="_blank" rel="noopener noreferrer" class="wpcc-doc-link" title="查看详细说明">↗</a></th>
                                 <td>
 <select name="wpcc_default_engine" id="wpcc_default_engine" class="regular-text">
                                         <option value="opencc" <?php selected(
@@ -262,7 +262,7 @@ trait WPCC_Network_Tab_Basic_Trait
                                 </td>
                             </tr>
                             <tr>
-                                <th>搜索转换 <a href="https://wpcc.net/document/search-conversion" target="_blank" class="wpcc-doc-link" title="查看详细说明">↗</a></th>
+                                <th>搜索转换 <a href="https://wpcc.net/document/search-conversion" target="_blank" rel="noopener noreferrer" class="wpcc-doc-link" title="查看详细说明">↗</a></th>
                                 <td>
                                     <select name="wpcc_default_search_conversion" class="regular-text">
                                         <option value="2" <?php selected(
@@ -291,7 +291,7 @@ trait WPCC_Network_Tab_Basic_Trait
                                 </td>
                             </tr>
                             <tr>
-                                <th>全页面转换 <a href="https://wpcc.net/document/fullpage-conversion" target="_blank" class="wpcc-doc-link" title="查看详细说明">↗</a></th>
+                                <th>全页面转换 <a href="https://wpcc.net/document/fullpage-conversion" target="_blank" rel="noopener noreferrer" class="wpcc-doc-link" title="查看详细说明">↗</a></th>
                                 <td>
                                     <label class="wpcc-switch">
                                         <input type="checkbox" name="wpcc_default_use_fullpage_conversion" value="1" <?php checked(
@@ -311,7 +311,7 @@ trait WPCC_Network_Tab_Basic_Trait
                         <h3>编辑器增强</h3>
                         <table class="form-table">
                             <tr>
-                                <th>快速标签 <a href="https://wpcc.net/document/quick-tags" target="_blank" class="wpcc-doc-link" title="查看详细说明">↗</a></th>
+                                <th>快速标签 <a href="https://wpcc.net/document/quick-tags" target="_blank" rel="noopener noreferrer" class="wpcc-doc-link" title="查看详细说明">↗</a></th>
                                 <td>
                                     <label class="wpcc-switch">
                                         <input type="checkbox" name="wpcc_default_no_conversion_qtag" value="1" <?php checked(
@@ -327,7 +327,7 @@ trait WPCC_Network_Tab_Basic_Trait
                                 </td>
                             </tr>
                             <tr>
-                                <th>发表时转换 <a href="https://wpcc.net/document/post-conversion" target="_blank" class="wpcc-doc-link" title="查看详细说明">↗</a></th>
+                                <th>发表时转换 <a href="https://wpcc.net/document/post-conversion" target="_blank" rel="noopener noreferrer" class="wpcc-doc-link" title="查看详细说明">↗</a></th>
                                 <td>
                                     <label class="wpcc-switch">
                                         <input type="checkbox" name="wpcc_default_enable_post_conversion" value="1" <?php checked(

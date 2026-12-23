@@ -147,7 +147,9 @@ class WPCC_Network_Settings
         }
         if (function_exists("wp_enqueue_style")) {
             $plugin_file = dirname(__DIR__, 2) . "/wp-chinese-converter.php";
-            $base_url    = function_exists("plugin_dir_url") ? plugin_dir_url($plugin_file) : "/wp-content/plugins/wp-chinese-converter/";
+            $base_url    = function_exists("plugin_dir_url")
+                ? plugin_dir_url($plugin_file)
+                : (defined("wpcc_DIR_URL") ? (string) wpcc_DIR_URL : "");
             $version     = defined("wpcc_VERSION") ? (string) wpcc_VERSION : "1.5.2";
             wp_enqueue_style("wpcc-admin", $base_url . "assets/admin/wpcc-admin.css", ["wenpai-admin-ui"], $version);
         }
@@ -291,10 +293,10 @@ class WPCC_Network_Settings
                         esc_html(wpcc_VERSION),
                     ); ?>
                 </span>
-                <a href="https://wpcy.com/document" target="_blank" class="button button-secondary" style="margin-left: 10px;">
+                <a href="https://wpcy.com/document" target="_blank" rel="noopener noreferrer" class="button button-secondary" style="margin-left: 10px;">
                     <?php esc_html_e("文档", "wp-chinese-converter"); ?>
                 </a>
-                <a href="https://wpcc.net/support/" target="_blank" class="button button-secondary">
+                <a href="https://wpcc.net/support/" target="_blank" rel="noopener noreferrer" class="button button-secondary">
                     <?php esc_html_e("支持", "wp-chinese-converter"); ?>
                 </a>
             </h1>

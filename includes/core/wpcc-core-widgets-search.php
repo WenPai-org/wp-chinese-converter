@@ -9,6 +9,9 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 function wpcc_output_navi( $args = '', $isReturn = false ) {
 	global $wpcc_target_lang, $wpcc_noconversion_url, $wpcc_langs_urls, $wpcc_langs, $wpcc_options;
+	if ( function_exists( 'wp_enqueue_script' ) && function_exists( 'wp_script_is' ) && wp_script_is( 'wpcc-block-script', 'registered' ) ) {
+		wp_enqueue_script( 'wpcc-block-script' );
+	}
 	wpcc_init_languages();
 
 	$parsed_args = wp_parse_args( $args, array( 'mode' => 'normal', 'echo' => 1 ) );
