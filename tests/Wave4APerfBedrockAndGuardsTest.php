@@ -56,7 +56,7 @@ PHP;
 		$code   = 0;
 		exec( $cmd, $output, $code );
 		self::assertSame( 0, $code );
-		self::assertSame( 'https://bedrock.example.test/app/plugins/wp-chinese-converter/', trim( implode( "\n", $output ) ) );
+		self::assertSame( 'https://bedrock.example.test/app/plugins/' . basename( $this->repoRoot ) . '/', trim( implode( "\n", $output ) ) );
 	}
 
 	public function testBlocksInitEnqueuesFrontendAssetsConditionallyAndInFooter(): void {
