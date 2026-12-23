@@ -139,34 +139,58 @@ class WPCC_Main {
     }
     
     /**
-     * 加载脚本和样式
+     * 按需注册前台变体切换运行时（置于页脚，仅在区块/小工具/短代码实际使用时入队，消除无区块页 <head> 阻塞）。
      */
     public function enqueue_scripts(): void {
-        wp_register_script(
-            'wpcc-variant',
-            plugins_url( '/assets/dist/wpcc-variant.umd.js', dirname( dirname( __FILE__ ) ) ),
-            [],
-            wpcc_VERSION,
-            false
-        );
-        
+        if ( ! wp_script_is( 'wpcc-variant', 'registered' ) ) {
+            wp_register_script(
+                'wpcc-variant',
+                plugins_url( '/assets/dist/wpcc-variant.umd.js', dirname( dirname( __FILE__ ) ) ),
+                [],
+                wpcc_VERSION,
+                true
+            );
+        }
+
         wp_register_script(
             'wpcc-block-script',
             plugins_url( '/assets/js/wpcc-block-script-ok.js', dirname( dirname( __FILE__ ) ) ),
-            [ 'wp-blocks', 'wp-element', 'wpcc-variant' ],
+            [ 'wpcc-variant' ],
             wpcc_VERSION,
-            false
+            true
         );
-        
-        wp_enqueue_script( [ 'wpcc-variant', 'wpcc-block-script' ] );
-        
+
         wp_localize_script( 'wpcc-block-script', 'wpcc_config', [
             'use_permalink' => $this->config->get_option( 'wpcc_use_permalink', 0 ),
             'target_lang' => $this->config->get_target_lang(),
             'enabled_languages' => $this->config->get_enabled_languages(),
             'ajax_url' => admin_url( 'admin-ajax.php' ),
             'nonce' => wp_create_nonce( 'wpcc_nonce' )
-        ]);
+        ] );
+
+        if ( $this->page_has_switcher_surface() ) {
+            wp_enqueue_script( [ 'wpcc-variant', 'wpcc-block-script' ] );
+        }
+    }
+
+    private function page_has_switcher_surface(): bool {
+        if ( function_exists( 'is_active_widget' ) && false !== is_active_widget( false, false, 'widget_wpcc', true ) ) {
+            return true;
+        }
+        if ( function_exists( 'has_block' ) ) {
+            foreach ( [ 'wpcc/language-switcher', 'wpcc/conversion-status', 'wpcc/no-conversion' ] as $block_name ) {
+                if ( has_block( $block_name ) ) {
+                    return true;
+                }
+            }
+        }
+        if ( function_exists( 'has_shortcode' ) ) {
+            global $post;
+            if ( is_object( $post ) && ! empty( $post->post_content ) && is_string( $post->post_content ) && has_shortcode( $post->post_content, 'wp-chinese-converter' ) ) {
+                return true;
+            }
+        }
+        return false;
     }
     
 

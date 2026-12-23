@@ -39,12 +39,15 @@ if (!defined("WPCC_VERSION")) {
     define("WPCC_VERSION", "1.5.2");
 }
 
-// 插件URL常量
-if (function_exists("plugins_url")) {
-    define("wpcc_DIR_URL", plugins_url("", __FILE__) . "/");
-} else {
-    // 测试环境的fallback
-    define("wpcc_DIR_URL", "/wp-content/plugins/wp-chinese-converter/");
+// 插件URL常量（兼容 Bedrock 等非标准插件目录及离线单测环境）
+if ( ! defined( 'wpcc_DIR_URL' ) ) {
+    if ( function_exists( 'plugin_dir_url' ) ) {
+        define( 'wpcc_DIR_URL', plugin_dir_url( __FILE__ ) );
+    } elseif ( function_exists( 'plugins_url' ) ) {
+        define( 'wpcc_DIR_URL', rtrim( plugins_url( '', __FILE__ ), '/' ) . '/' );
+    } else {
+        define( 'wpcc_DIR_URL', '/' . basename( dirname( __DIR__ ) ) . '/' . basename( __DIR__ ) . '/' );
+    }
 }
 
 // 全局变量初始化

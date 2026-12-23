@@ -80,7 +80,7 @@ trait WPCC_Network_Tab_Tools_Trait
                         <tr>
                             <th>
                                 <?php esc_html_e("站点统计", "wp-chinese-converter"); ?>
-                                <a href="https://wpcc.net/document/network-statistics" target="_blank" class="wpcc-doc-link" title="<?php esc_attr_e(
+                                <a href="https://wpcc.net/document/network-statistics" target="_blank" rel="noopener noreferrer" class="wpcc-doc-link" title="<?php esc_attr_e(
                                     "查看详细说明",
                                     "wp-chinese-converter",
                                 ); ?>">↗</a>
@@ -219,7 +219,7 @@ trait WPCC_Network_Tab_Tools_Trait
                         <tr>
                             <th>
                                 <?php esc_html_e("站点列表", "wp-chinese-converter"); ?>
-                                <a href="https://wpcc.net/document/network-site-management" target="_blank" class="wpcc-doc-link" title="<?php esc_attr_e(
+                                <a href="https://wpcc.net/document/network-site-management" target="_blank" rel="noopener noreferrer" class="wpcc-doc-link" title="<?php esc_attr_e(
                                     "查看详细说明",
                                     "wp-chinese-converter",
                                 ); ?>">↗</a>
@@ -356,7 +356,7 @@ trait WPCC_Network_Tab_Tools_Trait
                                                 );
                                                 echo '<a href="' .
                                                     esc_url($site_admin_url) .
-                                                    '" target="_blank" class="button button-small" style="font-size: 11px; padding: 4px 8px; text-decoration: none;">管理设置</a>';
+                                                    '" target="_blank" rel="noopener noreferrer" class="button button-small" style="font-size: 11px; padding: 4px 8px; text-decoration: none;">管理设置</a>';
                                                 echo "</td>";
 
                                                 echo "</tr>";
