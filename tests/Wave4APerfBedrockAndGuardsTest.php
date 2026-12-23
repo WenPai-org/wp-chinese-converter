@@ -28,11 +28,15 @@ final class Wave4APerfBedrockAndGuardsTest extends TestCase {
 		$probe = <<<'PHP'
 $repo = $argv[1];
 define('ABSPATH', $repo . '/');
+class WP_Widget { public function __construct(...$args) {} }
 function plugin_dir_url(string $file): string {
     return 'https://bedrock.example.test/app/plugins/' . basename(dirname($file)) . '/';
 }
+function plugin_dir_path(string $file): string { return rtrim(dirname($file), '/') . '/'; }
+function plugin_basename(string $file): string { return basename(dirname($file)) . '/' . basename($file); }
 function add_action(...$args): bool { return true; }
 function add_filter(...$args): bool { return true; }
+function add_shortcode(...$args): void {}
 function has_action(...$args): bool { return false; }
 function is_multisite(): bool { return false; }
 function is_admin(): bool { return false; }
