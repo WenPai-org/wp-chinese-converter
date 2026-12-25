@@ -23,3 +23,7 @@
 /phpcs.xml.dist
 /.tushuo
 .tushuo
+
+# WordPress.org & repository visual assets (never ship in plugin ZIP)
+.wordpress-org
+.wordpress-org/

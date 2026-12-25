@@ -22,7 +22,7 @@ trap cleanup EXIT
 mkdir -p "$work/source/wp-chinese-converter" "$work/package" "$(dirname "$out")"
 
 npm --prefix "$root" run check:build
-rsync -a --exclude=.git --exclude='/dist/' --exclude='/node_modules/' --exclude='/vendor/' \
+rsync -a --exclude=.git --exclude='/.wordpress-org/' --exclude='/dist/' --exclude='/node_modules/' --exclude='/vendor/' \
   "$root/" "$work/source/wp-chinese-converter/"
 (
   cd "$work/source/wp-chinese-converter"

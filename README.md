@@ -1,8 +1,14 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".wordpress-org/og-1200x630-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset=".wordpress-org/og-1200x630.png">
+    <img alt="文派译词（WPCC）" src=".wordpress-org/og-1200x630.png" width="100%">
+  </picture>
+</p>
+
 # WP Chinese Converter (WPCC)
 
 文派简繁转换（WP Chinese Converter），简称 WPCC，是完全符合阅读习惯和 SEO 优化的 WordPress 网站中文繁简转换解决方案。
-
-![avatar](https://img.feibisi.com/2021/03/wpchinese-switcher-banner-1544x500-1.png)
 
 ## 核心特性
 
