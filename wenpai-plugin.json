@@ -33,5 +33,10 @@
     "languages",
     "lib",
     "vendor"
-  ]
+  ],
+  "visual": {
+    "store_assets_dir": ".wordpress-org",
+    "accent": "#6A75C9",
+    "archetype": "dual-script-mirror-tiles"
+  }
 }
