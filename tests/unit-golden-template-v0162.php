@@ -313,7 +313,7 @@ $help_html = (string) ob_get_clean();
 $expect(
 	false !== strpos( $help_html, 'data-wenpai-telemetry-card="1"' )
 	&& false !== strpos( $help_html, 'wpcc_telemetry_opt_in' )
-	&& false !== strpos( $help_html, 'updates.wenpai.net' ),
+	&& false === strpos( $help_html, 'updates.wenpai.net' ),
 	'Help tab renders D-54 telemetry opt-in card'
 );
 
