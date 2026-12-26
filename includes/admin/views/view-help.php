@@ -105,7 +105,7 @@ function wpcc_render_view_help( array $ctx ): void {
 					'steps' => array(
 						array(
 							'title' => __( '开启路径前缀或后缀后，访问繁简页面出现 404 怎么办？', 'wp-chinese-converter' ),
-							'body'  => __( '请确认 WordPress「设置 · 固定链接」未设为朴素模式，随后前往「维护工具 · 缓存与维护」点击「刷新多语言重写规则」即可恢复。', 'wp-chinese-converter' ),
+							'body'  => __( '请确认 WordPress「设置 · 固定链接」未设为朴素模式，随后在「维护工具 · 缓存与维护」中点击「刷新多语言重写规则」即可恢复。', 'wp-chinese-converter' ),
 						),
 						array(
 							'title' => __( 'OpenCC 词汇级引擎与 MediaWiki 字符级引擎该如何选择？', 'wp-chinese-converter' ),
@@ -113,7 +113,7 @@ function wpcc_render_view_help( array $ctx ): void {
 						),
 						array(
 							'title' => __( '如何防止代码块、专有品牌词或日文段落被转换？', 'wp-chinese-converter' ),
-							'body'  => __( '前往「转换规则 · 排除与落库」添加需跳过的网页标签（如 pre, code）并开启「保护日语标记段落」；单篇正文局部可使用 [wpcc_nc]...[/wpcc_nc] 短代码或区块编辑器「不转换容器」区块。', 'wp-chinese-converter' ),
+							'body'  => __( '在「转换规则 · 排除与落库」中添加需跳过的网页标签（如 pre, code）并开启「保护日语标记段落」；单篇正文局部可使用 [wpcc_nc]...[/wpcc_nc] 短代码或区块编辑器「不转换容器」区块。', 'wp-chinese-converter' ),
 						),
 						array(
 							'title' => __( '启用静态页面缓存插件时应如何配合？', 'wp-chinese-converter' ),

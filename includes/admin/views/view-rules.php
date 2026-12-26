@@ -211,7 +211,7 @@ function wpcc_render_rules_routing( array $options, array $display = array() ): 
 	echo WPCC_Admin_Renderer::aligned_field_row(
 		__( '全套白标交付与全站多语种诊断汇总', 'wp-chinese-converter' ),
 		WPCC_Admin_Renderer::switch_control( 'wpcc_wpcy_suite_sync', $wpcy_sync_on, 'wpcc-field-wpcy-suite-sync', ! $wpcy_active ),
-		__( '启用文派叶子后继承全套白标交付策略并将多语种路由与转换健康状态汇总至全站诊断；OpenCC、MediaWiki、多语言路由与 Sitemap 完全免费。', 'wp-chinese-converter' ),
+		__( '继承文派叶子白标策略，并汇总全站多语种诊断。', 'wp-chinese-converter' ),
 		'',
 		'',
 		false,
@@ -220,7 +220,9 @@ function wpcc_render_rules_routing( array $options, array $display = array() ): 
 	Wenpai_Admin_UI::unlock_gate(
 		array(
 			'requires_plugin' => 'wp-china-yes',
-			'feature_desc'    => __( '启用文派叶子后统一隐藏官方外链并汇总全站多语种路由诊断；核心转换、URL 路由与 Sitemap 始终免费。', 'wp-chinese-converter' ),
+			'feature_desc'    => __( '启用文派叶子后解锁白标与多语种诊断汇总。', 'wp-chinese-converter' ),
+			'active_desc'     => __( '已联动文派叶子，白标与诊断同步已就绪。', 'wp-chinese-converter' ),
+			'manage_label'    => __( '打开设置', 'wp-chinese-converter' ),
 			'inline'          => true,
 			'whitelabel'      => $whitelabel,
 		)

@@ -153,7 +153,7 @@ final class WPCC_Telemetry {
 		return array(
 			'status'       => $snap['state'],
 			'summary'      => $snap['summary'],
-			'action_label' => 'ok' === $snap['state'] ? __( '管理设置', 'wp-chinese-converter' ) : __( '前往配置', 'wp-chinese-converter' ),
+			'action_label' => 'ok' === $snap['state'] ? __( '管理设置', 'wp-chinese-converter' ) : __( '去配置', 'wp-chinese-converter' ),
 			'action_url'   => WPCC_Suite_Integration::settings_url( array( 'tab' => 'converter' ) ),
 		);
 	}

@@ -310,7 +310,7 @@ class WPCC_Suite_Integration {
 		if ( 0 === $variant_cnt ) {
 			$state   = 'warn';
 			$pill    = __( '待配置', 'wp-chinese-converter' );
-			$summary = __( '尚未启用中文变体，请前往勾选目标语种', 'wp-chinese-converter' );
+			$summary = __( '尚未启用中文变体，请先勾选目标语种', 'wp-chinese-converter' );
 		} elseif ( 'opencc' === $engine && ! $opencc_ready ) {
 			$state = 'warn';
 			$pill  = __( '回退运行', 'wp-chinese-converter' );
@@ -382,7 +382,7 @@ class WPCC_Suite_Integration {
 			'summary'      => $snap['summary'],
 			'pill'         => $snap['pill'],
 			'state'        => $snap['state'],
-			'action_label' => 'ok' === $snap['state'] ? __( '管理设置', 'wp-chinese-converter' ) : __( '前往配置', 'wp-chinese-converter' ),
+			'action_label' => 'ok' === $snap['state'] ? __( '管理设置', 'wp-chinese-converter' ) : __( '去配置', 'wp-chinese-converter' ),
 			'action_url'   => self::settings_url( array( 'tab' => 'converter' ) ),
 		);
 		$status[ self::SERVICE_KEY ] = $entry;

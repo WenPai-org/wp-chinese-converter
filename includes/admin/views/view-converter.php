@@ -268,7 +268,7 @@ function wpcc_render_view_converter( array $ctx ): void {
 	echo WPCC_Admin_Renderer::aligned_field_row(
 		__( 'AI 语境地区词表校对与歧义词消歧建议', 'wp-chinese-converter' ),
 		WPCC_Admin_Renderer::switch_control( 'wpcc_wpmind_context_proofread', $ai_proof_on, 'wpcc-field-wpmind-context-proofread', ! $wpmind_active ),
-		__( '启用文派心思后借助站内 AI 通道，对地区习惯词与多义词提供语境校对与消歧建议；OpenCC、MediaWiki 与自定义词表完全免费。', 'wp-chinese-converter' ),
+		__( '借助文派心思模型路由，校对地区习惯词与歧义字。', 'wp-chinese-converter' ),
 		'',
 		'',
 		false,
@@ -277,7 +277,9 @@ function wpcc_render_view_converter( array $ctx ): void {
 	Wenpai_Admin_UI::unlock_gate(
 		array(
 			'requires_plugin' => 'wpmind',
-			'feature_desc'    => __( '启用文派心思后调用统一多模型路由校对地区习惯词与歧义字；基础转换词表始终免费。', 'wp-chinese-converter' ),
+			'feature_desc'    => __( '启用文派心思后解锁地区习惯词与歧义字校对。', 'wp-chinese-converter' ),
+			'active_desc'     => __( '已联动文派心思，语境校对路由已就绪。', 'wp-chinese-converter' ),
+			'manage_label'    => __( '打开设置', 'wp-chinese-converter' ),
 			'inline'          => true,
 			'whitelabel'      => $whitelabel,
 		)
