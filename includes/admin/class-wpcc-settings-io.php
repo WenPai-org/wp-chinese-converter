@@ -148,7 +148,7 @@ class WPCC_Settings_IO {
 				'langs'      => true,
 			),
 			'routing'    => array(
-				'checkboxes' => array( 'wpcc_auto_language_recong', 'wpcc_wpcy_suite_sync', 'wpcc_wpmind_context_proofread' ),
+				'checkboxes' => array( 'wpcc_auto_language_recong', 'wpcc_wpcy_suite_sync' ),
 				'fields'     => array( 'wpcc_use_permalink', 'wpcc_browser_redirect', 'wpcc_use_cookie_variant', 'wpcc_search_conversion' ),
 				'langs'      => false,
 			),

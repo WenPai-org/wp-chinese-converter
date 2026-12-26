@@ -858,10 +858,9 @@ $_GET = array( 'page' => 'wp-chinese-converter', 'tab' => 'rules', 'sub' => 'rou
 ob_start();
 WPCC_Admin_Renderer::render( array( 'admin' => $admin, 'options' => $base_opts, 'is_success' => false, 'is_error' => false, 'message' => '' ) );
 $rules_locked = (string) ob_get_clean();
-$assert( strpos( $rules_locked, 'data-wenpai-unlock-gate="wp-china-yes"' ) !== false && strpos( $rules_locked, 'data-wenpai-unlock-gate="wpmind"' ) !== false, 'S2 locked rules tab renders dual wp-china-yes and wpmind unlock gates' );
-$assert( 2 <= substr_count( $rules_locked, 'data-wenpai-unlock-state="locked"' ), 'S2 locked rules tab renders both gates in locked state' );
+$assert( strpos( $rules_locked, 'data-wenpai-unlock-gate="wp-china-yes"' ) !== false && strpos( $rules_locked, 'data-wenpai-unlock-gate="wpmind"' ) === false, 'S2 locked rules tab renders wp-china-yes unlock gate without duplicating wpmind gate from converter tab' );
+$assert( 1 === substr_count( $rules_locked, 'data-wenpai-unlock-state="locked"' ), 'S2 locked rules tab renders single wp-china-yes gate in locked state' );
 $assert( 1 === preg_match( '/id="wpcc-field-wpcy-suite-sync"[^>]*disabled/', $rules_locked ), 'S2 locked rules tab disables wpcc_wpcy_suite_sync switch' );
-$assert( 1 === preg_match( '/id="wpcc-field-rules-wpmind-proofread"[^>]*disabled/', $rules_locked ), 'S2 locked rules tab disables wpcc_wpmind_context_proofread switch' );
 
 // 2. Server-side bypass guard: forged POST rejected and old values preserved while free options remain writable.
 $forged_conv = WPCC_Settings_IO::merge_from_post(
@@ -912,24 +911,39 @@ remove_all_filters( 'wenpai_is_wpmind_active' );
 add_filter( 'wenpai_is_wp_china_yes_active', static function (): bool { return true; } );
 add_filter( 'wenpai_is_wpmind_active', static function (): bool { return true; } );
 
+$_GET = array( 'page' => 'wp-chinese-converter', 'tab' => 'converter' );
+ob_start();
+WPCC_Admin_Renderer::render( array( 'admin' => $admin, 'options' => $base_opts, 'is_success' => false, 'is_error' => false, 'message' => '' ) );
+$conv_unlocked = (string) ob_get_clean();
+$assert( 1 === substr_count( $conv_unlocked, 'data-wenpai-unlock-state="unlocked"' ) && strpos( $conv_unlocked, '已联动' ) !== false, 'S2 unlocked converter tab switches wpmind gate to unlocked + 已联动' );
+$assert( 0 === preg_match( '/id="wpcc-field-wpmind-context-proofread"[^>]*disabled/', $conv_unlocked ), 'S2 unlocked converter tab enables wpmind switch' );
+
 $_GET = array( 'page' => 'wp-chinese-converter', 'tab' => 'rules', 'sub' => 'routing' );
 ob_start();
 WPCC_Admin_Renderer::render( array( 'admin' => $admin, 'options' => $base_opts, 'is_success' => false, 'is_error' => false, 'message' => '' ) );
 $rules_unlocked = (string) ob_get_clean();
-$assert( 2 <= substr_count( $rules_unlocked, 'data-wenpai-unlock-state="unlocked"' ) && strpos( $rules_unlocked, '已联动' ) !== false, 'S2 unlocked rules tab switches both gates to unlocked + 已联动' );
-$assert( 0 === preg_match( '/id="wpcc-field-wpcy-suite-sync"[^>]*disabled/', $rules_unlocked ) && 0 === preg_match( '/id="wpcc-field-rules-wpmind-proofread"[^>]*disabled/', $rules_unlocked ), 'S2 unlocked rules tab enables both switches' );
+$assert( 1 === substr_count( $rules_unlocked, 'data-wenpai-unlock-state="unlocked"' ) && strpos( $rules_unlocked, '已联动' ) !== false, 'S2 unlocked rules tab switches wp-china-yes gate to unlocked + 已联动' );
+$assert( 0 === preg_match( '/id="wpcc-field-wpcy-suite-sync"[^>]*disabled/', $rules_unlocked ), 'S2 unlocked rules tab enables wpcy switch' );
 
-$unlocked_save = WPCC_Settings_IO::merge_from_post(
+$unlocked_conv_save = WPCC_Settings_IO::merge_from_post(
 	$base_opts,
 	array(
-		'wpcc_form_section' => 'routing',
+		'wpcc_form_section' => 'converter',
 		'wpcc_options'      => array(
-			'wpcc_wpcy_suite_sync'          => '1',
 			'wpcc_wpmind_context_proofread' => '1',
 		),
 	)
 );
-$assert( 1 === (int) $unlocked_save['wpcc_wpcy_suite_sync'] && 1 === (int) $unlocked_save['wpcc_wpmind_context_proofread'], 'S2 unlocked save persists both gated switches' );
+$unlocked_save = WPCC_Settings_IO::merge_from_post(
+	$unlocked_conv_save,
+	array(
+		'wpcc_form_section' => 'routing',
+		'wpcc_options'      => array(
+			'wpcc_wpcy_suite_sync' => '1',
+		),
+	)
+);
+$assert( 1 === (int) $unlocked_save['wpcc_wpcy_suite_sync'] && 1 === (int) $unlocked_save['wpcc_wpmind_context_proofread'], 'S2 unlocked save persists both gated switches across converter and routing' );
 
 // 4. White-label hides wpcy.com and wenpai.org links in unlock gates + Help tab includes wpmind in affiliated_plugins.
 $_GET = array( 'page' => 'wp-chinese-converter', 'tab' => 'help' );

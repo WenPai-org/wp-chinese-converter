@@ -79,7 +79,7 @@ function wpcc_render_view_converter( array $ctx ): void {
 
 	Wenpai_Admin_Shell::page_head(
 		__( '译词与语种', 'wp-chinese-converter' ),
-		__( '即时试译地区习惯用词，配置转换引擎、目标语种与前台语言切换器。', 'wp-chinese-converter' )
+		__( '即时试译地区词，配置引擎、语种与切换器。', 'wp-chinese-converter' )
 	);
 
 	echo '<div class="wenpai-stack">';
@@ -97,6 +97,7 @@ function wpcc_render_view_converter( array $ctx ): void {
 		array(
 			'title'             => __( '地区词实时试译', 'wp-chinese-converter' ),
 			'icon'              => 'sparkle',
+			'tile'              => false,
 			'tip'               => __( '输入任意中文句子或点选例句，直接调用当前站点的真实转换引擎对比各语种输出；与下方转换引擎及启用语种实时联动。', 'wp-chinese-converter' ),
 			'head_actions_html' => $engine_pill,
 		)
@@ -135,6 +136,7 @@ function wpcc_render_view_converter( array $ctx ): void {
 		array(
 			'title' => __( '转换引擎与目标语种', 'wp-chinese-converter' ),
 			'icon'  => 'equalizer',
+			'tile'  => false,
 			'tip'   => __( '设定前台实时转换所使用的词库引擎、对外开放的中文变体以及语言切换器的展示方式。', 'wp-chinese-converter' ),
 		)
 	);
@@ -266,7 +268,7 @@ function wpcc_render_view_converter( array $ctx ): void {
 	echo WPCC_Admin_Renderer::aligned_field_row(
 		__( 'AI 语境地区词表校对与歧义词消歧建议', 'wp-chinese-converter' ),
 		WPCC_Admin_Renderer::switch_control( 'wpcc_wpmind_context_proofread', $ai_proof_on, 'wpcc-field-wpmind-context-proofread', ! $wpmind_active ),
-		__( '启用文派心思（WPMind）后复用 wpmind_chat() 对地区词与多义词提供语境校对与消歧建议；OpenCC、MediaWiki 与自定义词表完全免费。', 'wp-chinese-converter' ),
+		__( '启用文派心思后借助站内 AI 通道，对地区习惯词与多义词提供语境校对与消歧建议；OpenCC、MediaWiki 与自定义词表完全免费。', 'wp-chinese-converter' ),
 		'',
 		'',
 		false,
@@ -275,8 +277,7 @@ function wpcc_render_view_converter( array $ctx ): void {
 	Wenpai_Admin_UI::unlock_gate(
 		array(
 			'requires_plugin' => 'wpmind',
-			'feature_title'   => __( 'AI 语境地区词表校对与歧义词消歧建议', 'wp-chinese-converter' ),
-			'feature_desc'    => __( '启用文派心思（WPMind）后调用统一多模型路由校对地区习惯词与歧义字；OpenCC、MediaWiki 与自定义词表完全免费。', 'wp-chinese-converter' ),
+			'feature_desc'    => __( '启用文派心思后调用统一多模型路由校对地区习惯词与歧义字；基础转换词表始终免费。', 'wp-chinese-converter' ),
 			'inline'          => true,
 			'whitelabel'      => $whitelabel,
 		)
